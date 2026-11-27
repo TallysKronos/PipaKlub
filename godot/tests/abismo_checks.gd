@@ -1,6 +1,6 @@
 extends SceneTree
 ## Abismo de Kronasta (11/11/2026): quatro labirintos submersos encadeados (A → D), baús,
-## mergulho só com montaria aquática (Capiboia) e o chefe Coromar no Trono das Marés.
+## mergulho só com montaria aquática (Capiboia) e o chefe Marenove no Trono das Marés.
 const CP = preload("res://scripts/campaign/park_checkpoint.gd")
 const Mounts = preload("res://scripts/campaign/mount_passives.gd")
 const Encounters = preload("res://scripts/campaign/encounters.gd")
@@ -94,7 +94,7 @@ func run() -> void:
 	check(gained == int(str(chest.props.quantidade)), "baú entrega %s × %s" % [chest.props.quantidade, item])
 	check(("parque:abismo-a:" + str(int(chest.id))) in after.openedChests, "baú fica aberto")
 	check(Bosque.new(session).collect("piece-" + str(int(chest.id)), spot).status == "already_applied", "baú não abre de novo")
-	# Chefe: Coromar no Trono das Marés.
+	# Chefe: Marenove no Trono das Marés.
 	var boss: Dictionary = {}
 	for event in CP.data("abismo-d").events:
 		if event.props.get("acao", "") == "abismoBoss": boss = event
@@ -103,9 +103,9 @@ func run() -> void:
 	var encounters := Encounters.new(session)
 	check(encounters.start_abismo_boss(CP.spawn("abismo-d")).status == "wrong_step", "longe do chefe não começa")
 	var started := encounters.start_abismo_boss(near_boss)
-	check(started.status == "ok", "duelo com o Coromar começa: " + str(started.get("status")))
+	check(started.status == "ok", "duelo com o Marenove começa: " + str(started.get("status")))
 	var enc: Dictionary = session.snapshot().player.get("encounter", {})
-	check(enc.get("kind", "") == "abismo-boss" and enc.state.q.boss and enc.state.enemyModelId == "coromar", "Coromar é chefe")
+	check(enc.get("kind", "") == "abismo-boss" and enc.state.q.boss and enc.state.enemyModelId == "marenove", "Marenove é chefe")
 	var m := Model.new()
 	m.restore(enc.state)
 	m.outcome = "won"
@@ -114,6 +114,6 @@ func run() -> void:
 	session.checkpoint({"kind": "encounter"}, p)
 	check(encounters.settle().status == "ok", "resultado grava")
 	var done: Dictionary = session.snapshot().player
-	check(done.flags.get("abismoCoromarVencido", false) and not CP.allowed(boss, done, "abismo-d"), "Coromar vencido sai do trono")
+	check(done.flags.get("abismoCoromarVencido", false) and not CP.allowed(boss, done, "abismo-d"), "Marenove vencido sai do trono")
 	print("abismo_checks: ", "OK" if failures == 0 else str(failures) + " falhas")
 	quit(1 if failures else 0)

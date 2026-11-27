@@ -1,4 +1,5 @@
 shader_type canvas_item;
+#include "res://shaders/kronasta_paint.gdshaderinc"
 // Chão do bioma "floresta" (REGIOES-E-PARTES.md, seção 6): grama em dois tons com manchas grandes,
 // chão sombreado sob a mata, trilha de terra com borda orgânica e grama escurecida junto dela.
 // UV = coordenadas do mapa (u, v); as texturas usam a posição na tela, contínuas entre células.
@@ -37,6 +38,14 @@ void fragment() {
 	vec3 soil = texture(dirt, tuv * 1.15).rgb;
 	soil *= mix(.86, 1.04, smoothstep(.55, .85, edge)); // centro da trilha mais claro
 	vec3 col = mix(grass, soil, path);
+	if (painted) {
+		vec3 meadow = brush(UV, vec2(0.,0.), 3.9);
+		vec3 trail = brush(UV, vec2(1.,0.), 4.8);
+		meadow = mix(meadow, brush(UV.yx+vec2(4.7,2.1),vec2(0.),6.7),.4);
+		meadow *= mix(vec3(1.), vec3(.62,.71,.65), smoothstep(.25,.83,m.g));
+		meadow *= mix(1., .83, smoothstep(.12,.83,m.a));
+		col = mix(col, mix(meadow,trail,path), .70);
+	}
 	if(mountain){
 		float rock=texture(terrain_mask,UV/map_size).r;
 		vec3 turf=mix(mix(vec3(.34,.45,.25),vec3(.48,.52,.34),mountain_stage*.5),vec3(.54,.57,.37),patch*.55);

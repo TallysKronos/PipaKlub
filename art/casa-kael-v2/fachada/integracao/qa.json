@@ -213,6 +213,74 @@
 			"ok": true
 		},
 		{
+			"label": "ground floor uses approved footprint and new art",
+			"ok": true
+		},
+		{
+			"label": "front door spawns at ground-floor threshold",
+			"ok": true
+		},
+		{
+			"label": "walk from door to living room",
+			"ok": true
+		},
+		{
+			"label": "walk to kitchen counter and back",
+			"ok": true
+		},
+		{
+			"label": "dining tabletop blocks movement",
+			"ok": true
+		},
+		{
+			"label": "walk from kitchen aisle to foot of stairs",
+			"ok": true
+		},
+		{
+			"label": "ground-floor stair prompt",
+			"ok": true
+		},
+		{
+			"label": "stairs load the playable bedroom",
+			"ok": true
+		},
+		{
+			"label": "upper landing provides a free spawn",
+			"ok": true
+		},
+		{
+			"label": "upper stairwell blocks traversal",
+			"ok": true
+		},
+		{
+			"label": "walk from upper landing to bedroom",
+			"ok": true
+		},
+		{
+			"label": "bedroom checkpoint can be saved",
+			"ok": true
+		},
+		{
+			"label": "bedroom reload restores floor and position",
+			"ok": true
+		},
+		{
+			"label": "walk back to upper landing",
+			"ok": true
+		},
+		{
+			"label": "bedroom stair prompt",
+			"ok": true
+		},
+		{
+			"label": "descending restores the lower landing",
+			"ok": true
+		},
+		{
+			"label": "walk from lower landing back to exit",
+			"ok": true
+		},
+		{
 			"label": "home exit returns to city",
 			"ok": true
 		},
@@ -222,6 +290,6 @@
 		}
 	],
 	"failed": 0,
-	"qa_store": "C:/Users/user/produto/pipa-club/godot/../.local/qa/casa-kael-v2-ae0942cb-782d-4906-90bc-59e09d817132",
+	"qa_store": "C:/Users/user/produto/pipa-club/godot/../.local/qa/casa-kael-v2-97da3730-32e9-4824-b337-64fcca1722e4",
 	"user_saves_touched": false
 }

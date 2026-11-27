@@ -1,0 +1,295 @@
+{
+  "id": "rabbito",
+  "folder": "art/creatures/rabbito-prancha-v1",
+  "source": "art/creatures/soulmonsters-overworld-v2/rabbito/duas-vistas.png",
+  "height": 55,
+  "motion": "Small cream rabbit kite creature, TWO hind feet and TWO short forepaws, very long turquoise/cream paper-kite ears and attached golden ribbon tail. Gentle biped gait on hind feet, forepaws counterbalance; keep rabbit face and both tall ears whole.",
+  "sheets": [
+    {
+      "path": "art/creatures/rabbito-prancha-v1/gerado-walk-sw.png",
+      "source_sha256": "0371db7f23f474e8b10d9166e54a42d951afc4354e63caef582d6ea25d220baf",
+      "action": "walk",
+      "view": "sw",
+      "scale": 0.1585014409221902,
+      "alpha_threshold": 200,
+      "master_pose": 1,
+      "inspected_bounds": [
+        [
+          149,
+          82,
+          419,
+          427
+        ],
+        [
+          140,
+          82,
+          408,
+          427
+        ],
+        [
+          147,
+          72,
+          410,
+          418
+        ],
+        [
+          148,
+          89,
+          419,
+          430
+        ],
+        [
+          140,
+          77,
+          403,
+          424
+        ],
+        [
+          147,
+          70,
+          412,
+          408
+        ]
+      ],
+      "cells": [
+        {
+          "x": 0,
+          "y": 0,
+          "w": 512,
+          "h": 512,
+          "offset_x": 12,
+          "offset_y": 32,
+          "edits": []
+        },
+        {
+          "x": 512,
+          "y": 0,
+          "w": 512,
+          "h": 512,
+          "offset_x": 12,
+          "offset_y": 32,
+          "edits": []
+        },
+        {
+          "x": 1024,
+          "y": 0,
+          "w": 512,
+          "h": 512,
+          "offset_x": 12,
+          "offset_y": 32,
+          "edits": []
+        },
+        {
+          "x": 0,
+          "y": 512,
+          "w": 512,
+          "h": 512,
+          "offset_x": 12,
+          "offset_y": 32,
+          "edits": []
+        },
+        {
+          "x": 512,
+          "y": 512,
+          "w": 512,
+          "h": 512,
+          "offset_x": 12,
+          "offset_y": 32,
+          "edits": []
+        },
+        {
+          "x": 1024,
+          "y": 512,
+          "w": 512,
+          "h": 512,
+          "offset_x": 12,
+          "offset_y": 32,
+          "edits": []
+        }
+      ]
+    },
+    {
+      "path": "art/creatures/rabbito-prancha-v1/gerado-walk-nw.png",
+      "source_sha256": "1ec54fc009422f6d6adebe679ebdd8c9bc357f87282d1b61bcd42ff032ff95c8",
+      "action": "walk",
+      "view": "nw",
+      "scale": 0.16417910447761194,
+      "alpha_threshold": 200,
+      "master_pose": 1,
+      "inspected_bounds": [
+        [
+          151,
+          98,
+          415,
+          415
+        ],
+        [
+          135,
+          97,
+          384,
+          415
+        ],
+        [
+          130,
+          80,
+          399,
+          413
+        ],
+        [
+          149,
+          99,
+          413,
+          411
+        ],
+        [
+          135,
+          93,
+          397,
+          415
+        ],
+        [
+          122,
+          80,
+          388,
+          415
+        ]
+      ],
+      "cells": [
+        {
+          "x": 0,
+          "y": 0,
+          "w": 512,
+          "h": 512,
+          "offset_x": 13,
+          "offset_y": 32,
+          "edits": []
+        },
+        {
+          "x": 512,
+          "y": 0,
+          "w": 512,
+          "h": 512,
+          "offset_x": 13,
+          "offset_y": 32,
+          "edits": []
+        },
+        {
+          "x": 1024,
+          "y": 0,
+          "w": 512,
+          "h": 512,
+          "offset_x": 13,
+          "offset_y": 32,
+          "edits": []
+        },
+        {
+          "x": 0,
+          "y": 512,
+          "w": 512,
+          "h": 512,
+          "offset_x": 13,
+          "offset_y": 32,
+          "edits": []
+        },
+        {
+          "x": 512,
+          "y": 512,
+          "w": 512,
+          "h": 512,
+          "offset_x": 13,
+          "offset_y": 32,
+          "edits": []
+        },
+        {
+          "x": 1024,
+          "y": 512,
+          "w": 512,
+          "h": 512,
+          "offset_x": 13,
+          "offset_y": 32,
+          "edits": []
+        }
+      ]
+    }
+  ],
+  "source_sha256": "79082037e800a565e7980d2b50d7b53e482a7dd09aec74b6ac20a5d37b6da445",
+  "idle_durations": [
+    750,
+    200,
+    750,
+    200
+  ],
+  "walk_durations": [
+    140,
+    100,
+    120,
+    140,
+    100,
+    120
+  ],
+  "manual_color_merges": {},
+  "authored_idle": {
+    "views": {
+      "sw": {
+        "region": [
+          44,
+          80,
+          55,
+          94
+        ],
+        "edits": [
+          {
+            "x": 47,
+            "y": 84,
+            "color": "fce9c7"
+          },
+          {
+            "x": 48,
+            "y": 84,
+            "color": "fce9c7"
+          },
+          {
+            "x": 47,
+            "y": 85,
+            "color": "f0c592"
+          },
+          {
+            "x": 48,
+            "y": 85,
+            "color": "fce9c7"
+          }
+        ]
+      },
+      "nw": {
+        "region": [
+          50,
+          79,
+          60,
+          92
+        ],
+        "edits": [
+          {
+            "x": 53,
+            "y": 82,
+            "color": "1e9ba0"
+          },
+          {
+            "x": 54,
+            "y": 82,
+            "color": "1e9ba0"
+          },
+          {
+            "x": 53,
+            "y": 83,
+            "color": "036d7c"
+          },
+          {
+            "x": 54,
+            "y": 83,
+            "color": "1e9ba0"
+          }
+        ]
+      }
+    }
+  }
+}

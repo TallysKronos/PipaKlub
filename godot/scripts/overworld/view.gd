@@ -20,11 +20,13 @@ var campaign_mode := false
 var player := Vector2.ZERO
 var follower := Vector2.ZERO
 var follower_trail: Array[Vector2] = []
+var passing_point := Vector2.INF
 var follower_gap := 1.0 # companheiros 25% maiores desde 12/11/2026
 var path := PackedVector2Array()
 var clock := 0.0
 var actors: Node2D
 var terrain: Node2D
+var regional_disaster: Node2D
 var avatar: Node2D
 var player_root: Node2D
 var companion: Sprite2D
@@ -142,7 +144,9 @@ func load_area(id: String, arrival: Variant = "") -> void:
 		var origin:Array=model.data.celLake.origin
 		layers.build(actors,kit,Vector2(origin[0],origin[1]))
 	elif forest:
+		preload("res://scripts/overworld/kronasta_blender.gd").prepare(self)
 		Forest.build(self)
+		preload("res://scripts/overworld/kronasta_blender.gd").dress(self)
 	else:
 		_build_context()
 		_build_tiles()
@@ -158,6 +162,7 @@ func load_area(id: String, arrival: Variant = "") -> void:
 		_morro_canopy_shadow()
 
 	_build_events()
+	regional_disaster = preload("res://scripts/overworld/regional_disaster.gd").install(self)
 	var spawn: Dictionary = model.data.spawn
 	if not entrance.is_empty():
 		for candidate in model.data.events:
@@ -174,6 +179,7 @@ func load_area(id: String, arrival: Variant = "") -> void:
 				if model.point_walkable(target): player=target
 	follower = player
 	follower_trail.clear()
+	passing_point = Vector2.INF
 	player_root = Node2D.new()
 	avatar = Avatar.new()
 	player_root.add_child(avatar)
@@ -566,10 +572,19 @@ func _encounter_tufts(at: Vector2i, cell: Dictionary) -> void:
 	var seed := posmod(at.x*137+at.y*71,101)
 	for n in 2:
 		var point := Vector2(at)+Vector2(.26 if n==0 else .74,.30+float((seed+n*17)%35)/100.0)
+		var regional := terrain.has_meta("regional_models") and area_id.begins_with("planicie-")
+		if regional:
+			if n==1 and seed%3!=0:continue
+			point+=Vector2(sin(float(seed+n))*.16,cos(float(seed+n))*.15)
 		var tuft := Sprite2D.new()
 		tuft.texture = load(kit.root+grass.files[(seed+n)%2])
 		tuft.centered = false
 		tuft.position = -Vector2(grass.anchor[0],grass.anchor[1])
+		if regional:
+			tuft.scale=Vector2.ONE*(.63+float(seed%39)*.01)
+			tuft.flip_h=seed%2==0
+			tuft.position*=tuft.scale
+		tuft.modulate=Color(.82,.89,.80)
 		tuft.material = parque_grass_material
 		var grass_root := Node2D.new()
 		grass_root.position = model.project(point,false)
@@ -1665,6 +1680,7 @@ func _build_pieces(source_pieces: Array = []) -> void:
 	var collection: Array = model.data.pieces if source_pieces.is_empty() else source_pieces
 	for piece in collection:
 		if hidden_pieces.has(str(piece.id)): continue
+		if preload("res://scripts/overworld/kronasta_blender.gd").place(self, piece): continue
 		if bool(piece.props.get("apenas_colisao",false)):
 			# Pillars are painted in the coreto sprite; these five source objects
 			# contribute only independent physical bodies and graph blockers.
@@ -1744,6 +1760,18 @@ func _build_events() -> void:
 		shape.shape = circle
 		node.add_child(shape)
 		actors.add_child(node)
+		var guardian_id := preload("res://scripts/overworld/nordic_guardian.gd").species_for(area_id, event)
+		if not guardian_id.is_empty():
+			var holder := Node2D.new()
+			var guardian := preload("res://scripts/overworld/nordic_guardian.gd").new()
+			var point := Vector2(event.u + .5, event.v + .5)
+			guardian.configure(guardian_id, self, point)
+			holder.add_child(guardian)
+			node.add_child(holder)
+			if event.type == "npc":
+				event.name = guardian_id.capitalize()
+			npc_nodes.append({"root": node, "visual": holder, "point": point})
+			continue
 		if event.type=="npc":
 			var list: Array = npc_data.morro.get(model.data.scene,[]) if model.data.biome=="morro" else [npc_data.nina] if event.name=="Nina" else [npc_data.lacertubo] if event.props.get("acao", "")=="parkBoss" else [npc_data.assis] if model.data.biome=="parque" and event.props.get("acao","")=="wildGuide" else []
 			if event.props.has("storySprite"):
@@ -1869,7 +1897,6 @@ func _build_hud() -> void:
 	Hud.fit_footer(footer,hint,83)
 
 func _refresh_positions() -> void:
-	CompanionFollow.orient(companion,avatar.facing)
 	_place_actor(player_root,avatar,player,155 if avatar.mounted else 84)
 	_place_actor(follower_root,companion,follower,42)
 	for actor in npc_nodes:_place_actor(actor.root,actor.visual,actor.point,84)
@@ -1983,7 +2010,7 @@ func _physics_process(delta: float) -> void:
 			if grass_distance > 6:
 				grass_distance = 0
 				message("Mato: gatilho de encontro validado • prévia sem batalha ou recompensa")
-	_follow_recorded_path(delta)
+	_follow_recorded_path(delta, player - old)
 	_refresh_positions()
 	nearby = {}
 	for event in interaction_events:
@@ -2023,9 +2050,37 @@ func _adopt_player_step(next:Vector2) -> void:
 	player=next
 	follower_trail.append(player)
 
-func _follow_recorded_path(delta: float) -> void:
+func _make_passing_space(step: Vector2) -> void:
+	if step.is_zero_approx() or avatar.mounted:
+		passing_point = Vector2.INF
+		return
+	var heading := step.normalized()
+	var to_partner := follower - (player - step)
+	if heading.dot(to_partner) <= 0.0:
+		passing_point = Vector2.INF
+		return
+	if not passing_point.is_finite():
+		if to_partner.length() > follower_gap + step.length() or heading.dot(to_partner.normalized()) < 0.9:
+			return
+		var side := heading.orthogonal()
+		# Pass on the far side of Kael in the isometric view when both sides are open.
+		if model.project(follower + side, false).y > model.project(follower, false).y:
+			side = -side
+		for offset in [side, -side]:
+			var candidate: Vector2 = follower + offset * follower_gap
+			if model.clear_segment(follower, candidate) and model.clear_segment(candidate, player):
+				passing_point = candidate
+				break
+	if passing_point.is_finite():
+		if model.clear_segment(passing_point, player):
+			follower_trail.assign([passing_point, player])
+		else:
+			passing_point = Vector2.INF
+
+func _follow_recorded_path(delta: float, step: Vector2) -> void:
 	# Follow accepted footsteps; mounted corner recovery stays on walkable paths.
 	var previous:=follower
+	_make_passing_space(step)
 	follower=CompanionFollow.advance(follower,follower_trail,delta,8.5 if avatar.mounted else 6.3,follower_gap,model.clear_segment)
 	# At a tight corner, floating interpolation can leave the follower unable to
 	# enter the next recorded segment. Recover through the same walkable graph.
@@ -2034,7 +2089,11 @@ func _follow_recorded_path(delta: float) -> void:
 		if not recovery.is_empty():
 			follower_trail.assign(recovery)
 			follower=CompanionFollow.advance(follower,follower_trail,delta,8.5,follower_gap,model.clear_segment)
-	CompanionFollow.animate(companion,delta,previous.distance_to(follower))
+	var travel := follower - previous
+	if travel.length_squared() > .000001:
+		var screen_step := model.project(follower,false) - model.project(previous,false)
+		CompanionFollow.orient(companion, Avatar.facing_for(screen_step, companion.get_meta("facing", avatar.facing)))
+	CompanionFollow.animate(companion,delta,travel.length())
 
 ## Face the speaking actor toward Kael in screen space, including isometric diagonals.
 func _face_interaction_npcs(event: Dictionary) -> void:

@@ -1,0 +1,952 @@
+[
+  {
+    "id": "anaconda-cavaleiro",
+    "views": [
+      {
+        "colors": 24,
+        "semi": 0,
+        "opaque": 1964,
+        "pass": true,
+        "file": "frente-sw.png",
+        "height": 80,
+        "width": 80,
+        "bounds": {
+          "height": 64,
+          "x": 13,
+          "width": 54,
+          "y": 3
+        }
+      },
+      {
+        "colors": 24,
+        "semi": 0,
+        "opaque": 1908,
+        "pass": true,
+        "file": "costas-nw.png",
+        "height": 80,
+        "width": 80,
+        "bounds": {
+          "height": 63,
+          "x": 15,
+          "width": 51,
+          "y": 4
+        }
+      }
+    ],
+    "pass": true,
+    "editable_source": true,
+    "sheet_matches_views": true
+  },
+  {
+    "id": "bradamara",
+    "views": [
+      {
+        "colors": 24,
+        "semi": 0,
+        "opaque": 2598,
+        "pass": true,
+        "file": "frente-sw.png",
+        "height": 80,
+        "width": 80,
+        "bounds": {
+          "height": 61,
+          "x": 8,
+          "width": 64,
+          "y": 6
+        }
+      },
+      {
+        "colors": 23,
+        "semi": 0,
+        "opaque": 2520,
+        "pass": true,
+        "file": "costas-nw.png",
+        "height": 80,
+        "width": 80,
+        "bounds": {
+          "height": 64,
+          "x": 9,
+          "width": 63,
+          "y": 3
+        }
+      }
+    ],
+    "pass": true,
+    "editable_source": true,
+    "sheet_matches_views": true
+  },
+  {
+    "id": "capibaluarte",
+    "views": [
+      {
+        "colors": 24,
+        "semi": 0,
+        "opaque": 2310,
+        "pass": true,
+        "file": "frente-sw.png",
+        "height": 80,
+        "width": 80,
+        "bounds": {
+          "height": 64,
+          "x": 14,
+          "width": 53,
+          "y": 3
+        }
+      },
+      {
+        "colors": 24,
+        "semi": 0,
+        "opaque": 1979,
+        "pass": true,
+        "file": "costas-nw.png",
+        "height": 80,
+        "width": 80,
+        "bounds": {
+          "height": 53,
+          "x": 13,
+          "width": 54,
+          "y": 14
+        }
+      }
+    ],
+    "pass": true,
+    "editable_source": true,
+    "sheet_matches_views": true
+  },
+  {
+    "id": "caramund",
+    "views": [
+      {
+        "colors": 24,
+        "semi": 0,
+        "opaque": 2001,
+        "pass": true,
+        "file": "frente-sw.png",
+        "height": 80,
+        "width": 80,
+        "bounds": {
+          "height": 64,
+          "x": 14,
+          "width": 52,
+          "y": 3
+        }
+      },
+      {
+        "colors": 24,
+        "semi": 0,
+        "opaque": 1919,
+        "pass": true,
+        "file": "costas-nw.png",
+        "height": 80,
+        "width": 80,
+        "bounds": {
+          "height": 63,
+          "x": 15,
+          "width": 51,
+          "y": 4
+        }
+      }
+    ],
+    "pass": true,
+    "editable_source": true,
+    "sheet_matches_views": true
+  },
+  {
+    "id": "chaspiral-imperial",
+    "views": [
+      {
+        "colors": 24,
+        "semi": 0,
+        "opaque": 2190,
+        "pass": true,
+        "file": "frente-sw.png",
+        "height": 80,
+        "width": 80,
+        "bounds": {
+          "height": 61,
+          "x": 13,
+          "width": 55,
+          "y": 6
+        }
+      },
+      {
+        "colors": 24,
+        "semi": 0,
+        "opaque": 2175,
+        "pass": true,
+        "file": "costas-nw.png",
+        "height": 80,
+        "width": 80,
+        "bounds": {
+          "height": 64,
+          "x": 12,
+          "width": 56,
+          "y": 3
+        }
+      }
+    ],
+    "pass": true,
+    "editable_source": true,
+    "sheet_matches_views": true
+  },
+  {
+    "id": "cidraco",
+    "views": [
+      {
+        "colors": 24,
+        "semi": 0,
+        "opaque": 2599,
+        "pass": true,
+        "file": "frente-sw.png",
+        "height": 80,
+        "width": 80,
+        "bounds": {
+          "height": 64,
+          "x": 9,
+          "width": 62,
+          "y": 3
+        }
+      },
+      {
+        "colors": 24,
+        "semi": 0,
+        "opaque": 2449,
+        "pass": true,
+        "file": "costas-nw.png",
+        "height": 80,
+        "width": 80,
+        "bounds": {
+          "height": 63,
+          "x": 10,
+          "width": 61,
+          "y": 4
+        }
+      }
+    ],
+    "pass": true,
+    "editable_source": true,
+    "sheet_matches_views": true
+  },
+  {
+    "id": "dobracula",
+    "views": [
+      {
+        "colors": 24,
+        "semi": 0,
+        "opaque": 2062,
+        "pass": true,
+        "file": "frente-sw.png",
+        "height": 80,
+        "width": 80,
+        "bounds": {
+          "height": 64,
+          "x": 13,
+          "width": 54,
+          "y": 3
+        }
+      },
+      {
+        "colors": 24,
+        "semi": 0,
+        "opaque": 1960,
+        "pass": true,
+        "file": "costas-nw.png",
+        "height": 80,
+        "width": 80,
+        "bounds": {
+          "height": 63,
+          "x": 12,
+          "width": 55,
+          "y": 4
+        }
+      }
+    ],
+    "pass": true,
+    "editable_source": true,
+    "sheet_matches_views": true
+  },
+  {
+    "id": "vesperalia",
+    "views": [
+      {
+        "colors": 24,
+        "semi": 0,
+        "opaque": 2005,
+        "pass": true,
+        "file": "frente-sw.png",
+        "height": 80,
+        "width": 80,
+        "bounds": {
+          "height": 63,
+          "x": 11,
+          "width": 57,
+          "y": 4
+        }
+      },
+      {
+        "colors": 24,
+        "semi": 0,
+        "opaque": 1976,
+        "pass": true,
+        "file": "costas-nw.png",
+        "height": 80,
+        "width": 80,
+        "bounds": {
+          "height": 64,
+          "x": 12,
+          "width": 56,
+          "y": 3
+        }
+      }
+    ],
+    "pass": true,
+    "editable_source": true,
+    "sheet_matches_views": true
+  },
+  {
+    "id": "gambalhote-adult",
+    "views": [
+      {
+        "colors": 24,
+        "semi": 0,
+        "opaque": 1578,
+        "pass": true,
+        "file": "frente-sw.png",
+        "height": 80,
+        "width": 80,
+        "bounds": {
+          "height": 63,
+          "x": 17,
+          "width": 45,
+          "y": 4
+        }
+      },
+      {
+        "colors": 23,
+        "semi": 0,
+        "opaque": 1534,
+        "pass": true,
+        "file": "costas-nw.png",
+        "height": 80,
+        "width": 80,
+        "bounds": {
+          "height": 64,
+          "x": 18,
+          "width": 44,
+          "y": 3
+        }
+      }
+    ],
+    "pass": true,
+    "editable_source": true,
+    "sheet_matches_views": true
+  },
+  {
+    "id": "noctiluna",
+    "views": [
+      {
+        "colors": 24,
+        "semi": 0,
+        "opaque": 2164,
+        "pass": true,
+        "file": "frente-sw.png",
+        "height": 80,
+        "width": 80,
+        "bounds": {
+          "height": 64,
+          "x": 11,
+          "width": 57,
+          "y": 3
+        }
+      },
+      {
+        "colors": 23,
+        "semi": 0,
+        "opaque": 1974,
+        "pass": true,
+        "file": "costas-nw.png",
+        "height": 80,
+        "width": 80,
+        "bounds": {
+          "height": 63,
+          "x": 12,
+          "width": 56,
+          "y": 4
+        }
+      }
+    ],
+    "pass": true,
+    "editable_source": true,
+    "sheet_matches_views": true
+  },
+  {
+    "id": "geordraco",
+    "views": [
+      {
+        "colors": 24,
+        "semi": 0,
+        "opaque": 2630,
+        "pass": true,
+        "file": "frente-sw.png",
+        "height": 80,
+        "width": 80,
+        "bounds": {
+          "height": 64,
+          "x": 8,
+          "width": 65,
+          "y": 3
+        }
+      },
+      {
+        "colors": 24,
+        "semi": 0,
+        "opaque": 2407,
+        "pass": true,
+        "file": "costas-nw.png",
+        "height": 80,
+        "width": 80,
+        "bounds": {
+          "height": 61,
+          "x": 7,
+          "width": 66,
+          "y": 6
+        }
+      }
+    ],
+    "pass": true,
+    "editable_source": true,
+    "sheet_matches_views": true
+  },
+  {
+    "id": "joanacendra",
+    "views": [
+      {
+        "colors": 24,
+        "semi": 0,
+        "opaque": 2109,
+        "pass": true,
+        "file": "frente-sw.png",
+        "height": 80,
+        "width": 80,
+        "bounds": {
+          "height": 64,
+          "x": 8,
+          "width": 64,
+          "y": 3
+        }
+      },
+      {
+        "colors": 24,
+        "semi": 0,
+        "opaque": 1877,
+        "pass": true,
+        "file": "costas-nw.png",
+        "height": 80,
+        "width": 80,
+        "bounds": {
+          "height": 63,
+          "x": 12,
+          "width": 57,
+          "y": 4
+        }
+      }
+    ],
+    "pass": true,
+    "editable_source": true,
+    "sheet_matches_views": true
+  },
+  {
+    "id": "lacustrel",
+    "views": [
+      {
+        "colors": 24,
+        "semi": 0,
+        "opaque": 2441,
+        "pass": true,
+        "file": "frente-sw.png",
+        "height": 80,
+        "width": 80,
+        "bounds": {
+          "height": 64,
+          "x": 10,
+          "width": 60,
+          "y": 3
+        }
+      },
+      {
+        "colors": 21,
+        "semi": 0,
+        "opaque": 2286,
+        "pass": true,
+        "file": "costas-nw.png",
+        "height": 80,
+        "width": 80,
+        "bounds": {
+          "height": 63,
+          "x": 12,
+          "width": 57,
+          "y": 4
+        }
+      }
+    ],
+    "pass": true,
+    "editable_source": true,
+    "sheet_matches_views": true
+  },
+  {
+    "id": "voto-do-elo",
+    "views": [
+      {
+        "colors": 24,
+        "semi": 0,
+        "opaque": 2027,
+        "pass": true,
+        "file": "frente-sw.png",
+        "height": 80,
+        "width": 80,
+        "bounds": {
+          "height": 64,
+          "x": 14,
+          "width": 52,
+          "y": 3
+        }
+      },
+      {
+        "colors": 23,
+        "semi": 0,
+        "opaque": 1886,
+        "pass": true,
+        "file": "costas-nw.png",
+        "height": 80,
+        "width": 80,
+        "bounds": {
+          "height": 63,
+          "x": 16,
+          "width": 49,
+          "y": 4
+        }
+      }
+    ],
+    "pass": true,
+    "editable_source": true,
+    "sheet_matches_views": true
+  },
+  {
+    "id": "alvacordo",
+    "views": [
+      {
+        "colors": 19,
+        "semi": 0,
+        "opaque": 2237,
+        "pass": true,
+        "file": "frente-sw.png",
+        "height": 80,
+        "width": 80,
+        "bounds": {
+          "height": 60,
+          "x": 10,
+          "width": 59,
+          "y": 6
+        }
+      },
+      {
+        "colors": 19,
+        "semi": 0,
+        "opaque": 2288,
+        "pass": true,
+        "file": "costas-nw.png",
+        "height": 80,
+        "width": 80,
+        "bounds": {
+          "height": 67,
+          "x": 11,
+          "width": 58,
+          "y": 5
+        }
+      }
+    ],
+    "pass": true,
+    "editable_source": true,
+    "sheet_matches_views": true
+  },
+  {
+    "id": "rabbitknight",
+    "views": [
+      {
+        "colors": 24,
+        "semi": 0,
+        "opaque": 1844,
+        "pass": true,
+        "file": "frente-sw.png",
+        "height": 80,
+        "width": 80,
+        "bounds": {
+          "height": 64,
+          "x": 15,
+          "width": 50,
+          "y": 3
+        }
+      },
+      {
+        "colors": 24,
+        "semi": 0,
+        "opaque": 1741,
+        "pass": true,
+        "file": "costas-nw.png",
+        "height": 80,
+        "width": 80,
+        "bounds": {
+          "height": 62,
+          "x": 14,
+          "width": 51,
+          "y": 5
+        }
+      }
+    ],
+    "pass": true,
+    "editable_source": true,
+    "sheet_matches_views": true
+  },
+  {
+    "id": "rabbito-conde-da-ultima-hora",
+    "views": [
+      {
+        "colors": 24,
+        "semi": 0,
+        "opaque": 1866,
+        "pass": true,
+        "file": "frente-sw.png",
+        "height": 80,
+        "width": 80,
+        "bounds": {
+          "height": 64,
+          "x": 15,
+          "width": 51,
+          "y": 3
+        }
+      },
+      {
+        "colors": 24,
+        "semi": 0,
+        "opaque": 1778,
+        "pass": true,
+        "file": "costas-nw.png",
+        "height": 80,
+        "width": 80,
+        "bounds": {
+          "height": 61,
+          "x": 14,
+          "width": 52,
+          "y": 6
+        }
+      }
+    ],
+    "pass": true,
+    "editable_source": true,
+    "sheet_matches_views": true
+  },
+  {
+    "id": "riscarion",
+    "views": [
+      {
+        "colors": 24,
+        "semi": 0,
+        "opaque": 2080,
+        "pass": true,
+        "file": "frente-sw.png",
+        "height": 80,
+        "width": 80,
+        "bounds": {
+          "height": 64,
+          "x": 8,
+          "width": 65,
+          "y": 3
+        }
+      },
+      {
+        "colors": 24,
+        "semi": 0,
+        "opaque": 1905,
+        "pass": true,
+        "file": "costas-nw.png",
+        "height": 80,
+        "width": 80,
+        "bounds": {
+          "height": 63,
+          "x": 7,
+          "width": 66,
+          "y": 4
+        }
+      }
+    ],
+    "pass": true,
+    "editable_source": true,
+    "sheet_matches_views": true
+  },
+  {
+    "id": "rolandor",
+    "views": [
+      {
+        "colors": 24,
+        "semi": 0,
+        "opaque": 2927,
+        "pass": true,
+        "file": "frente-sw.png",
+        "height": 80,
+        "width": 80,
+        "bounds": {
+          "height": 64,
+          "x": 8,
+          "width": 64,
+          "y": 3
+        }
+      },
+      {
+        "colors": 24,
+        "semi": 0,
+        "opaque": 2786,
+        "pass": true,
+        "file": "costas-nw.png",
+        "height": 80,
+        "width": 80,
+        "bounds": {
+          "height": 64,
+          "x": 6,
+          "width": 67,
+          "y": 3
+        }
+      }
+    ],
+    "pass": true,
+    "editable_source": true,
+    "sheet_matches_views": true
+  },
+  {
+    "id": "tomoeryu",
+    "views": [
+      {
+        "colors": 24,
+        "semi": 0,
+        "opaque": 2048,
+        "pass": true,
+        "file": "frente-sw.png",
+        "height": 80,
+        "width": 80,
+        "bounds": {
+          "height": 64,
+          "x": 10,
+          "width": 60,
+          "y": 3
+        }
+      },
+      {
+        "colors": 24,
+        "semi": 0,
+        "opaque": 1938,
+        "pass": true,
+        "file": "costas-nw.png",
+        "height": 80,
+        "width": 80,
+        "bounds": {
+          "height": 62,
+          "x": 9,
+          "width": 61,
+          "y": 5
+        }
+      }
+    ],
+    "pass": true,
+    "editable_source": true,
+    "sheet_matches_views": true
+  },
+  {
+    "id": "tramadraco",
+    "views": [
+      {
+        "colors": 24,
+        "semi": 0,
+        "opaque": 2590,
+        "pass": true,
+        "file": "frente-sw.png",
+        "height": 80,
+        "width": 80,
+        "bounds": {
+          "height": 64,
+          "x": 7,
+          "width": 65,
+          "y": 3
+        }
+      },
+      {
+        "colors": 24,
+        "semi": 0,
+        "opaque": 2441,
+        "pass": true,
+        "file": "costas-nw.png",
+        "height": 80,
+        "width": 80,
+        "bounds": {
+          "height": 63,
+          "x": 10,
+          "width": 60,
+          "y": 4
+        }
+      }
+    ],
+    "pass": true,
+    "editable_source": true,
+    "sheet_matches_views": true
+  },
+  {
+    "id": "tricordio",
+    "views": [
+      {
+        "colors": 24,
+        "semi": 0,
+        "opaque": 1977,
+        "pass": true,
+        "file": "frente-sw.png",
+        "height": 80,
+        "width": 80,
+        "bounds": {
+          "height": 64,
+          "x": 16,
+          "width": 48,
+          "y": 3
+        }
+      },
+      {
+        "colors": 24,
+        "semi": 0,
+        "opaque": 1852,
+        "pass": true,
+        "file": "costas-nw.png",
+        "height": 80,
+        "width": 80,
+        "bounds": {
+          "height": 62,
+          "x": 15,
+          "width": 49,
+          "y": 5
+        }
+      }
+    ],
+    "pass": true,
+    "editable_source": true,
+    "sheet_matches_views": true
+  },
+  {
+    "id": "valdrisa",
+    "views": [
+      {
+        "colors": 23,
+        "semi": 0,
+        "opaque": 2224,
+        "pass": true,
+        "file": "frente-sw.png",
+        "height": 80,
+        "width": 80,
+        "bounds": {
+          "height": 59,
+          "x": 7,
+          "width": 67,
+          "y": 8
+        }
+      },
+      {
+        "colors": 24,
+        "semi": 0,
+        "opaque": 2223,
+        "pass": true,
+        "file": "costas-nw.png",
+        "height": 80,
+        "width": 80,
+        "bounds": {
+          "height": 63,
+          "x": 5,
+          "width": 70,
+          "y": 4
+        }
+      }
+    ],
+    "pass": true,
+    "editable_source": true,
+    "sheet_matches_views": true
+  },
+  {
+    "id": "seraf-seda",
+    "views": [
+      {
+        "colors": 24,
+        "semi": 0,
+        "opaque": 2363,
+        "pass": true,
+        "file": "frente-sw.png",
+        "height": 80,
+        "width": 80,
+        "bounds": {
+          "height": 63,
+          "x": 10,
+          "width": 61,
+          "y": 4
+        }
+      },
+      {
+        "colors": 24,
+        "semi": 0,
+        "opaque": 2349,
+        "pass": true,
+        "file": "costas-nw.png",
+        "height": 80,
+        "width": 80,
+        "bounds": {
+          "height": 64,
+          "x": 9,
+          "width": 62,
+          "y": 3
+        }
+      }
+    ],
+    "pass": true,
+    "editable_source": true,
+    "sheet_matches_views": true
+  },
+  {
+    "id": "yaguarion",
+    "views": [
+      {
+        "colors": 24,
+        "semi": 0,
+        "opaque": 2139,
+        "pass": true,
+        "file": "frente-sw.png",
+        "height": 80,
+        "width": 80,
+        "bounds": {
+          "height": 64,
+          "x": 13,
+          "width": 53,
+          "y": 3
+        }
+      },
+      {
+        "colors": 24,
+        "semi": 0,
+        "opaque": 2048,
+        "pass": true,
+        "file": "costas-nw.png",
+        "height": 80,
+        "width": 80,
+        "bounds": {
+          "height": 63,
+          "x": 14,
+          "width": 52,
+          "y": 4
+        }
+      }
+    ],
+    "pass": true,
+    "editable_source": true,
+    "sheet_matches_views": true
+  }
+]

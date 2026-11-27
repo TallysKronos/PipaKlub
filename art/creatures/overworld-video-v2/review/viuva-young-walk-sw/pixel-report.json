@@ -1,0 +1,94 @@
+{
+  "status": "draft: needs pose/face/pixel review before integration",
+  "cell": [
+    112,
+    112
+  ],
+  "pivot": [
+    56,
+    100
+  ],
+  "colors": 20,
+  "poses": [
+    {
+      "frame": 0,
+      "bbox": [
+        24,
+        29,
+        89,
+        100
+      ],
+      "opaque_pixels": 2266
+    },
+    {
+      "frame": 1,
+      "bbox": [
+        27,
+        30,
+        89,
+        104
+      ],
+      "opaque_pixels": 2239
+    },
+    {
+      "frame": 2,
+      "bbox": [
+        23,
+        30,
+        89,
+        102
+      ],
+      "opaque_pixels": 2251
+    },
+    {
+      "frame": 3,
+      "bbox": [
+        21,
+        30,
+        89,
+        100
+      ],
+      "opaque_pixels": 2243
+    },
+    {
+      "frame": 4,
+      "bbox": [
+        26,
+        30,
+        89,
+        100
+      ],
+      "opaque_pixels": 2253
+    },
+    {
+      "frame": 5,
+      "bbox": [
+        27,
+        30,
+        89,
+        103
+      ],
+      "opaque_pixels": 2182
+    },
+    {
+      "frame": 6,
+      "bbox": [
+        19,
+        30,
+        89,
+        102
+      ],
+      "opaque_pixels": 2256
+    },
+    {
+      "frame": 7,
+      "bbox": [
+        23,
+        30,
+        89,
+        100
+      ],
+      "opaque_pixels": 2265
+    }
+  ]
+}

@@ -57,11 +57,18 @@ func bind(node: Node) -> void:
 	if kind == "battle":
 		if model.has_signal("damage_applied"):
 			model.damage_applied.connect(_damage)
-			model.combat_feedback.connect(func(event: Dictionary): audio.play_event("battle.block" if event.kind == "block" else "battle.evade"))
+			model.combat_feedback.connect(_combat_feedback)
 		if _has(model, "intro") and model.intro > 0:
 			audio.play_event("battle.boss_intro" if model.q.get("boss", false) else "battle.encounter")
 		_capture_battle(node, record, true)
 	else: record.old = _workshop_state(model.run)
+
+func _combat_feedback(event: Dictionary) -> void:
+	match event.kind:
+		"block": audio.play_event("battle.block")
+		"heal": audio.play_event("ui.confirm")
+		"heal_interrupted", "rebicar": pass # The confirmed impact / pull already supplies the cue.
+		_: audio.play_event("battle.evade")
 
 func _damage(event: Dictionary) -> void:
 	# A decisive impact takes the voice slot instead of layering several cues.
@@ -123,7 +130,8 @@ func _capture_battle(view: Node, record: Dictionary, quiet: bool = false) -> voi
 		if float(a.counter) <= 0 and float(b.counter) > 0: audio.play_event("battle.counter")
 		if index == 0:
 			if intro <= 0 and outcome.is_empty():
-				for attempt: Array in [["cut", 12, "attackCooldown"], ["dodge", 18, "dodgeCooldown"], ["line", 28, "lineCooldown"], ["skill", 25, "skillCooldown"]]:
+				var pilot: bool = model.has_method("uses_soulflight_pilot") and model.uses_soulflight_pilot()
+				for attempt: Array in [["cut", 12, "attackCooldown"], ["dodge", 18, "dodgeCooldown"], ["line", 12 if pilot else 28, "lineCooldown"], ["skill", 25, "skillCooldown"]]:
 					if bool(held[attempt[0]]) and not bool(old.held.get(attempt[0], false)) and float(a.energy) < float(attempt[1]) and float(b[attempt[2]]) <= float(a[attempt[2]]) + .08: audio.play_event("battle.no_energy")
 			if float(a.energy) < 40 and float(b.energy) >= 40: audio.play_event("battle.energy_ready")
 			if float(a.guardCooldown) > 0 and float(b.guardCooldown) <= 0: audio.play_event("battle.cooldown_ready")

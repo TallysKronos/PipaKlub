@@ -1,0 +1,381 @@
+{
+  "version": 1,
+  "status": "poses-estaticas-concluidas-revisadas",
+  "validation": { "characters": 25, "views": 50, "passed": 25, "editableSources": 25, "report": "validacao.json", "visualReview": "revisao.md", "runtimeTest": false },
+  "cell": {
+    "width": 80,
+    "height": 80
+  },
+  "sheet": {
+    "width": 160,
+    "height": 80
+  },
+  "directions": [
+    {
+      "id": "sw",
+      "frame": 0,
+      "x": 0,
+      "y": 0
+    },
+    {
+      "id": "nw",
+      "frame": 1,
+      "x": 80,
+      "y": 0
+    }
+  ],
+  "animations": [],
+  "filter": "nearest",
+  "characters": [
+    {
+      "id": "anaconda-cavaleiro",
+      "name": "Adulto — cavaleiro do retrato",
+      "identity": "art/creatures/anaconda-retrato-family-v1/anaconda-cavaleiro/concept-v1/concept.png",
+      "identityStatus": "Aprovado visualmente",
+      "sheet": "anaconda-cavaleiro/duas-vistas.png",
+      "source": "anaconda-cavaleiro/anaconda-cavaleiro-overworld.aseprite",
+      "pivot": {
+        "x": 40,
+        "y": 66
+      },
+      "pivotStatus": "proposto-sem-teste-em-movimento",
+      "generation": "anaconda-cavaleiro/geracao.png"
+    },
+    {
+      "id": "bradamara",
+      "name": "Bradamara",
+      "identity": "art/creatures/bradamara/concept-v1/concept.png",
+      "identityStatus": "Proposto",
+      "sheet": "bradamara/duas-vistas.png",
+      "source": "bradamara/bradamara-overworld.aseprite",
+      "pivot": {
+        "x": 40,
+        "y": 66
+      },
+      "pivotStatus": "proposto-sem-teste-em-movimento",
+      "generation": "bradamara/geracao.png"
+    },
+    {
+      "id": "capibaluarte",
+      "name": "Capibaluarte",
+      "identity": "art/creatures/onze-cavaleiros-v1/capibaluarte/concept-v1/concept.png",
+      "identityStatus": "Consultar decisão na fonte",
+      "sheet": "capibaluarte/duas-vistas.png",
+      "source": "capibaluarte/capibaluarte-overworld.aseprite",
+      "pivot": {
+        "x": 40,
+        "y": 66
+      },
+      "pivotStatus": "proposto-sem-teste-em-movimento",
+      "generation": "capibaluarte/geracao.png"
+    },
+    {
+      "id": "caramund",
+      "name": "Caramund (nome proposto)",
+      "identity": "art/creatures/caramund/concept-v1/concept.png",
+      "identityStatus": "Proposto",
+      "sheet": "caramund/duas-vistas.png",
+      "source": "caramund/caramund-overworld.aseprite",
+      "pivot": {
+        "x": 40,
+        "y": 66
+      },
+      "pivotStatus": "proposto-sem-teste-em-movimento",
+      "generation": "caramund/geracao.png"
+    },
+    {
+      "id": "chaspiral-imperial",
+      "name": "Chaspiral imperial (rótulo)",
+      "identity": "art/creatures/onze-cavaleiros-v1/chaspiral-imperial/concept-v1/concept.png",
+      "identityStatus": "Aprovado visualmente",
+      "sheet": "chaspiral-imperial/duas-vistas.png",
+      "source": "chaspiral-imperial/chaspiral-imperial-overworld.aseprite",
+      "pivot": {
+        "x": 40,
+        "y": 66
+      },
+      "pivotStatus": "proposto-sem-teste-em-movimento",
+      "generation": "chaspiral-imperial/geracao.png"
+    },
+    {
+      "id": "cidraco",
+      "name": "Cidraco",
+      "identity": "art/creatures/cidraco/concept-v1/concept.png",
+      "identityStatus": "Proposto",
+      "sheet": "cidraco/duas-vistas.png",
+      "source": "cidraco/cidraco-overworld.aseprite",
+      "pivot": {
+        "x": 40,
+        "y": 66
+      },
+      "pivotStatus": "proposto-sem-teste-em-movimento",
+      "generation": "cidraco/geracao.png"
+    },
+    {
+      "id": "dobracula",
+      "name": "Dobrácula",
+      "identity": "art/creatures/onze-cavaleiros-v1/dobracula/concept-v1/concept.png",
+      "identityStatus": "Aprovado visualmente",
+      "sheet": "dobracula/duas-vistas.png",
+      "source": "dobracula/dobracula-overworld.aseprite",
+      "pivot": {
+        "x": 40,
+        "y": 66
+      },
+      "pivotStatus": "proposto-sem-teste-em-movimento",
+      "generation": "dobracula/geracao.png"
+    },
+    {
+      "id": "vesperalia",
+      "name": "Vesperália",
+      "identity": "art/creatures/onze-cavaleiros-v1/vesperalia/concept-v1/concept.png",
+      "identityStatus": "Aprovado visualmente",
+      "sheet": "vesperalia/duas-vistas.png",
+      "source": "vesperalia/vesperalia-overworld.aseprite",
+      "pivot": {
+        "x": 40,
+        "y": 66
+      },
+      "pivotStatus": "proposto-sem-teste-em-movimento",
+      "generation": "vesperalia/geracao.png"
+    },
+    {
+      "id": "gambalhote-adult",
+      "name": "Adulto (nome pendente)",
+      "identity": "art/creatures/gambalhote/gambalhote-adult/concept-v2/concept.png",
+      "identityStatus": "Aprovado visualmente",
+      "sheet": "gambalhote-adult/duas-vistas.png",
+      "source": "gambalhote-adult/gambalhote-adult-overworld.aseprite",
+      "pivot": {
+        "x": 40,
+        "y": 66
+      },
+      "pivotStatus": "proposto-sem-teste-em-movimento",
+      "generation": "gambalhote-adult/geracao.png"
+    },
+    {
+      "id": "noctiluna",
+      "name": "Adulta — Noctiluna (nome proposto)",
+      "identity": "art/creatures/gata-lunar-family-v1/noctiluna/concept-v1/concept.png",
+      "identityStatus": "Aprovado visualmente",
+      "sheet": "noctiluna/duas-vistas.png",
+      "source": "noctiluna/noctiluna-overworld.aseprite",
+      "pivot": {
+        "x": 40,
+        "y": 66
+      },
+      "pivotStatus": "proposto-sem-teste-em-movimento",
+      "generation": "noctiluna/geracao.png"
+    },
+    {
+      "id": "geordraco",
+      "name": "Geordraco",
+      "identity": "art/creatures/geordraco/concept-v1/concept.png",
+      "identityStatus": "Proposto",
+      "sheet": "geordraco/duas-vistas.png",
+      "source": "geordraco/geordraco-overworld.aseprite",
+      "pivot": {
+        "x": 40,
+        "y": 66
+      },
+      "pivotStatus": "proposto-sem-teste-em-movimento",
+      "generation": "geordraco/geracao.png"
+    },
+    {
+      "id": "joanacendra",
+      "name": "Joanacendra",
+      "identity": "art/creatures/joanacendra/concept-v1/concept.png",
+      "identityStatus": "Proposto",
+      "sheet": "joanacendra/duas-vistas.png",
+      "source": "joanacendra/joanacendra-overworld.aseprite",
+      "pivot": {
+        "x": 40,
+        "y": 66
+      },
+      "pivotStatus": "proposto-sem-teste-em-movimento",
+      "generation": "joanacendra/geracao.png"
+    },
+    {
+      "id": "lacustrel",
+      "name": "Lacustrel",
+      "identity": "art/creatures/lacustrel/concept-v1/concept.png",
+      "identityStatus": "Proposto",
+      "sheet": "lacustrel/duas-vistas.png",
+      "source": "lacustrel/lacustrel-overworld.aseprite",
+      "pivot": {
+        "x": 40,
+        "y": 66
+      },
+      "pivotStatus": "proposto-sem-teste-em-movimento",
+      "generation": "lacustrel/geracao.png"
+    },
+    {
+      "id": "voto-do-elo",
+      "name": "Voto do Elo",
+      "identity": "art/creatures/lobo-cordeiro-family-v1/voto-do-elo/concept-v1/concept.png",
+      "identityStatus": "Proposto",
+      "sheet": "voto-do-elo/duas-vistas.png",
+      "source": "voto-do-elo/voto-do-elo-overworld.aseprite",
+      "pivot": {
+        "x": 40,
+        "y": 66
+      },
+      "pivotStatus": "proposto-sem-teste-em-movimento",
+      "generation": "voto-do-elo/geracao.png"
+    },
+    {
+      "id": "alvacordo",
+      "name": "Alvacordo",
+      "identity": "art/creatures/alvacordo-family-v1/alvacordo/concept-v4/concept.png",
+      "identityStatus": "Aprovado visualmente",
+      "sheet": "alvacordo/duas-vistas.png",
+      "source": "alvacordo/alvacordo-overworld.aseprite",
+      "pivot": {
+        "x": 40,
+        "y": 65
+      },
+      "pivotStatus": "proposto-sem-teste-em-movimento",
+      "generation": "../alvacordo-family-v1/alvacordo/overworld-diagonal-v1"
+    },
+    {
+      "id": "rabbitknight",
+      "name": "Rabbitknight",
+      "identity": "art/creatures/rabbito-family-v1/rabbitknight/concept-v3/concept.png",
+      "identityStatus": "Aprovado visualmente",
+      "sheet": "rabbitknight/duas-vistas.png",
+      "source": "rabbitknight/rabbitknight-overworld.aseprite",
+      "pivot": {
+        "x": 40,
+        "y": 66
+      },
+      "pivotStatus": "proposto-sem-teste-em-movimento",
+      "generation": "rabbitknight/geracao.png"
+    },
+    {
+      "id": "rabbito-conde-da-ultima-hora",
+      "name": "Conde da Última Hora (proposta)",
+      "identity": "art/creatures/rabbito-family-v1/conde-da-ultima-hora/concept-v2/concept.png",
+      "identityStatus": "Aprovado visualmente",
+      "sheet": "rabbito-conde-da-ultima-hora/duas-vistas.png",
+      "source": "rabbito-conde-da-ultima-hora/rabbito-conde-da-ultima-hora-overworld.aseprite",
+      "pivot": {
+        "x": 40,
+        "y": 66
+      },
+      "pivotStatus": "proposto-sem-teste-em-movimento",
+      "generation": "rabbito-conde-da-ultima-hora/geracao.png"
+    },
+    {
+      "id": "riscarion",
+      "name": "Riscárion",
+      "identity": "art/creatures/onze-cavaleiros-v1/riscarion/concept-v1/concept.png",
+      "identityStatus": "Aprovado visualmente",
+      "sheet": "riscarion/duas-vistas.png",
+      "source": "riscarion/riscarion-overworld.aseprite",
+      "pivot": {
+        "x": 40,
+        "y": 66
+      },
+      "pivotStatus": "proposto-sem-teste-em-movimento",
+      "generation": "riscarion/geracao.png"
+    },
+    {
+      "id": "rolandor",
+      "name": "Rolandor",
+      "identity": "art/creatures/rolandor/concept-v1/concept.png",
+      "identityStatus": "Proposto",
+      "sheet": "rolandor/duas-vistas.png",
+      "source": "rolandor/rolandor-overworld.aseprite",
+      "pivot": {
+        "x": 40,
+        "y": 66
+      },
+      "pivotStatus": "proposto-sem-teste-em-movimento",
+      "generation": "rolandor/geracao.png"
+    },
+    {
+      "id": "tomoeryu",
+      "name": "Tomoeryu",
+      "identity": "art/creatures/tomoeryu/concept-v1/concept.png",
+      "identityStatus": "Proposto",
+      "sheet": "tomoeryu/duas-vistas.png",
+      "source": "tomoeryu/tomoeryu-overworld.aseprite",
+      "pivot": {
+        "x": 40,
+        "y": 66
+      },
+      "pivotStatus": "proposto-sem-teste-em-movimento",
+      "generation": "tomoeryu/geracao.png"
+    },
+    {
+      "id": "tramadraco",
+      "name": "Tramadraco — cavaleiro (nome proposto)",
+      "identity": "art/creatures/tramino-family-v1/tramadraco/concept-v3/concept.png",
+      "identityStatus": "Proposto",
+      "sheet": "tramadraco/duas-vistas.png",
+      "source": "tramadraco/tramadraco-overworld.aseprite",
+      "pivot": {
+        "x": 40,
+        "y": 66
+      },
+      "pivotStatus": "proposto-sem-teste-em-movimento",
+      "generation": "tramadraco/geracao.png"
+    },
+    {
+      "id": "tricordio",
+      "name": "Tricórdio",
+      "identity": "art/creatures/onze-cavaleiros-v1/tricordio/concept-v4/concept.png",
+      "identityStatus": "Aprovado visualmente",
+      "sheet": "tricordio/duas-vistas.png",
+      "source": "tricordio/tricordio-overworld.aseprite",
+      "pivot": {
+        "x": 40,
+        "y": 66
+      },
+      "pivotStatus": "proposto-sem-teste-em-movimento",
+      "generation": "tricordio/geracao.png"
+    },
+    {
+      "id": "valdrisa",
+      "name": "Valdrisa",
+      "identity": "art/creatures/valdrisa/concept-v2/concept.png",
+      "identityStatus": "Proposto",
+      "sheet": "valdrisa/duas-vistas.png",
+      "source": "valdrisa/valdrisa-overworld.aseprite",
+      "pivot": {
+        "x": 40,
+        "y": 66
+      },
+      "pivotStatus": "proposto-sem-teste-em-movimento",
+      "generation": "valdrisa/geracao.png"
+    },
+    {
+      "id": "seraf-seda",
+      "name": "Adulta — Seraf Seda (nome proposto)",
+      "identity": "art/creatures/viuva-anjo-family-v1/seraf-seda/concept-v1/concept.png",
+      "identityStatus": "Aprovado visualmente",
+      "sheet": "seraf-seda/duas-vistas.png",
+      "source": "seraf-seda/seraf-seda-overworld.aseprite",
+      "pivot": {
+        "x": 40,
+        "y": 66
+      },
+      "pivotStatus": "proposto-sem-teste-em-movimento",
+      "generation": "seraf-seda/geracao.png"
+    },
+    {
+      "id": "yaguarion",
+      "name": "Yaguarion",
+      "identity": "art/creatures/onze-cavaleiros-v1/yaguarion/concept-v2/concept.png",
+      "identityStatus": "Aprovado visualmente",
+      "sheet": "yaguarion/duas-vistas.png",
+      "source": "yaguarion/yaguarion-overworld.aseprite",
+      "pivot": {
+        "x": 40,
+        "y": 66
+      },
+      "pivotStatus": "proposto-sem-teste-em-movimento",
+      "generation": "yaguarion/geracao.png"
+    }
+  ]
+}

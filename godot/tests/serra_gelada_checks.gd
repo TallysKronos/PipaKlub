@@ -1,6 +1,6 @@
 extends SceneTree
 ## Serra Gelada (11/11/2026): três mapas de gelo encadeados (A → B → C), cachoeiras de água e
-## congeladas, e o chefe Borealvo na Coroa Glacial.
+## congeladas, e o chefe Runalce na Coroa Glacial.
 const CP = preload("res://scripts/campaign/park_checkpoint.gd")
 const Encounters = preload("res://scripts/campaign/encounters.gd")
 const Model = preload("res://scripts/campaign/encounter_model.gd")
@@ -77,7 +77,7 @@ func run() -> void:
 	var started := encounters.start_geleira_boss(near)
 	check(started.status == "ok", "duelo começa: " + str(started.get("status")))
 	var enc: Dictionary = session.snapshot().player.get("encounter", {})
-	check(enc.get("kind", "") == "geleira-boss" and enc.state.q.boss and enc.state.enemyModelId == "borealvo", "Borealvo é chefe")
+	check(enc.get("kind", "") == "geleira-boss" and enc.state.q.boss and enc.state.enemyModelId == "runalce", "Runalce é chefe")
 	check(not CP.allowed(shrine, session.snapshot().player, "serra-gelada-c"), "santuário fechado antes")
 	var model := Model.new()
 	model.restore(enc.state)

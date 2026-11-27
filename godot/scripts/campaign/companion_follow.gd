@@ -13,8 +13,13 @@ const PILOT_SHEET := "res://assets/campaign/overworld-v2/azulfazo/duas-vistas.pn
 const PILOT_CELL := Vector2(112, 112)
 const REVIEWED_PATH := "res://assets/campaign/overworld-v2/manifest.json"
 const ANIMATIONS_PATH := "res://assets/campaign/overworld-animations-v1/manifest.json"
+const RETALHO_IDLE := preload("res://assets/campaign/retalho-v1/overworld-idle-eight.png")
+const RETALHO_WALK := preload("res://assets/campaign/retalho-v1/overworld-walk-eight.png")
+const RETALHO_CELL := Vector2i(64, 96)
+const NpcPixels = preload("res://scripts/npc_pixel_sprite.gd")
 static var animation_manifest: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(ANIMATIONS_PATH))
 static var animation_cache: Dictionary = {}
+static var _retalho_bounds: Dictionary = {}
 static var reviewed_sheets: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(REVIEWED_PATH))
 const OVERWORLD_ALIASES := {
 	"basica": "carcara",
@@ -68,6 +73,19 @@ static func sprite_scale(model_id: String, kael_scale: float) -> float:
 	return kael_scale if reviewed_sheets.has(sheet_id) else kael_scale / Avatar.OVERWORLD_SCALE * SIZE
 
 static func setup_overworld_art(sprite: Sprite2D, model_id: String, kael_scale: float) -> bool:
+	if model_id == "retalho-original":
+		sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+		sprite.region_enabled = true
+		sprite.region_filter_clip_enabled = true
+		sprite.centered = true
+		sprite.material = null
+		sprite.scale = Vector2.ONE * (NpcPixels.height_for("mae", kael_scale) / 82.0)
+		sprite.offset = Vector2(0, -44)
+		sprite.set_meta("animation_model", model_id)
+		sprite.set_meta("animation_phase", 0.0)
+		sprite.set_meta("overworld_bounds", [])
+		orient(sprite, "se")
+		return true
 	var sheet := overworld_texture(model_id)
 	if sheet == null: return false
 	sprite.texture = sheet
@@ -81,8 +99,8 @@ static func setup_overworld_art(sprite: Sprite2D, model_id: String, kael_scale: 
 		var pivot: Variant = ground_pivots[sheet_id]
 		pose_pivots = Vector2(float(pivot[0]), float(pivot[1])) if pivot is Array else Vector2.ONE * float(pivot)
 	sprite.scale = Vector2.ONE * sprite_scale(model_id, kael_scale)
-	# Legibilidade: contorno de 1 texel em volta da silhueta (KRONASTA_CONTORNO=0 desliga, para comparar).
-	if OS.get_environment("KRONASTA_CONTORNO") != "0":
+	# As folhas v2 já trazem o contorno desenhado. O shader serve às folhas legadas.
+	if not reviewed_sheets.has(sheet_id) and OS.get_environment("KRONASTA_CONTORNO") != "0":
 		var outline := ShaderMaterial.new()
 		outline.shader = OUTLINE
 		sprite.material = outline
@@ -98,6 +116,8 @@ static func setup_overworld_art(sprite: Sprite2D, model_id: String, kael_scale: 
 	sprite.set_meta("overworld_bounds", bounds)
 	# Keep portraits and setup's rest pose static; playback starts on a physics tick.
 	sprite.set_meta("animation_model", sheet_id)
+	sprite.set_meta("front_faces_east", reviewed_sheets.get(sheet_id, {}).get("front_faces_east", false))
+	sprite.set_meta("facing_east", true)
 	sprite.set_meta("animation_clock", 0.0)
 	sprite.set_meta("animation_phase", 0.0)
 	sprite.set_meta("animation_state", "")
@@ -107,6 +127,10 @@ static func setup_overworld_art(sprite: Sprite2D, model_id: String, kael_scale: 
 	return true
 
 static func visible_bounds(sprite: Sprite2D) -> Rect2:
+	if sprite.get_meta("animation_model", "") == "retalho-original":
+		var bounds: Rect2 = _retalho_bounds[sprite.texture][sprite.region_rect]
+		bounds.position += sprite.offset - Vector2(RETALHO_CELL) * .5
+		return Rect2(bounds.position * sprite.scale, bounds.size * sprite.scale)
 	var cell: Vector2 = sprite.get_meta("overworld_cell")
 	var views: Array[Rect2] = sprite.get_meta("overworld_bounds")
 	var index := 1 if sprite.region_rect.position.x >= cell.x else 0
@@ -118,6 +142,13 @@ static func visible_bounds(sprite: Sprite2D) -> Rect2:
 ## Distance drives the walk; elapsed time drives breathing only while stationary.
 static func animate(sprite: Sprite2D, delta: float, distance: float, cycle_distance: float = 2.0) -> void:
 	var id: String = sprite.get_meta("animation_model", "")
+	if id == "retalho-original":
+		var phase := 0.0
+		if distance > .00001:
+			phase = fposmod(float(sprite.get_meta("animation_phase")) + distance / maxf(cycle_distance, .001), 1.0)
+		sprite.set_meta("animation_phase", phase)
+		orient(sprite, sprite.get_meta("facing", "se"))
+		return
 	if not animation_manifest.has(id): return
 	if not animation_cache.has(id):
 		var loaded := {}
@@ -161,12 +192,27 @@ static func advance(point:Vector2,trail:Array[Vector2],delta:float,speed:float,g
 	return point
 
 static func orient(sprite:Sprite2D,facing:String) -> void:
+	if sprite.get_meta("animation_model", "") == "retalho-original":
+		var index := maxi(0, NpcPixels.DIRECTIONS.find(facing))
+		var phase := mini(3, int(float(sprite.get_meta("animation_phase")) * 4.0))
+		var row := index / 4 + (2 if phase == 3 else 0)
+		sprite.texture = RETALHO_WALK if phase % 2 == 1 else RETALHO_IDLE
+		sprite.region_rect = Rect2(Vector2((index % 4) * RETALHO_CELL.x, row * RETALHO_CELL.y), Vector2(RETALHO_CELL))
+		sprite.flip_h = false
+		sprite.set_meta("facing", facing)
+		if not _retalho_bounds.has(sprite.texture):
+			_retalho_bounds[sprite.texture] = {}
+		if not _retalho_bounds[sprite.texture].has(sprite.region_rect):
+			_retalho_bounds[sprite.texture][sprite.region_rect] = Rect2(sprite.texture.get_image().get_region(Rect2i(sprite.region_rect)).get_used_rect())
+		return
 	if sprite.has_meta("overworld_pivots"):
 		var rear := facing in ["nw", "n", "ne"]
 		var pivots: Vector2 = sprite.get_meta("overworld_pivots")
 		var cell: Vector2 = sprite.get_meta("overworld_cell", CELL_SIZE)
-		if facing in ["sw", "w", "nw"]: sprite.flip_h = false
-		elif facing in ["se", "e", "ne"]: sprite.flip_h = true
+		if facing.ends_with("w"): sprite.set_meta("facing_east", false)
+		elif facing.ends_with("e"): sprite.set_meta("facing_east", true)
+		var native_east: bool = not rear and sprite.get_meta("front_faces_east", false)
+		sprite.flip_h = bool(sprite.get_meta("facing_east", true)) != native_east
 		sprite.region_rect = Rect2(Vector2(cell.x if rear else 0.0, 0), cell)
 		var state: String = sprite.get_meta("animation_state", "")
 		if not state.is_empty():

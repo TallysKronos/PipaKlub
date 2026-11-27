@@ -1,0 +1,278 @@
+{
+  "prompt": [
+    17,
+    "f1139c58-31d6-4191-b8f7-eee207b8fd5f",
+    {
+      "1": {
+        "class_type": "UNETLoader",
+        "inputs": {
+          "unet_name": "minimax_h3_ref2va_pruned_int8_convrot.safetensors",
+          "weight_dtype": "default"
+        }
+      },
+      "2": {
+        "class_type": "CLIPLoader",
+        "inputs": {
+          "clip_name": "qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors",
+          "type": "minimax",
+          "device": "default"
+        }
+      },
+      "3": {
+        "class_type": "VAELoader",
+        "inputs": {
+          "vae_name": "minimax_h3_video_vae_int8_convrot.safetensors"
+        }
+      },
+      "4": {
+        "class_type": "VAELoader",
+        "inputs": {
+          "vae_name": "minimax_h3_audio_vae_fp32.safetensors"
+        }
+      },
+      "5": {
+        "class_type": "LoadImage",
+        "inputs": {
+          "image": "gollia-v1-01-carretel.png"
+        }
+      },
+      "7": {
+        "class_type": "LoadImage",
+        "inputs": {
+          "image": "gollia-v1-continuidade-inicio.png"
+        }
+      },
+      "8": {
+        "class_type": "MiniMaxH3ReferenceToVideo",
+        "inputs": {
+          "clip": [
+            "2",
+            0
+          ],
+          "vae": [
+            "3",
+            0
+          ],
+          "audio_vae": [
+            "4",
+            0
+          ],
+          "prompt": "Original Soulmonsters BASIC OLD HAND-DRAWN 2D ANIME film. Clean ink contours, solid flat local colors, ONE hard cel shadow, simple graphic background. No texture, gradients, 3D, pixel art, captions, words, HUD, logo, montage or slideshow. Real hand-drawn character articulation, not scaling a still. Daylight at the industrial warehouse: orange brick, teal corrugated roof, closed blue-green shutter, raised concrete terrace above turquoise canal with teal/gold boilers. Keep geography and costume consistent. Gollia is the large stocky TAN teenage BOY with navy hair and one curved BLUE forelock, navy polo with broad cream CLOUD stripe, blue shorts, white wrist wraps. His kite spool is CHARCOAL BLACK WOOD wound with near-black violet thread; one taut line connects axle to creature. Preserve natural fingers and grip, one spool only. No villain uniform, extra people, extra creatures or extra limbs. No dialogue or music. Paper flutter, wind and wooden spool foley, no subtitles. <Picture 1> is the exact start-frame macro on Gollia's hands and black spool. <Picture 2> is IDENTITY/LOCATION ONLY, do not switch to its wide framing. Camera stays close at waist with a slight Dutch angle. In this continuous five-second shot, Gollia braces his left hand on the near hub and deliberately cranks the right handle through a short quarter-turn, never spinning hands through wood. The black wooden spoke wheel visibly rotates and violet filament unwinds. A pulse travels ALONG the taut line toward UPPER RIGHT. He pulls the spool back firmly once; hands recoil with physical tension, wrist wraps and shirt shift. Camera tracks a little right along the diagonal thread, shallow hand-drawn depth, no face appearing. Small angular violet sparks race outward and leave frame, not an explosion. End on taut line to motivate a hard cut. Rhythmic wood click, line twang, low rising hum, no voice.",
+          "width": 864,
+          "height": 480,
+          "length": 124,
+          "ref_image_size": "match",
+          "ref_images.ref_image_0": [
+            "5",
+            0
+          ],
+          "ref_images.ref_image_1": [
+            "7",
+            0
+          ]
+        }
+      },
+      "9": {
+        "class_type": "MiniMaxH3AddGuide",
+        "inputs": {
+          "positive": [
+            "8",
+            0
+          ],
+          "latent": [
+            "8",
+            1
+          ],
+          "vae": [
+            "3",
+            0
+          ],
+          "image": [
+            "5",
+            0
+          ],
+          "frame_idx": 0
+        }
+      },
+      "10": {
+        "class_type": "BasicGuider",
+        "inputs": {
+          "model": [
+            "1",
+            0
+          ],
+          "conditioning": [
+            "9",
+            0
+          ]
+        }
+      },
+      "11": {
+        "class_type": "RandomNoise",
+        "inputs": {
+          "noise_seed": 2112026100
+        }
+      },
+      "12": {
+        "class_type": "KSamplerSelect",
+        "inputs": {
+          "sampler_name": "res_multistep"
+        }
+      },
+      "13": {
+        "class_type": "BasicScheduler",
+        "inputs": {
+          "model": [
+            "1",
+            0
+          ],
+          "scheduler": "beta",
+          "steps": 20,
+          "denoise": 1.0
+        }
+      },
+      "14": {
+        "class_type": "SamplerCustomAdvanced",
+        "inputs": {
+          "noise": [
+            "11",
+            0
+          ],
+          "guider": [
+            "10",
+            0
+          ],
+          "sampler": [
+            "12",
+            0
+          ],
+          "sigmas": [
+            "13",
+            0
+          ],
+          "latent_image": [
+            "8",
+            1
+          ]
+        }
+      },
+      "15": {
+        "class_type": "VAEDecode",
+        "inputs": {
+          "samples": [
+            "14",
+            0
+          ],
+          "vae": [
+            "3",
+            0
+          ]
+        }
+      },
+      "16": {
+        "class_type": "VAEDecodeAudio",
+        "inputs": {
+          "samples": [
+            "14",
+            0
+          ],
+          "vae": [
+            "4",
+            0
+          ]
+        }
+      },
+      "17": {
+        "class_type": "CreateVideo",
+        "inputs": {
+          "images": [
+            "15",
+            0
+          ],
+          "audio": [
+            "16",
+            0
+          ],
+          "fps": 24.0
+        }
+      },
+      "18": {
+        "class_type": "SaveVideo",
+        "inputs": {
+          "video": [
+            "17",
+            0
+          ],
+          "filename_prefix": "SoulmonstersGollia/01-acionamento",
+          "format": "auto",
+          "format.codec": "auto",
+          "codec": "auto"
+        }
+      }
+    },
+    {
+      "client_id": "gollia-cinematic-v1",
+      "create_time": 1793668184253
+    },
+    [
+      "18"
+    ]
+  ],
+  "outputs": {
+    "18": {
+      "images": [
+        {
+          "filename": "01-acionamento_00001_.mp4",
+          "subfolder": "SoulmonstersGollia",
+          "type": "output"
+        }
+      ],
+      "animated": [
+        true
+      ]
+    }
+  },
+  "status": {
+    "status_str": "success",
+    "completed": true,
+    "messages": [
+      [
+        "execution_start",
+        {
+          "prompt_id": "f1139c58-31d6-4191-b8f7-eee207b8fd5f",
+          "timestamp": 1793668184255
+        }
+      ],
+      [
+        "execution_cached",
+        {
+          "nodes": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "12",
+            "13"
+          ],
+          "prompt_id": "f1139c58-31d6-4191-b8f7-eee207b8fd5f",
+          "timestamp": 1793668184695
+        }
+      ],
+      [
+        "execution_success",
+        {
+          "prompt_id": "f1139c58-31d6-4191-b8f7-eee207b8fd5f",
+          "timestamp": 1793668474672
+        }
+      ]
+    ]
+  },
+  "meta": {
+    "18": {
+      "node_id": "18",
+      "display_node": "18",
+      "parent_node": null,
+      "real_node_id": "18"
+    }
+  }
+}

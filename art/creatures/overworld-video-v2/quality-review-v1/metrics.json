@@ -1,0 +1,1821 @@
+{
+  "sample": 21,
+  "creatures": [
+    "azulfazo",
+    "anaconda-young",
+    "viuva-young",
+    "anaconda-cavaleiro",
+    "aurorastro-jovem",
+    "avelince-baby",
+    "azulongo"
+  ],
+  "method": "Fixed21clip sample;diagnostics are not automatic anatomy pass/fail thresholds",
+  "results": [
+    {
+      "id": "azulfazo/walk/sw",
+      "anatomy": "voador",
+      "areas": [
+        3039,
+        2513,
+        2371,
+        3059,
+        2440,
+        2364,
+        2771,
+        3040
+      ],
+      "bounds": [
+        [
+          18,
+          30,
+          95,
+          100
+        ],
+        [
+          18,
+          30,
+          95,
+          103
+        ],
+        [
+          8,
+          30,
+          95,
+          100
+        ],
+        [
+          17,
+          30,
+          95,
+          100
+        ],
+        [
+          17,
+          30,
+          95,
+          100
+        ],
+        [
+          24,
+          30,
+          95,
+          107
+        ],
+        [
+          9,
+          30,
+          95,
+          100
+        ],
+        [
+          18,
+          30,
+          95,
+          100
+        ]
+      ],
+      "area_range_percent": 22.7,
+      "endpoint_mask_iou": 0.984,
+      "endpoint_color_difference": 0.293,
+      "tiny_islands": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "max_native_crop_loss": 0.0,
+      "height_range": [
+        70,
+        77
+      ],
+      "bottom_range": [
+        100,
+        107
+      ]
+    },
+    {
+      "id": "azulfazo/idle/sw",
+      "anatomy": "voador",
+      "areas": [
+        3032,
+        3003,
+        2946,
+        2995,
+        3014,
+        2931,
+        3024,
+        3020
+      ],
+      "bounds": [
+        [
+          18,
+          30,
+          95,
+          100
+        ],
+        [
+          16,
+          30,
+          95,
+          100
+        ],
+        [
+          14,
+          31,
+          95,
+          100
+        ],
+        [
+          21,
+          30,
+          95,
+          100
+        ],
+        [
+          16,
+          30,
+          95,
+          100
+        ],
+        [
+          14,
+          30,
+          95,
+          100
+        ],
+        [
+          18,
+          30,
+          95,
+          100
+        ],
+        [
+          18,
+          30,
+          95,
+          100
+        ]
+      ],
+      "area_range_percent": 3.3,
+      "endpoint_mask_iou": 0.985,
+      "endpoint_color_difference": 0.267,
+      "tiny_islands": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "max_native_crop_loss": 0.0,
+      "height_range": [
+        69,
+        70
+      ],
+      "bottom_range": [
+        100,
+        100
+      ]
+    },
+    {
+      "id": "azulfazo/walk/nw",
+      "anatomy": "voador",
+      "areas": [
+        3007,
+        2805,
+        2644,
+        2648,
+        2650,
+        2877,
+        3047,
+        3002
+      ],
+      "bounds": [
+        [
+          20,
+          30,
+          92,
+          100
+        ],
+        [
+          14,
+          30,
+          94,
+          100
+        ],
+        [
+          13,
+          30,
+          95,
+          100
+        ],
+        [
+          13,
+          30,
+          95,
+          100
+        ],
+        [
+          12,
+          30,
+          95,
+          100
+        ],
+        [
+          10,
+          30,
+          98,
+          100
+        ],
+        [
+          12,
+          30,
+          98,
+          100
+        ],
+        [
+          20,
+          30,
+          92,
+          100
+        ]
+      ],
+      "area_range_percent": 13.2,
+      "endpoint_mask_iou": 0.991,
+      "endpoint_color_difference": 0.288,
+      "tiny_islands": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "max_native_crop_loss": 0.0,
+      "height_range": [
+        70,
+        70
+      ],
+      "bottom_range": [
+        100,
+        100
+      ]
+    },
+    {
+      "id": "anaconda-young/walk/sw",
+      "anatomy": "serpentino",
+      "areas": [
+        2230,
+        2014,
+        1959,
+        1937,
+        1864,
+        2037,
+        2250,
+        2233
+      ],
+      "bounds": [
+        [
+          29,
+          30,
+          83,
+          100
+        ],
+        [
+          30,
+          30,
+          83,
+          100
+        ],
+        [
+          30,
+          30,
+          83,
+          100
+        ],
+        [
+          30,
+          30,
+          83,
+          100
+        ],
+        [
+          30,
+          30,
+          83,
+          100
+        ],
+        [
+          29,
+          30,
+          83,
+          100
+        ],
+        [
+          29,
+          30,
+          83,
+          100
+        ],
+        [
+          29,
+          30,
+          83,
+          100
+        ]
+      ],
+      "area_range_percent": 17.2,
+      "endpoint_mask_iou": 0.99,
+      "endpoint_color_difference": 0.449,
+      "tiny_islands": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "max_native_crop_loss": 0.0,
+      "height_range": [
+        70,
+        70
+      ],
+      "bottom_range": [
+        100,
+        100
+      ]
+    },
+    {
+      "id": "anaconda-young/idle/sw",
+      "anatomy": "serpentino",
+      "areas": [
+        2231,
+        2235,
+        2260,
+        2254,
+        2263,
+        2254,
+        2235,
+        2233
+      ],
+      "bounds": [
+        [
+          29,
+          30,
+          83,
+          100
+        ],
+        [
+          29,
+          30,
+          83,
+          100
+        ],
+        [
+          29,
+          33,
+          91,
+          100
+        ],
+        [
+          29,
+          33,
+          91,
+          100
+        ],
+        [
+          29,
+          33,
+          91,
+          100
+        ],
+        [
+          29,
+          33,
+          91,
+          100
+        ],
+        [
+          29,
+          30,
+          83,
+          100
+        ],
+        [
+          29,
+          30,
+          83,
+          100
+        ]
+      ],
+      "area_range_percent": 1.4,
+      "endpoint_mask_iou": 0.992,
+      "endpoint_color_difference": 0.401,
+      "tiny_islands": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "max_native_crop_loss": 0.0,
+      "height_range": [
+        67,
+        70
+      ],
+      "bottom_range": [
+        100,
+        100
+      ]
+    },
+    {
+      "id": "anaconda-young/walk/nw",
+      "anatomy": "serpentino",
+      "areas": [
+        2588,
+        2586,
+        3169,
+        3433,
+        3276,
+        2712,
+        2588,
+        2588
+      ],
+      "bounds": [
+        [
+          27,
+          30,
+          85,
+          100
+        ],
+        [
+          27,
+          30,
+          85,
+          100
+        ],
+        [
+          27,
+          25,
+          101,
+          100
+        ],
+        [
+          27,
+          19,
+          95,
+          100
+        ],
+        [
+          27,
+          21,
+          95,
+          100
+        ],
+        [
+          27,
+          23,
+          85,
+          100
+        ],
+        [
+          27,
+          30,
+          85,
+          100
+        ],
+        [
+          27,
+          30,
+          85,
+          100
+        ]
+      ],
+      "area_range_percent": 24.7,
+      "endpoint_mask_iou": 0.992,
+      "endpoint_color_difference": 0.379,
+      "tiny_islands": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "max_native_crop_loss": 0.0,
+      "height_range": [
+        70,
+        81
+      ],
+      "bottom_range": [
+        100,
+        100
+      ]
+    },
+    {
+      "id": "viuva-young/walk/sw",
+      "anatomy": "multipatas",
+      "areas": [
+        2266,
+        2239,
+        2251,
+        2243,
+        2253,
+        2182,
+        2256,
+        2265
+      ],
+      "bounds": [
+        [
+          24,
+          29,
+          89,
+          100
+        ],
+        [
+          27,
+          30,
+          89,
+          104
+        ],
+        [
+          23,
+          30,
+          89,
+          102
+        ],
+        [
+          21,
+          30,
+          89,
+          100
+        ],
+        [
+          26,
+          30,
+          89,
+          100
+        ],
+        [
+          27,
+          30,
+          89,
+          103
+        ],
+        [
+          19,
+          30,
+          89,
+          102
+        ],
+        [
+          23,
+          30,
+          89,
+          100
+        ]
+      ],
+      "area_range_percent": 3.7,
+      "endpoint_mask_iou": 0.974,
+      "endpoint_color_difference": 0.419,
+      "tiny_islands": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "max_native_crop_loss": 0.0,
+      "height_range": [
+        70,
+        74
+      ],
+      "bottom_range": [
+        100,
+        104
+      ]
+    },
+    {
+      "id": "viuva-young/idle/sw",
+      "anatomy": "multipatas",
+      "areas": [
+        2260,
+        2258,
+        2257,
+        2255,
+        2254,
+        2251,
+        2252,
+        2257
+      ],
+      "bounds": [
+        [
+          24,
+          30,
+          89,
+          100
+        ],
+        [
+          24,
+          30,
+          89,
+          100
+        ],
+        [
+          24,
+          30,
+          89,
+          100
+        ],
+        [
+          24,
+          30,
+          89,
+          100
+        ],
+        [
+          24,
+          30,
+          89,
+          100
+        ],
+        [
+          24,
+          30,
+          89,
+          100
+        ],
+        [
+          24,
+          30,
+          89,
+          100
+        ],
+        [
+          24,
+          30,
+          89,
+          100
+        ]
+      ],
+      "area_range_percent": 0.4,
+      "endpoint_mask_iou": 0.991,
+      "endpoint_color_difference": 0.343,
+      "tiny_islands": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "max_native_crop_loss": 0.0,
+      "height_range": [
+        70,
+        70
+      ],
+      "bottom_range": [
+        100,
+        100
+      ]
+    },
+    {
+      "id": "viuva-young/walk/nw",
+      "anatomy": "multipatas",
+      "areas": [
+        2175,
+        2110,
+        2103,
+        2243,
+        2200,
+        2093,
+        2170,
+        2186
+      ],
+      "bounds": [
+        [
+          25,
+          29,
+          88,
+          100
+        ],
+        [
+          25,
+          29,
+          88,
+          99
+        ],
+        [
+          25,
+          29,
+          88,
+          99
+        ],
+        [
+          25,
+          29,
+          88,
+          100
+        ],
+        [
+          25,
+          29,
+          88,
+          100
+        ],
+        [
+          25,
+          29,
+          88,
+          100
+        ],
+        [
+          25,
+          29,
+          88,
+          100
+        ],
+        [
+          25,
+          29,
+          88,
+          100
+        ]
+      ],
+      "area_range_percent": 6.7,
+      "endpoint_mask_iou": 0.985,
+      "endpoint_color_difference": 0.351,
+      "tiny_islands": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "max_native_crop_loss": 0.0,
+      "height_range": [
+        70,
+        71
+      ],
+      "bottom_range": [
+        99,
+        100
+      ]
+    },
+    {
+      "id": "anaconda-cavaleiro/walk/sw",
+      "anatomy": "bipede",
+      "areas": [
+        3456,
+        3443,
+        3208,
+        3354,
+        3492,
+        3205,
+        3454,
+        3449
+      ],
+      "bounds": [
+        [
+          21,
+          16,
+          92,
+          100
+        ],
+        [
+          19,
+          17,
+          94,
+          98
+        ],
+        [
+          28,
+          21,
+          101,
+          101
+        ],
+        [
+          24,
+          18,
+          97,
+          99
+        ],
+        [
+          21,
+          15,
+          92,
+          100
+        ],
+        [
+          28,
+          22,
+          101,
+          101
+        ],
+        [
+          21,
+          16,
+          92,
+          101
+        ],
+        [
+          21,
+          16,
+          92,
+          100
+        ]
+      ],
+      "area_range_percent": 8.2,
+      "endpoint_mask_iou": 0.988,
+      "endpoint_color_difference": 0.484,
+      "tiny_islands": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "max_native_crop_loss": 0.0,
+      "height_range": [
+        79,
+        85
+      ],
+      "bottom_range": [
+        98,
+        101
+      ]
+    },
+    {
+      "id": "anaconda-cavaleiro/idle/sw",
+      "anatomy": "bipede",
+      "areas": [
+        3457,
+        3451,
+        3452,
+        3458,
+        3454,
+        3456,
+        3454,
+        3452
+      ],
+      "bounds": [
+        [
+          21,
+          16,
+          92,
+          100
+        ],
+        [
+          21,
+          16,
+          92,
+          100
+        ],
+        [
+          21,
+          16,
+          92,
+          100
+        ],
+        [
+          21,
+          16,
+          92,
+          100
+        ],
+        [
+          21,
+          16,
+          92,
+          100
+        ],
+        [
+          21,
+          16,
+          92,
+          100
+        ],
+        [
+          21,
+          16,
+          92,
+          100
+        ],
+        [
+          21,
+          16,
+          92,
+          100
+        ]
+      ],
+      "area_range_percent": 0.2,
+      "endpoint_mask_iou": 0.992,
+      "endpoint_color_difference": 0.422,
+      "tiny_islands": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "max_native_crop_loss": 0.0,
+      "height_range": [
+        84,
+        84
+      ],
+      "bottom_range": [
+        100,
+        100
+      ]
+    },
+    {
+      "id": "anaconda-cavaleiro/walk/nw",
+      "anatomy": "bipede",
+      "areas": [
+        3453,
+        3401,
+        3377,
+        3472,
+        3342,
+        3526,
+        3345,
+        3460
+      ],
+      "bounds": [
+        [
+          23,
+          16,
+          90,
+          100
+        ],
+        [
+          18,
+          13,
+          92,
+          100
+        ],
+        [
+          17,
+          13,
+          93,
+          100
+        ],
+        [
+          16,
+          14,
+          97,
+          100
+        ],
+        [
+          17,
+          13,
+          91,
+          100
+        ],
+        [
+          16,
+          16,
+          101,
+          100
+        ],
+        [
+          17,
+          13,
+          91,
+          100
+        ],
+        [
+          23,
+          16,
+          90,
+          100
+        ]
+      ],
+      "area_range_percent": 5.2,
+      "endpoint_mask_iou": 0.991,
+      "endpoint_color_difference": 0.48,
+      "tiny_islands": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "max_native_crop_loss": 0.0,
+      "height_range": [
+        84,
+        87
+      ],
+      "bottom_range": [
+        100,
+        100
+      ]
+    },
+    {
+      "id": "aurorastro-jovem/walk/sw",
+      "anatomy": "quadrupede",
+      "areas": [
+        2775,
+        2762,
+        2648,
+        2658,
+        2774,
+        2723,
+        2517,
+        2783
+      ],
+      "bounds": [
+        [
+          23,
+          30,
+          90,
+          100
+        ],
+        [
+          23,
+          31,
+          96,
+          99
+        ],
+        [
+          23,
+          29,
+          105,
+          99
+        ],
+        [
+          23,
+          16,
+          86,
+          99
+        ],
+        [
+          23,
+          30,
+          93,
+          100
+        ],
+        [
+          23,
+          30,
+          97,
+          99
+        ],
+        [
+          23,
+          22,
+          109,
+          99
+        ],
+        [
+          23,
+          30,
+          90,
+          100
+        ]
+      ],
+      "area_range_percent": 9.6,
+      "endpoint_mask_iou": 0.985,
+      "endpoint_color_difference": 0.361,
+      "tiny_islands": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "max_native_crop_loss": 0.0,
+      "height_range": [
+        68,
+        83
+      ],
+      "bottom_range": [
+        99,
+        100
+      ]
+    },
+    {
+      "id": "aurorastro-jovem/idle/sw",
+      "anatomy": "quadrupede",
+      "areas": [
+        2775,
+        2775,
+        2731,
+        2793,
+        2745,
+        2732,
+        2772,
+        2774
+      ],
+      "bounds": [
+        [
+          23,
+          30,
+          90,
+          100
+        ],
+        [
+          23,
+          30,
+          91,
+          100
+        ],
+        [
+          23,
+          29,
+          89,
+          100
+        ],
+        [
+          23,
+          29,
+          90,
+          100
+        ],
+        [
+          23,
+          29,
+          87,
+          100
+        ],
+        [
+          23,
+          29,
+          87,
+          100
+        ],
+        [
+          23,
+          30,
+          90,
+          100
+        ],
+        [
+          23,
+          30,
+          90,
+          100
+        ]
+      ],
+      "area_range_percent": 2.2,
+      "endpoint_mask_iou": 0.991,
+      "endpoint_color_difference": 0.272,
+      "tiny_islands": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "max_native_crop_loss": 0.0,
+      "height_range": [
+        70,
+        71
+      ],
+      "bottom_range": [
+        100,
+        100
+      ]
+    },
+    {
+      "id": "aurorastro-jovem/walk/nw",
+      "anatomy": "quadrupede",
+      "areas": [
+        2852,
+        2829,
+        2778,
+        2846,
+        2823,
+        2806,
+        2807,
+        2847
+      ],
+      "bounds": [
+        [
+          23,
+          30,
+          89,
+          100
+        ],
+        [
+          23,
+          33,
+          93,
+          100
+        ],
+        [
+          23,
+          34,
+          91,
+          100
+        ],
+        [
+          23,
+          30,
+          89,
+          100
+        ],
+        [
+          23,
+          33,
+          93,
+          101
+        ],
+        [
+          23,
+          33,
+          92,
+          100
+        ],
+        [
+          23,
+          33,
+          91,
+          100
+        ],
+        [
+          23,
+          30,
+          89,
+          101
+        ]
+      ],
+      "area_range_percent": 2.6,
+      "endpoint_mask_iou": 0.992,
+      "endpoint_color_difference": 0.258,
+      "tiny_islands": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "max_native_crop_loss": 0.0,
+      "height_range": [
+        66,
+        71
+      ],
+      "bottom_range": [
+        100,
+        101
+      ]
+    },
+    {
+      "id": "avelince-baby/walk/sw",
+      "anatomy": "pequeno",
+      "areas": [
+        865,
+        847,
+        845,
+        689,
+        809,
+        866,
+        856,
+        865
+      ],
+      "bounds": [
+        [
+          35,
+          59,
+          77,
+          100
+        ],
+        [
+          24,
+          73,
+          76,
+          105
+        ],
+        [
+          31,
+          65,
+          84,
+          100
+        ],
+        [
+          24,
+          74,
+          83,
+          100
+        ],
+        [
+          27,
+          73,
+          75,
+          103
+        ],
+        [
+          35,
+          59,
+          77,
+          100
+        ],
+        [
+          24,
+          73,
+          75,
+          106
+        ],
+        [
+          35,
+          59,
+          77,
+          100
+        ]
+      ],
+      "area_range_percent": 20.4,
+      "endpoint_mask_iou": 1.0,
+      "endpoint_color_difference": 0.286,
+      "tiny_islands": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "max_native_crop_loss": 0.0,
+      "height_range": [
+        26,
+        41
+      ],
+      "bottom_range": [
+        100,
+        106
+      ]
+    },
+    {
+      "id": "avelince-baby/idle/sw",
+      "anatomy": "pequeno",
+      "areas": [
+        864,
+        805,
+        694,
+        699,
+        698,
+        720,
+        807,
+        864
+      ],
+      "bounds": [
+        [
+          35,
+          59,
+          77,
+          100
+        ],
+        [
+          33,
+          65,
+          82,
+          100
+        ],
+        [
+          31,
+          72,
+          82,
+          100
+        ],
+        [
+          31,
+          72,
+          82,
+          100
+        ],
+        [
+          31,
+          72,
+          82,
+          100
+        ],
+        [
+          31,
+          70,
+          83,
+          100
+        ],
+        [
+          33,
+          65,
+          82,
+          100
+        ],
+        [
+          35,
+          59,
+          77,
+          100
+        ]
+      ],
+      "area_range_percent": 19.7,
+      "endpoint_mask_iou": 1.0,
+      "endpoint_color_difference": 0.163,
+      "tiny_islands": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "max_native_crop_loss": 0.0,
+      "height_range": [
+        28,
+        41
+      ],
+      "bottom_range": [
+        100,
+        100
+      ]
+    },
+    {
+      "id": "avelince-baby/walk/nw",
+      "anatomy": "pequeno",
+      "areas": [
+        825,
+        851,
+        1163,
+        995,
+        782,
+        810,
+        813,
+        831
+      ],
+      "bounds": [
+        [
+          34,
+          59,
+          78,
+          100
+        ],
+        [
+          31,
+          58,
+          71,
+          99
+        ],
+        [
+          25,
+          56,
+          83,
+          94
+        ],
+        [
+          29,
+          58,
+          81,
+          97
+        ],
+        [
+          30,
+          62,
+          73,
+          100
+        ],
+        [
+          31,
+          59,
+          73,
+          100
+        ],
+        [
+          31,
+          58,
+          73,
+          99
+        ],
+        [
+          34,
+          59,
+          78,
+          100
+        ]
+      ],
+      "area_range_percent": 32.8,
+      "endpoint_mask_iou": 0.993,
+      "endpoint_color_difference": 0.441,
+      "tiny_islands": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "max_native_crop_loss": 0.0,
+      "height_range": [
+        38,
+        41
+      ],
+      "bottom_range": [
+        94,
+        100
+      ]
+    },
+    {
+      "id": "azulongo/walk/sw",
+      "anatomy": "nadador",
+      "areas": [
+        1734,
+        1689,
+        1733,
+        1702,
+        1711,
+        1696,
+        1705,
+        1734
+      ],
+      "bounds": [
+        [
+          32,
+          30,
+          80,
+          100
+        ],
+        [
+          17,
+          35,
+          84,
+          87
+        ],
+        [
+          32,
+          30,
+          80,
+          100
+        ],
+        [
+          21,
+          35,
+          83,
+          86
+        ],
+        [
+          24,
+          33,
+          83,
+          93
+        ],
+        [
+          21,
+          33,
+          82,
+          86
+        ],
+        [
+          23,
+          34,
+          84,
+          88
+        ],
+        [
+          32,
+          30,
+          80,
+          100
+        ]
+      ],
+      "area_range_percent": 2.6,
+      "endpoint_mask_iou": 0.985,
+      "endpoint_color_difference": 0.525,
+      "tiny_islands": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "max_native_crop_loss": 0.0,
+      "height_range": [
+        51,
+        70
+      ],
+      "bottom_range": [
+        86,
+        100
+      ]
+    },
+    {
+      "id": "azulongo/idle/sw",
+      "anatomy": "nadador",
+      "areas": [
+        1741,
+        1717,
+        1738,
+        1723,
+        1721,
+        1729,
+        1616,
+        1731
+      ],
+      "bounds": [
+        [
+          32,
+          30,
+          80,
+          100
+        ],
+        [
+          32,
+          28,
+          79,
+          100
+        ],
+        [
+          32,
+          30,
+          80,
+          100
+        ],
+        [
+          32,
+          30,
+          80,
+          100
+        ],
+        [
+          32,
+          30,
+          80,
+          100
+        ],
+        [
+          32,
+          30,
+          80,
+          100
+        ],
+        [
+          32,
+          27,
+          72,
+          100
+        ],
+        [
+          32,
+          30,
+          80,
+          100
+        ]
+      ],
+      "area_range_percent": 7.2,
+      "endpoint_mask_iou": 0.984,
+      "endpoint_color_difference": 0.372,
+      "tiny_islands": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "max_native_crop_loss": 0.0,
+      "height_range": [
+        70,
+        73
+      ],
+      "bottom_range": [
+        100,
+        100
+      ]
+    },
+    {
+      "id": "azulongo/walk/nw",
+      "anatomy": "nadador",
+      "areas": [
+        1565,
+        1620,
+        1525,
+        1434,
+        1618,
+        1586,
+        1411,
+        1566
+      ],
+      "bounds": [
+        [
+          33,
+          30,
+          80,
+          100
+        ],
+        [
+          33,
+          31,
+          79,
+          101
+        ],
+        [
+          33,
+          30,
+          92,
+          88
+        ],
+        [
+          33,
+          30,
+          86,
+          90
+        ],
+        [
+          33,
+          30,
+          77,
+          104
+        ],
+        [
+          33,
+          30,
+          89,
+          97
+        ],
+        [
+          33,
+          30,
+          87,
+          86
+        ],
+        [
+          33,
+          30,
+          80,
+          100
+        ]
+      ],
+      "area_range_percent": 12.9,
+      "endpoint_mask_iou": 0.98,
+      "endpoint_color_difference": 0.412,
+      "tiny_islands": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "max_native_crop_loss": 0.0,
+      "height_range": [
+        56,
+        74
+      ],
+      "bottom_range": [
+        86,
+        104
+      ]
+    }
+  ]
+}

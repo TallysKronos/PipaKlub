@@ -79,10 +79,13 @@ func settle()->Dictionary:
  if s.outcome=="won":saved.player.flags.retalhoPalafitasLivre=true
  saved.player.erase("encounter")
  return session.commit_operation("encounter-"+e.id,CP.make(C,CP.spawn(C) if s.outcome=="lost" else Vector2(e.returnPoint[0],e.returnPoint[1]),CP.SPACE),saved.player)
+static func can_recruit(p:Dictionary)->bool:
+ return not p.get("flags",{}).get("heleanaLetterRead",false)
 func claim(point:Vector2)->Dictionary:
  var saved:Dictionary=session.snapshot();var p:Dictionary=saved.player
  if p.flags.get("retalhoParceiraHeleana",false) or (p.flags.get("heleanaConfissao0",false) and not p.flags.get("heleanaLacoKael",false)):return {"status":"already_applied"}
  if p.flags.get("retalhoRecusadoKael",false):return {"status":"already_applied"}
+ if not can_recruit(p):return {"status":"knows_retalho_origin"}
  if not near(C,point):return {"status":"wrong_step"}
  if stage(p)==8:return {"status":"already_applied"}
  if stage(p)!=7:return {"status":"wrong_step"}

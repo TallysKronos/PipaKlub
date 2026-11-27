@@ -75,7 +75,7 @@ func run() -> void:
 	# Gravação real na sessão (validação do save aceita a forma nova).
 	var session := Session.new()
 	root.add_child(session)
-	session._store = Store.new("user://evolution-" + State.new_id())
+	session._store = Store.new(test_dir("evolution-"))
 	check(session.start("slot-1").status == "ok", "slot isolado")
 	var live: Dictionary = session.snapshot().player
 	live.partners = [partner("mata", 16)]
@@ -89,7 +89,7 @@ func run() -> void:
 	check(stored.status == "ok", "save aceita a evolução: " + str(stored.get("status")))
 	check(session.snapshot().player.partners[0].modelId == "folhante", "forma gravada")
 	var app: Control = load("res://tests/fixtures/park_frontend_fixture.gd").new()
-	app.session._store = Store.new("user://evolution-ui-" + State.new_id())
+	app.session._store = Store.new(test_dir("evolution-ui-"))
 	root.add_child(app)
 	check(app.session.start("slot-1").status == "ok", "sessão isolada da interface")
 	var ui_save: Dictionary = app.session.snapshot()
@@ -109,24 +109,47 @@ func run() -> void:
 		if child.has_method("skip"): ritual = child
 	check(is_instance_valid(ritual), "ritual abriu após gravar")
 	if is_instance_valid(ritual):
-		for viewport_size in [Vector2i(960, 540), Vector2i(1920, 1080)]:
+		ritual.set_process(false)
+		for viewport_size in [Vector2i(960, 540), Vector2i(1280, 720), Vector2i(1600, 900), Vector2i(1920, 1080)]:
 			root.size = viewport_size
 			await process_frame
+			await process_frame
 			check(ritual.size.x > 0 and ritual.size.y > 0, "ritual cabe em " + str(viewport_size))
-		ritual.elapsed = 6.8
+			check(Rect2(ritual.screen.position,ritual.screen.size).encloses(Rect2(Vector2.ZERO,ritual.size)), "palco preenche a tela em " + str(viewport_size))
+			check(ritual.size == app.size,"cinematic preenche o canvas lógico, sem margens de menu")
+			ritual.elapsed = 5.4
+			ritual.update_presentation()
+			await capture("revelacao-%dx%d" % [viewport_size.x, viewport_size.y])
+		ritual.elapsed = 2.8
+		ritual.update_presentation()
 		await capture("02-ritual")
-		ritual.elapsed = 8.5
+		ritual.elapsed = 5.4
+		ritual.update_presentation()
 		await process_frame
-		check(ritual.creature.texture is AtlasTexture, "revelação usa o spritesheet")
+		check(ritual.creature.atlas.resource_path.ends_with("overworld-animations-v1/rastro-dos-ventos/idle.png"), "revelação usa o atlas pixel aprovado")
+		check(ritual.creature.ink == 0.0 and ritual.creature.visible, "nova forma aparece completa após a revelação")
 		await capture("04-revelacao")
 		ritual.skip()
 	check(app.last_scene_key == "page:EVOLUÇÃO CONCLUÍDA!", "pular mostra o resultado")
 	check(app.session.snapshot().player.partners[0].modelId == "rastro-dos-ventos" and app.session.snapshot().player.inventory["papel-seda"] == 1, "resultado após pular preserva evolução e custo")
 	await capture("03-resultado")
+	# The accessibility path still commits once and reaches the same pixel result.
+	var quiet_save: Dictionary = app.session.snapshot()
+	quiet_save.player.partners = [partner("raio", 32)]
+	quiet_save.player.equippedPartnerId = "p-raio"
+	check(app.session.checkpoint(quiet_save.checkpoint, quiet_save.player).status == "ok", "fixture sem animação")
+	app.preferences.reduced_motion = true
+	app._execute_evolution("p-raio", "solguarda")
+	check(app.last_scene_key == "page:EVOLUÇÃO CONCLUÍDA!" and not app._evolution_running, "reduzir movimento chega ao resultado")
+	check(app.session.snapshot().player.partners[0].modelId == "solguarda", "reduzir movimento grava a evolução")
 	app.queue_free()
 	await process_frame
 	print("evolution_checks: ", "OK" if failures == 0 else str(failures) + " falhas")
 	quit(1 if failures else 0)
+
+func test_dir(prefix: String) -> String:
+	var base := OS.get_environment("EVOLUTION_TEST_DIR")
+	return ("user://" if base.is_empty() else base + "/") + prefix + State.new_id()
 
 func capture(name: String) -> void:
 	var folder := OS.get_environment("EVOLUTION_CAPTURES")

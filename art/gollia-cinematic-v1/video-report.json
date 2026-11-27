@@ -1,0 +1,13 @@
+{
+  "frames": 440,
+  "fps": 24.0,
+  "seconds": 18.333333333333332,
+  "width": 864.0,
+  "height": 480.0,
+  "edit": "Three generated takes, two hard cuts, original H3 audio.",
+  "review": "Full audio/video stream decode passed with no errors. Visual temporal sampling inspected: overall montage plus evolution at 0.7s intervals. Continuous playback/audio listening not verified.",
+  "limitations": [
+    "Evolution changes rapidly around 3 seconds into take 02; anatomical growth remains less gradual than requested.",
+    "Some wing tips reach the frame edges during the reveal."
+  ]
+}

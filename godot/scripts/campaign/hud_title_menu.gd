@@ -30,7 +30,7 @@ func _ready() -> void:
 		first.add_theme_font_size_override("font_size",28)
 	elif mode=="main":
 		var index:=0
-		var options:=[["CONTINUAR","continue"],["NOVA JORNADA","new"],["CONFIGURAÇÕES","settings"],["SAIR","quit"]]
+		var options:=[["CONTINUAR","continue"],["NOVA JORNADA","new"],["DUELO POR TURNOS","turn-duel"],["CONFIGURAÇÕES","settings"],["SAIR","quit"]]
 		# QA builds only: start a throwaway journey at a story point (qa_jump.gd).
 		if preload("res://scripts/campaign/kronasta_story.gd").qa():options.insert(3,["QA · SALTAR PARA UM PASSO","qa-jump"])
 		for option in options:
@@ -55,7 +55,7 @@ func _button(text:String,id:String,index:int) -> Button:
 	margin.add_child(button)
 	return button
 func _layout() -> void:
-	column.position=Vector2(size.x*.065,size.y*.43 if mode!="title" else size.y*.72)
+	column.position=Vector2(size.x*.065,minf(size.y*.43,size.y-column.get_combined_minimum_size().y-18) if mode!="title" else size.y*.72)
 	column.size=Vector2(minf(480,size.x*.43),0)
 	queue_redraw()
 func _process(delta:float) -> void:

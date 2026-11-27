@@ -5,15 +5,18 @@ signal continued
 const Hud = preload("res://scripts/campaign/hud.gd")
 const Dialogue = preload("res://scripts/campaign/hud_opening_dialogue.gd")
 const Reveal = preload("res://scripts/campaign/soul_reveal.gd")
+const Ritual = preload("res://scripts/campaign/evolution_ritual.gd")
 const Sound = preload("res://scripts/campaign/sound_director.gd")
 
 var partner_name := "Parceiro"
+var partner_model := ""
 var partner_texture: Texture2D
 var frames: Array = []
 var outcome: Dictionary = {}
 var variant := false
 var reduced_motion := false
 var accepted := false
+var presenting_result := false
 var action: Button
 var reveal: Control
 var portrait: TextureRect
@@ -22,17 +25,25 @@ var bonus_panel: Control
 
 func _ready() -> void:
 	set_anchors_and_offsets_preset(PRESET_FULL_RECT)
-	Dialogue.make_backdrop(self, 2)
-	reveal = Reveal.new()
+	if partner_model.is_empty(): Dialogue.make_backdrop(self, 2)
+	if not partner_model.is_empty():
+		reveal = Ritual.new()
+		reveal.source_form = partner_model
+		reveal.target_form = partner_model
+		reveal.birth_mode = true
+		reveal.unveiled.connect(func(): Sound.cue(self,"workshop.birth"))
+		reveal.finished.connect(_finish_reveal)
+	else:
+		reveal = Reveal.new()
+		for frame: Dictionary in frames:
+			var texture := AtlasTexture.new()
+			texture.atlas = partner_texture
+			texture.region = Rect2(frame.x, frame.y, frame.w, frame.h)
+			texture.filter_clip = true
+			reveal.after_frames.append(texture)
+		reveal.opened.connect(func(): Sound.cue(self, "workshop.birth"))
+		reveal.completed.connect(_finish_reveal)
 	reveal.reduced_motion = reduced_motion
-	for frame: Dictionary in frames:
-		var texture := AtlasTexture.new()
-		texture.atlas = partner_texture
-		texture.region = Rect2(frame.x, frame.y, frame.w, frame.h)
-		texture.filter_clip = true
-		reveal.after_frames.append(texture)
-	reveal.opened.connect(func(): Sound.cue(self, "workshop.birth"))
-	reveal.completed.connect(_finish_reveal)
 	add_child(reveal)
 
 	portrait = TextureRect.new()
@@ -42,6 +53,7 @@ func _ready() -> void:
 	portrait.texture_filter = TEXTURE_FILTER_LINEAR
 	portrait.mouse_filter = MOUSE_FILTER_IGNORE
 	add_child(portrait)
+	portrait.visible = partner_model.is_empty()
 
 	bonus_panel = Control.new()
 	bonus_panel.mouse_filter = MOUSE_FILTER_IGNORE
@@ -50,7 +62,7 @@ func _ready() -> void:
 
 	panel = Dialogue.new()
 	panel.speaker = "Kael"
-	panel.portrait_present = true
+	panel.portrait_present = partner_model.is_empty()
 	add_child(panel)
 	var content := VBoxContainer.new()
 	content.add_theme_constant_override("separation", 9)
@@ -79,6 +91,9 @@ func _layout() -> void:
 	var safe := Dialogue.Layout.safe_rect(size)
 	reveal.size = Vector2(safe.size.x * .57, size.y * .64)
 	reveal.position = Vector2(safe.position.x + safe.size.x * .22, safe.position.y - 5)
+	if not partner_model.is_empty():
+		reveal.size = Vector2(safe.size.x,size.y*.62) if presenting_result else size
+		reveal.position = safe.position if presenting_result else Vector2.ZERO
 	var portrait_height := size.y * .81
 	portrait.size = Vector2(portrait_height * .67, portrait_height)
 	portrait.position = Vector2(safe.position.x - portrait_height * .13, size.y - portrait_height)
@@ -100,10 +115,16 @@ func _draw_bonus() -> void:
 			HORIZONTAL_ALIGNMENT_LEFT, -1, 17, Hud.GOLD)
 
 func _finish_reveal() -> void:
+	presenting_result = true
+	_layout()
 	panel.show()
 	bonus_panel.show()
 	action.disabled = false
 	Hud.focus_later(action)
+	queue_redraw()
+
+func _draw() -> void:
+	if not partner_model.is_empty(): draw_rect(Rect2(Vector2.ZERO,size),Ritual.Stage.SKY)
 
 func _continue() -> void:
 	if accepted or action.disabled:

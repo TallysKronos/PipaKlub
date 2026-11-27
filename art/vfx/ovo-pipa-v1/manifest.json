@@ -1,0 +1,106 @@
+{
+  "cell": [
+    192,
+    192
+  ],
+  "frames": 16,
+  "anchor": [
+    96,
+    167
+  ],
+  "total_ms": 2680,
+  "tags": {
+    "formacao": [
+      0,
+      3
+    ],
+    "pulsacao": [
+      4,
+      7
+    ],
+    "despertar": [
+      8,
+      11
+    ],
+    "abertura": [
+      12,
+      15
+    ]
+  },
+  "source": "ovo-pipa.aseprite",
+  "layers": [
+    "fita-tras",
+    "casulo-fundo",
+    "casulo-frente",
+    "fita-frente"
+  ],
+  "palette_slots": 14,
+  "integration": "godot-evolution",
+  "validation": [
+    {
+      "file": "ovo-pipa.png",
+      "size": [
+        3072,
+        192
+      ],
+      "frames": 16,
+      "alpha": "binary",
+      "all_frames_inside_cell": true
+    },
+    {
+      "file": "casulo-fundo.png",
+      "size": [
+        3072,
+        192
+      ],
+      "frames": 16,
+      "alpha": "binary",
+      "all_frames_inside_cell": true
+    },
+    {
+      "file": "casulo-frente.png",
+      "size": [
+        3072,
+        192
+      ],
+      "frames": 16,
+      "alpha": "binary",
+      "all_frames_inside_cell": true
+    },
+    {
+      "file": "fita.png",
+      "size": [
+        3072,
+        192
+      ],
+      "frames": 16,
+      "alpha": "binary",
+      "all_frames_inside_cell": true
+    }
+  ],
+  "ribbon_depth": "back and front passes, shaded and occluded",
+  "depth_validation": [
+    {
+      "frame": 5,
+      "back_pixels_occluded": 547,
+      "front_pixels_over_paper": 597
+    },
+    {
+      "frame": 6,
+      "back_pixels_occluded": 556,
+      "front_pixels_over_paper": 596
+    },
+    {
+      "frame": 7,
+      "back_pixels_occluded": 547,
+      "front_pixels_over_paper": 591
+    },
+    {
+      "frame": 8,
+      "back_pixels_occluded": 556,
+      "front_pixels_over_paper": 596
+    }
+  ],
+  "consumer": "godot/scripts/campaign/evolution_pixel_stage.gd",
+  "runtime_path": "godot/assets/campaign/ovo-pipa-v1"
+}

@@ -1,0 +1,266 @@
+{
+  "id": "arauto-da-tempestade",
+  "frames": [
+    {
+      "action": "idle",
+      "view": "sw",
+      "frame": 1,
+      "bounds": [
+        19,
+        18,
+        93,
+        100
+      ],
+      "opaque_colors": 20,
+      "partial_alpha": 0
+    },
+    {
+      "action": "idle",
+      "view": "sw",
+      "frame": 2,
+      "bounds": [
+        19,
+        18,
+        93,
+        100
+      ],
+      "opaque_colors": 20,
+      "partial_alpha": 0
+    },
+    {
+      "action": "idle",
+      "view": "sw",
+      "frame": 3,
+      "bounds": [
+        19,
+        18,
+        93,
+        100
+      ],
+      "opaque_colors": 20,
+      "partial_alpha": 0
+    },
+    {
+      "action": "idle",
+      "view": "sw",
+      "frame": 4,
+      "bounds": [
+        19,
+        18,
+        93,
+        100
+      ],
+      "opaque_colors": 20,
+      "partial_alpha": 0
+    },
+    {
+      "action": "idle",
+      "view": "nw",
+      "frame": 1,
+      "bounds": [
+        20,
+        20,
+        92,
+        100
+      ],
+      "opaque_colors": 20,
+      "partial_alpha": 0
+    },
+    {
+      "action": "idle",
+      "view": "nw",
+      "frame": 2,
+      "bounds": [
+        20,
+        20,
+        92,
+        100
+      ],
+      "opaque_colors": 20,
+      "partial_alpha": 0
+    },
+    {
+      "action": "idle",
+      "view": "nw",
+      "frame": 3,
+      "bounds": [
+        20,
+        20,
+        92,
+        100
+      ],
+      "opaque_colors": 20,
+      "partial_alpha": 0
+    },
+    {
+      "action": "idle",
+      "view": "nw",
+      "frame": 4,
+      "bounds": [
+        20,
+        20,
+        92,
+        100
+      ],
+      "opaque_colors": 20,
+      "partial_alpha": 0
+    },
+    {
+      "action": "walk",
+      "view": "sw",
+      "frame": 1,
+      "bounds": [
+        15,
+        18,
+        97,
+        100
+      ],
+      "opaque_colors": 20,
+      "partial_alpha": 0
+    },
+    {
+      "action": "walk",
+      "view": "sw",
+      "frame": 2,
+      "bounds": [
+        15,
+        22,
+        97,
+        100
+      ],
+      "opaque_colors": 20,
+      "partial_alpha": 0
+    },
+    {
+      "action": "walk",
+      "view": "sw",
+      "frame": 3,
+      "bounds": [
+        15,
+        17,
+        98,
+        100
+      ],
+      "opaque_colors": 20,
+      "partial_alpha": 0
+    },
+    {
+      "action": "walk",
+      "view": "sw",
+      "frame": 4,
+      "bounds": [
+        20,
+        18,
+        92,
+        100
+      ],
+      "opaque_colors": 20,
+      "partial_alpha": 0
+    },
+    {
+      "action": "walk",
+      "view": "sw",
+      "frame": 5,
+      "bounds": [
+        20,
+        18,
+        93,
+        100
+      ],
+      "opaque_colors": 20,
+      "partial_alpha": 0
+    },
+    {
+      "action": "walk",
+      "view": "sw",
+      "frame": 6,
+      "bounds": [
+        19,
+        18,
+        93,
+        100
+      ],
+      "opaque_colors": 20,
+      "partial_alpha": 0
+    },
+    {
+      "action": "walk",
+      "view": "nw",
+      "frame": 1,
+      "bounds": [
+        15,
+        20,
+        97,
+        100
+      ],
+      "opaque_colors": 20,
+      "partial_alpha": 0
+    },
+    {
+      "action": "walk",
+      "view": "nw",
+      "frame": 2,
+      "bounds": [
+        15,
+        25,
+        98,
+        100
+      ],
+      "opaque_colors": 20,
+      "partial_alpha": 0
+    },
+    {
+      "action": "walk",
+      "view": "nw",
+      "frame": 3,
+      "bounds": [
+        15,
+        19,
+        97,
+        100
+      ],
+      "opaque_colors": 20,
+      "partial_alpha": 0
+    },
+    {
+      "action": "walk",
+      "view": "nw",
+      "frame": 4,
+      "bounds": [
+        20,
+        20,
+        92,
+        100
+      ],
+      "opaque_colors": 20,
+      "partial_alpha": 0
+    },
+    {
+      "action": "walk",
+      "view": "nw",
+      "frame": 5,
+      "bounds": [
+        20,
+        20,
+        93,
+        100
+      ],
+      "opaque_colors": 20,
+      "partial_alpha": 0
+    },
+    {
+      "action": "walk",
+      "view": "nw",
+      "frame": 6,
+      "bounds": [
+        20,
+        20,
+        93,
+        100
+      ],
+      "opaque_colors": 20,
+      "partial_alpha": 0
+    }
+  ],
+  "runtime_modified": false
+}

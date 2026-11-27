@@ -1,0 +1,59 @@
+{
+  "id": "azulineo",
+  "cell": [
+    112,
+    112
+  ],
+  "anchor": [
+    56,
+    100
+  ],
+  "views": [
+    "sw",
+    "nw"
+  ],
+  "source": "art/creatures/soulmonsters-overworld-v2/azulineo/duas-vistas.png",
+  "static": "duas-vistas.png",
+  "static_heights": [
+    70,
+    70
+  ],
+  "method": "ImageGen two directional pose trios; Aseprite opaque palette normalization and silhouette outline, with local resting highlights and stride transitions",
+  "colors": 20,
+  "animations": {
+    "idle": {
+      "image": "idle.png",
+      "frames": 4,
+      "durations_ms": [
+        620,
+        220,
+        620,
+        220
+      ],
+      "loop": true
+    },
+    "walk": {
+      "image": "walk.png",
+      "frames": 6,
+      "durations_ms": [
+        140,
+        100,
+        120,
+        140,
+        100,
+        120
+      ],
+      "loop": true
+    }
+  },
+  "hashes": {
+    "duas-vistas.png": "70898d71a9e50f930aef8251ae2e9dbf414a5e31bb64d9dca58049661da4a31c",
+    "idle.png": "c0d20e741de0e7276c4d76236462a291a0883ef02fcf03119787a73b08b3b39d",
+    "walk.png": "b0e28a781bda06e5c3b1582b391f0f65c2d074a4c938bc7be7f5e9a78e75d3b8"
+  },
+  "review_score": 7.0,
+  "blocking_findings": [],
+  "runtime_replaced": true,
+  "canonical_reference": "art/creatures/azulao-family-v1/azulineo/concept-pipa-v3/concept.png",
+  "status": "integrado localmente; animações e percurso verificados no Godot"
+}

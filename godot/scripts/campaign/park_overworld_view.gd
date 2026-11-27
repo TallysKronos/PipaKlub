@@ -73,6 +73,14 @@ func restore_guardian_focus() -> void:
 	paused=false
 	encounter_grace=maxf(encounter_grace,6.0)
 
+func _update_partner_spacing(partner_id: String) -> void:
+	follower_gap = 2.4 if area_id.begins_with("abismo-") else 1.0
+	if companion.has_meta("overworld_bounds") and partner_id != "retalho-original":
+		var widest := 0.0
+		for bounds: Rect2 in companion.get_meta("overworld_bounds"):
+			widest = maxf(widest, bounds.size.x * companion.scale.x)
+		follower_gap = maxf(follower_gap, clampf((widest + 30.0) / 48.0, 1.0, 2.3))
+
 func _ready() -> void:
 	campaign_mode = true
 	art_preview = true
@@ -82,8 +90,11 @@ func _ready() -> void:
 	player = Checkpoint.resolve(saved_checkpoint)
 	follower = player
 	# Companheiros 25% maiores (companion_follow.gd, SIZE): começam um pouco mais longe do Kael.
+	var diving := area_id.begins_with("abismo-")
+	if diving: follower_gap = 2.4
+	if area_id=="abismo-d": camera.offset=Vector2(0,-60)
 	for offset in [Vector2(-.78,.78), Vector2(.78,-.78), Vector2(-1.1,0), Vector2(1.1,0), Vector2(0,-1.1), Vector2(0,1.1), Vector2(-.78,-.78), Vector2(.78,.78)]:
-		var candidate: Vector2 = player + offset
+		var candidate: Vector2 = player + offset * (2.4 if diving else 1.0)
 		if model.clear_segment(candidate, player):
 			follower = candidate
 			break
@@ -97,6 +108,7 @@ func _ready() -> void:
 		var atlas: Dictionary = content.combat.get(CompanionFollow.combat_art_id(partner_id), content.combat.rabbito)
 		companion.texture = load("res://assets/campaign/" + atlas.image)
 		companion_frames = atlas.animations.idle
+	_update_partner_spacing(partner_id)
 	CompanionFollow.orient(companion, avatar.facing)
 	var ui := CanvasLayer.new()
 	add_child(ui)
@@ -233,7 +245,7 @@ func _build_events() -> void:
 
 func _roll_encounter_distance() -> void:
 	var bounds:=Pacing.distance_range(saved_checkpoint.scene)
-	encounter_threshold=randf_range(bounds.x,bounds.y)
+	encounter_threshold=randf_range(bounds.x,bounds.y)*preload("res://scripts/campaign/pipeiro_skills.gd").encounter_distance(saved_player)
 
 func project(point: Vector2) -> Vector2:
 	return model.project(point)
@@ -281,6 +293,8 @@ func _build_markers() -> void:
 
 func refresh(value: Dictionary) -> void:
 	saved_player = value.duplicate(true)
+	if is_instance_valid(regional_disaster):
+		regional_disaster.cleared = bool(saved_player.flags.get(regional_disaster.victory_flag, false))
 	var tower:=actors.get_node_or_null("WindTower")
 	if tower!=null:tower.set_active(saved_player.flags.get("geradorLigado",false),reduced_motion)
 	if saved_checkpoint.get("scene")=="parque-patio-liga":
@@ -316,6 +330,7 @@ func refresh(value: Dictionary) -> void:
 			var story_text: String=load("res://scripts/campaign/kronasta_story.gd").region_objective(saved_player,scene)
 			exploration_hud.objective.text=story_text if not story_text.is_empty() and scene=="mina-ferro-a" else "Explore os caminhos · M para viajar por Kronasta."
 			if load("res://scripts/campaign/side_regions.gd").is_region(scene):exploration_hud.objective.text=load("res://scripts/campaign/side_regions.gd").objective(saved_player,scene)
+		if scene=="abismo-d":exploration_hud.objective.text=""
 		if scene=="parque-patio-liga":exploration_hud.objective.text=load("res://scripts/campaign/blue_exam.gd").objective(saved_player)
 		if Checkpoint.is_morro(scene):
 			# Morro do Sol: objetivo do título (defesa, requalificação) ou o desafio da área.

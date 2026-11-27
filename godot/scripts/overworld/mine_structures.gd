@@ -84,6 +84,7 @@ static func prop(view,p:Dictionary) -> void:
  art.scale=Vector2(scale*flip,scale);art.position=-Vector2(texture.get_width()*.5*flip,texture.get_height()*anchor_y)*scale-Vector2(0,level*64)
  var cut:=ShaderMaterial.new();cut.shader=preload("res://shaders/industrial_cutout.gdshader");art.material=cut;root.add_child(art);view.occluders.append(root)
 static func cave_prop(view,p:Dictionary) -> void:
+ if preload("res://scripts/overworld/kronasta_blender.gd").place(view,p):return
  var kind:String=str(p.props.get("variante","rocha-solta"));var scene:PackedScene=load("res://scenes/overworld/caves-v3/props/"+kind+".tscn")
  if scene==null:return
  var at:=Vector2(p.u+.5,p.v+.5);var root:=Node2D.new();root.set_meta("scenery",true);root.position=view.model.project(at,false);view.actors.add_child(root)

@@ -1,0 +1,477 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pré-evoluções · overworld</title>
+<style>*{box-sizing:border-box}body{margin:0;background:#13212a;color:#f7efda;font:16px system-ui}header{padding:28px 30px;position:sticky;top:0;background:#13212af5;z-index:2;border-bottom:1px solid #657681}h1{font-size:27px;margin:0 0 8px}p{color:#c6d6dc;max-width:1050px;margin:8px 0}nav{display:flex;gap:16px;flex-wrap:wrap;margin-top:16px}a{color:#aee4ea}select{font:inherit;background:#273b47;color:inherit;border:1px solid #788a92;border-radius:5px;padding:7px}main{padding:24px}section{margin-bottom:32px}h2{font-size:21px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:16px}article{border:1px solid #50616b;background:#1c303c;border-radius:8px;overflow:hidden}h3{font-size:16px;margin:14px 16px 6px}.stage{color:#d2d5b8;font-size:13px;margin:0 16px 12px}.sprite{height:240px;display:flex;align-items:center;justify-content:center;background:#69757b;overflow:auto}.sprite img{width:320px;height:160px;image-rendering:pixelated;flex-shrink:0}.native img{width:160px;height:80px}.large img{width:480px;height:240px}.links{padding:12px 16px;display:flex;gap:12px;font-size:13px;flex-wrap:wrap}.light .sprite{background:#f0eadd}.dark .sprite{background:#112228}footer{padding:28px;border-top:1px solid #50616b}</style>
+<header><h1>Pré-evoluções dos cavaleiros</h1><p>51 formas existentes · câmera elevada · duas vistas em células 80×80. Compare os estágios em escala nativa para avaliar o crescimento. Poses estáticas; não são ciclos animados.</p><nav><label>Família <select id="family"><option value="all">Todas</option></select></label><label>Escala <select id="scale"><option value="native">1×</option><option value="" selected>2×</option><option value="large">3×</option></select></label><label>Fundo <select id="bg"><option value="">Cinza</option><option value="light">Claro</option><option value="dark">Escuro</option></select></label><a href="../cavaleiros-crepusculo-overworld-v1/index.html">Adultos cavaleiros</a><a href="README.md">Escopo e lacunas</a><a href="validacao.json">Verificação</a></nav></header><main id="gallery"></main><footer>Concepts preservados; nomes e estágios propostos continuam propostas. Os oito cavaleiros dracônicos sem pré-evoluções documentadas estão listados nas notas. Geração image_gen e normalização Aseprite; fontes editáveis em cada pasta.</footer>
+<script id="roster" type="application/json">[
+  {
+    "id": "anaconda-baby",
+    "name": "Bebê",
+    "family_id": "anaconda-retrato",
+    "stage": "Bebê",
+    "art": "art/creatures/anaconda-retrato-family-v1/anaconda-baby/concept-v1/concept.png",
+    "status": "Aprovado visualmente",
+    "brief": "art/creatures/anaconda-retrato-family-v1/anaconda-baby/concept-v1/brief.md"
+  },
+  {
+    "id": "anaconda-child",
+    "name": "Criança",
+    "family_id": "anaconda-retrato",
+    "stage": "Criança",
+    "art": "art/creatures/anaconda-retrato-family-v1/anaconda-child/concept-v1/concept.png",
+    "status": "Aprovado visualmente",
+    "brief": "art/creatures/anaconda-retrato-family-v1/anaconda-child/concept-v1/brief.md"
+  },
+  {
+    "id": "anaconda-young",
+    "name": "Jovem",
+    "family_id": "anaconda-retrato",
+    "stage": "Jovem",
+    "art": "art/creatures/anaconda-retrato-family-v1/anaconda-young/concept-v1/concept.png",
+    "status": "Aprovado visualmente",
+    "brief": "art/creatures/anaconda-retrato-family-v1/anaconda-young/concept-v1/brief.md"
+  },
+  {
+    "id": "gotim",
+    "name": "Gotim",
+    "family_id": "capivara-boia",
+    "stage": "Bebê",
+    "art": "art/creatures/capivara-boia-family-v1/gotim/concept-v4/concept.png",
+    "status": "Proposto",
+    "brief": "art/creatures/capivara-boia-family-v1/gotim/concept-v4/brief.md"
+  },
+  {
+    "id": "capivara-boia",
+    "name": "Capiboia",
+    "family_id": "capivara-boia",
+    "stage": "Criança",
+    "art": "art/creatures/capivara-boia/child-manga-v3/concept.png",
+    "status": "Proposto",
+    "brief": "art/creatures/capivara-boia/child-manga-v3/brief.md"
+  },
+  {
+    "id": "remansa",
+    "name": "Remansa",
+    "family_id": "capivara-boia",
+    "stage": "Jovem",
+    "art": "art/creatures/capivara-boia-family-v1/remansa/concept-v1/concept.png",
+    "status": "Proposto",
+    "brief": "art/creatures/capivara-boia-family-v1/remansa/concept-v1/brief.md"
+  },
+  {
+    "id": "capiboia-contensor",
+    "name": "B — Contensor de correnteza",
+    "family_id": "capivara-boia",
+    "stage": "Jovem",
+    "art": "art/creatures/capivara-boia-family-v1/teste-jovem-benchmark-v1/b-quebra-corrente/concept.png",
+    "status": "Aprovado visualmente",
+    "brief": "art/creatures/capivara-boia-family-v1/teste-jovem-benchmark-v1/b-quebra-corrente/brief.md"
+  },
+  {
+    "id": "capiboia-condutor",
+    "name": "C — Condutor de canais",
+    "family_id": "capivara-boia",
+    "stage": "Jovem",
+    "art": "art/creatures/capivara-boia-family-v1/teste-jovem-benchmark-v1/c-condutor/concept.png",
+    "status": "Aprovado visualmente",
+    "brief": "art/creatures/capivara-boia-family-v1/teste-jovem-benchmark-v1/c-condutor/brief.md"
+  },
+  {
+    "id": "caramund-baby",
+    "name": "Bebê (nome pendente)",
+    "family_id": "caramund",
+    "stage": "Bebê",
+    "art": "art/creatures/caramund/caramund-baby/concept-v1/concept.png",
+    "status": "Proposto",
+    "brief": "art/creatures/caramund/caramund-baby/concept-v1/brief.md"
+  },
+  {
+    "id": "caramund-child",
+    "name": "Criança (nome pendente)",
+    "family_id": "caramund",
+    "stage": "Criança",
+    "art": "art/creatures/caramund/caramund-child/concept-v1/concept.png",
+    "status": "Proposto",
+    "brief": "art/creatures/caramund/caramund-child/concept-v1/brief.md"
+  },
+  {
+    "id": "caramund-young",
+    "name": "Jovem (nome pendente)",
+    "family_id": "caramund",
+    "stage": "Jovem",
+    "art": "art/creatures/caramund/caramund-young/concept-v1/concept.png",
+    "status": "Proposto",
+    "brief": "art/creatures/caramund/caramund-young/concept-v1/brief.md"
+  },
+  {
+    "id": "infusim",
+    "name": "Infusim (nome proposto)",
+    "family_id": "chaspiral",
+    "stage": "Bebê",
+    "art": "art/creatures/chaspiral-family-v1/infusim/concept-v1/concept.png",
+    "status": "Proposto",
+    "brief": "art/creatures/chaspiral-family-v1/infusim/concept-v1/brief.md"
+  },
+  {
+    "id": "chaspiral",
+    "name": "Chaspiral",
+    "family_id": "chaspiral",
+    "stage": "Criança (posição proposta)",
+    "art": "art/soulgen/keys/chaspiral/color-rig-v2/preview.png",
+    "status": "Aprovado visualmente",
+    "brief": null
+  },
+  {
+    "id": "chavalsa",
+    "name": "Chavalsa (nome proposto)",
+    "family_id": "chaspiral",
+    "stage": "Jovem",
+    "art": "art/creatures/chaspiral-family-v1/chavalsa/concept-v1/concept.png",
+    "status": "Proposto",
+    "brief": "art/creatures/chaspiral-family-v1/chavalsa/concept-v1/brief.md"
+  },
+  {
+    "id": "dobrinco",
+    "name": "Dobrinco",
+    "family_id": "doberman-c",
+    "stage": "Bebê",
+    "art": "art/creatures/doberman-family-v1/dobrinco/concept-v1/concept.png",
+    "status": "Proposto",
+    "brief": "art/creatures/doberman-family-v1/dobrinco/concept-v1/brief.md"
+  },
+  {
+    "id": "dobrim",
+    "name": "Dobrim",
+    "family_id": "doberman-c",
+    "stage": "Criança",
+    "art": "art/creatures/doberman-family-v1/dobrim/concept-v1/concept.png",
+    "status": "Proposto",
+    "brief": "art/creatures/doberman-family-v1/dobrim/concept-v1/brief.md"
+  },
+  {
+    "id": "doberman-c",
+    "name": "Dóber",
+    "family_id": "doberman-c",
+    "stage": "Jovem",
+    "art": "art/soulgen/keys/doberman-c/refined-rig-v3/preview.png",
+    "status": "Aprovado visualmente",
+    "brief": "art/soulgen/keys/doberman-c/README.md"
+  },
+  {
+    "id": "sussurim",
+    "name": "Sussurim",
+    "family_id": "flautrevo",
+    "stage": "Bebê",
+    "art": "art/creatures/flautrevo-family-v1/sussurim/concept-v2/concept.png",
+    "status": "Proposto",
+    "brief": "art/creatures/flautrevo-family-v1/sussurim/concept-v2/brief.md"
+  },
+  {
+    "id": "flautrevo",
+    "name": "Flautrevo",
+    "family_id": "flautrevo",
+    "stage": "Criança existente",
+    "art": "art/soulgen/keys/flautrevo/color-rig-v2/preview.png",
+    "status": "Aprovado visualmente",
+    "brief": "art/soulgen/keys/flautrevo/README.md"
+  },
+  {
+    "id": "vesperina",
+    "name": "Vesperina",
+    "family_id": "flautrevo",
+    "stage": "Jovem arauto",
+    "art": "art/creatures/flautrevo-family-v1/vesperina/concept-v1/concept.png",
+    "status": "Proposto",
+    "brief": "art/creatures/flautrevo-family-v1/vesperina/concept-v1/brief.md"
+  },
+  {
+    "id": "gambalhote-baby",
+    "name": "Bebê (nome pendente)",
+    "family_id": "gambalhote",
+    "stage": "Bebê",
+    "art": "art/creatures/gambalhote/gambalhote-baby/concept-v1/concept.png",
+    "status": "Aprovado visualmente",
+    "brief": "art/creatures/gambalhote/gambalhote-baby/concept-v1/brief.md"
+  },
+  {
+    "id": "gambalhote",
+    "name": "Gambalhote (nome proposto)",
+    "family_id": "gambalhote",
+    "stage": "Criança",
+    "art": "art/creatures/gambalhote/concept-v1/concept.png",
+    "status": "Aprovado visualmente",
+    "brief": "art/creatures/gambalhote/concept-v1/brief.md"
+  },
+  {
+    "id": "gambalhote-young",
+    "name": "Jovem (nome pendente)",
+    "family_id": "gambalhote",
+    "stage": "Jovem",
+    "art": "art/creatures/gambalhote/gambalhote-young/concept-v1/concept.png",
+    "status": "Aprovado visualmente",
+    "brief": "art/creatures/gambalhote/gambalhote-young/concept-v1/brief.md"
+  },
+  {
+    "id": "gata-lunar-baby",
+    "name": "Bebê",
+    "family_id": "gata-lunar",
+    "stage": "Bebê",
+    "art": "art/creatures/gata-lunar-family-v1/gata-lunar-baby/concept-v1/concept.png",
+    "status": "Aprovado visualmente",
+    "brief": "art/creatures/gata-lunar-family-v1/gata-lunar-baby/concept-v1/brief.md"
+  },
+  {
+    "id": "gata-lunar-child",
+    "name": "Criança",
+    "family_id": "gata-lunar",
+    "stage": "Criança",
+    "art": "art/creatures/gata-lunar-family-v1/gata-lunar-child/concept-v1/concept.png",
+    "status": "Aprovado visualmente",
+    "brief": "art/creatures/gata-lunar-family-v1/gata-lunar-child/concept-v1/brief.md"
+  },
+  {
+    "id": "gata-lunar-young",
+    "name": "Jovem",
+    "family_id": "gata-lunar",
+    "stage": "Jovem",
+    "art": "art/creatures/gata-lunar-family-v1/gata-lunar-young/concept-v1/concept.png",
+    "status": "Aprovado visualmente",
+    "brief": "art/creatures/gata-lunar-family-v1/gata-lunar-young/concept-v1/brief.md"
+  },
+  {
+    "id": "lanzinho",
+    "name": "Lãzinho",
+    "family_id": "lobo-cordeiro",
+    "stage": "Bebê",
+    "art": "art/creatures/lobo-cordeiro-family-v1/lanzinho/concept-v1/concept.png",
+    "status": "Proposto",
+    "brief": "art/creatures/lobo-cordeiro-family-v1/lanzinho/concept-v1/brief.md"
+  },
+  {
+    "id": "lobo-cordeiro",
+    "name": "Lobo em pele de cordeiro",
+    "family_id": "lobo-cordeiro",
+    "stage": "Base · criança no estudo",
+    "art": "art/soulgen/keys/lobo-cordeiro/concept-v1/lobo-cordeiro.png",
+    "status": "Aprovado visualmente",
+    "brief": "art/soulgen/keys/lobo-cordeiro/README.md"
+  },
+  {
+    "id": "fiafalso",
+    "name": "Fiafalso",
+    "family_id": "lobo-cordeiro",
+    "stage": "Jovem",
+    "art": "art/creatures/lobo-cordeiro-family-v1/fiafalso/concept-v1/concept.png",
+    "status": "Proposto",
+    "brief": "art/creatures/lobo-cordeiro-family-v1/fiafalso/concept-v1/brief.md"
+  },
+  {
+    "id": "velalvo",
+    "name": "Velalvo",
+    "family_id": "lobo-cordeiro",
+    "stage": "Adulto natural",
+    "art": "art/creatures/lobo-cordeiro-family-v1/velalvo/concept-v1/concept.png",
+    "status": "Proposto",
+    "brief": "art/creatures/lobo-cordeiro-family-v1/velalvo/concept-v1/brief.md"
+  },
+  {
+    "id": "farpim",
+    "name": "Farpim",
+    "family_id": "alvacordo-family-v1",
+    "stage": "Bebê",
+    "art": "art/creatures/alvacordo-family-v1/farpim/concept-v1/concept.png",
+    "status": "Proposto",
+    "brief": "art/creatures/alvacordo-family-v1/farpim/concept-v1/brief.md"
+  },
+  {
+    "id": "papisco",
+    "name": "Papisco",
+    "family_id": "alvacordo-family-v1",
+    "stage": "Criança",
+    "art": "art/creatures/alvacordo-family-v1/papisco/concept-v1/concept.png",
+    "status": "Proposto",
+    "brief": "art/creatures/alvacordo-family-v1/papisco/concept-v1/brief.md"
+  },
+  {
+    "id": "velcao",
+    "name": "Velcão",
+    "family_id": "alvacordo-family-v1",
+    "stage": "Jovem",
+    "art": "art/creatures/alvacordo-family-v1/velcao/concept-v1/concept.png",
+    "status": "Proposto",
+    "brief": "art/creatures/alvacordo-family-v1/velcao/concept-v1/brief.md"
+  },
+  {
+    "id": "rabbito",
+    "name": "Rabbito",
+    "family_id": "rabbito",
+    "stage": "Grau II sugerido; não é cânone de estágios.",
+    "art": "art/soulgen/keys/rabbito/color-rig-v2/concept.png",
+    "status": "Aprovado visualmente",
+    "brief": "documentation/creatures/evolucoes-v1/briefs/rabbito.md"
+  },
+  {
+    "id": "riscotim",
+    "name": "Riscotim",
+    "family_id": "riscaz",
+    "stage": "Bebê",
+    "art": "art/creatures/riscaz-family-v1/riscotim/concept-v1/concept.png",
+    "status": "Aprovado visualmente",
+    "brief": "art/creatures/riscaz-family-v1/riscotim/concept-v1/brief.md"
+  },
+  {
+    "id": "riscaz",
+    "name": "Riscaz",
+    "family_id": "riscaz",
+    "stage": "Criança existente",
+    "art": "art/soulgen/keys/riscaz/cutout-rig-v1/preview.png",
+    "status": "Aprovado visualmente",
+    "brief": "art/soulgen/keys/riscaz/README.md"
+  },
+  {
+    "id": "riscavela",
+    "name": "Riscavela",
+    "family_id": "riscaz",
+    "stage": "Jovem",
+    "art": "art/creatures/riscaz-family-v1/riscavela/concept-v2/concept.png",
+    "status": "Aprovado visualmente",
+    "brief": "art/creatures/riscaz-family-v1/riscavela/concept-v2/brief.md"
+  },
+  {
+    "id": "traminho",
+    "name": "Traminho (proposto)",
+    "family_id": "tramino",
+    "stage": "Bebê",
+    "art": "art/creatures/tramino-family-v1/traminho/concept-v2/concept.png",
+    "status": "Aprovado visualmente",
+    "brief": "art/creatures/tramino-family-v1/traminho/concept-v2/brief.md"
+  },
+  {
+    "id": "tramino",
+    "name": "Tramino (proposto)",
+    "family_id": "tramino",
+    "stage": "Criança",
+    "art": "art/creatures/tramino-family-v1/tramino/concept-v2/concept.png",
+    "status": "Aprovado visualmente",
+    "brief": "art/creatures/tramino-family-v1/tramino/concept-v2/brief.md"
+  },
+  {
+    "id": "tramassauro",
+    "name": "Tramassauro (proposto)",
+    "family_id": "tramino",
+    "stage": "Jovem",
+    "art": "art/creatures/tramino-family-v1/tramassauro/concept-v7/concept.png",
+    "status": "Aprovado visualmente",
+    "brief": "art/creatures/tramino-family-v1/tramassauro/concept-v7/brief.md"
+  },
+  {
+    "id": "braseco",
+    "name": "Braseco",
+    "family_id": "trinca-brasas",
+    "stage": "Bebê",
+    "art": "art/creatures/trinca-brasas-family-v1/braseco/concept-v1/concept.png",
+    "status": "Proposto",
+    "brief": "art/creatures/trinca-brasas-family-v1/braseco/concept-v1/brief.md"
+  },
+  {
+    "id": "trinca-brasas",
+    "name": "Trinca-brasas",
+    "family_id": "trinca-brasas",
+    "stage": "Criança existente",
+    "art": "art/soulgen/keys/trinca-brasas/color-rig-v2/preview.png",
+    "status": "Aprovado visualmente",
+    "brief": "art/soulgen/keys/trinca-brasas/README.md"
+  },
+  {
+    "id": "trincaguarda",
+    "name": "Trincaguarda",
+    "family_id": "trinca-brasas",
+    "stage": "Jovem quadrúpede",
+    "art": "art/creatures/trinca-brasas-family-v1/trincaguarda/concept-v1/concept.png",
+    "status": "Proposto",
+    "brief": "art/creatures/trinca-brasas-family-v1/trincaguarda/concept-v1/brief.md"
+  },
+  {
+    "id": "viuva-baby",
+    "name": "Bebê",
+    "family_id": "viuva-anjo",
+    "stage": "Bebê",
+    "art": "art/creatures/viuva-anjo-family-v1/viuva-baby/concept-v1/concept.png",
+    "status": "Aprovado visualmente",
+    "brief": "art/creatures/viuva-anjo-family-v1/viuva-baby/concept-v1/brief.md"
+  },
+  {
+    "id": "viuva-child",
+    "name": "Criança",
+    "family_id": "viuva-anjo",
+    "stage": "Criança",
+    "art": "art/creatures/viuva-anjo-family-v1/viuva-child/concept-v1/concept.png",
+    "status": "Aprovado visualmente",
+    "brief": "art/creatures/viuva-anjo-family-v1/viuva-child/concept-v1/brief.md"
+  },
+  {
+    "id": "viuva-young",
+    "name": "Jovem",
+    "family_id": "viuva-anjo",
+    "stage": "Jovem",
+    "art": "art/creatures/viuva-anjo-family-v1/viuva-young/concept-v1/concept.png",
+    "status": "Aprovado visualmente",
+    "brief": "art/creatures/viuva-anjo-family-v1/viuva-young/concept-v1/brief.md"
+  },
+  {
+    "id": "yaguim",
+    "name": "Yaguim",
+    "family_id": "yaguaru-memoria",
+    "stage": "Bebê",
+    "art": "art/creatures/yaguaru-family-v1/yaguim/concept-v1/concept.png",
+    "status": "Aprovado visualmente",
+    "brief": "art/creatures/yaguaru-family-v1/yaguim/concept-v1/brief.md"
+  },
+  {
+    "id": "yaguaru-memoria",
+    "name": "Yaguarú",
+    "family_id": "yaguaru-memoria",
+    "stage": "Criança existente",
+    "art": "art/soulgen/keys/yaguaru-memoria/color-rig-v2/preview.png",
+    "status": "Aprovado visualmente",
+    "brief": "art/soulgen/keys/yaguaru-memoria/README.md"
+  },
+  {
+    "id": "yaguarda",
+    "name": "Yaguarda",
+    "family_id": "yaguaru-memoria",
+    "stage": "Jovem",
+    "art": "art/creatures/yaguaru-family-v1/yaguarda/concept-v1/concept.png",
+    "status": "Aprovado visualmente",
+    "brief": "art/creatures/yaguaru-family-v1/yaguarda/concept-v1/brief.md"
+  }
+,
+{
+    "id": "rastro-dos-ventos",
+    "name": "Rastro dos Ventos",
+    "family_id": "rabbito",
+    "stage": "Jovem (hipótese de chart; ramo alternativo)",
+    "art": "art/creatures/rabbito-family-v1/rastro-dos-ventos/concept-v2/concept.png",
+    "status": "Aprovado visualmente",
+    "brief": "art/creatures/rabbito-family-v1/rastro-dos-ventos/concept-v2/brief.md"
+  },
+  {
+    "id": "mestre-dos-fios",
+    "name": "Mestre dos Fios",
+    "family_id": "rabbito",
+    "stage": "Jovem (hipótese de chart; ramo alternativo)",
+    "art": "art/creatures/rabbito-family-v1/mestre-dos-fios/concept-v2/concept.png",
+    "status": "Aprovado visualmente",
+    "brief": "art/creatures/rabbito-family-v1/mestre-dos-fios/concept-v2/brief.md"
+  }
+]
+</script><script>
+const records=JSON.parse(document.querySelector('#roster').textContent),families=[...new Set(records.map(r=>r.family_id))];
+const names={'alvacordo-family-v1':'Alvacordo','anaconda-retrato':'Anaconda do retrato','capivara-boia':'Capivara / Capibaluarte','caramund':'Caramund','chaspiral':'Chaspiral Imperial','doberman-c':'Dóber / Dobrácula','flautrevo':'Flautrevo / Vesperália','gambalhote':'Gambalhote','gata-lunar':'Gata lunar / Noctiluna','lobo-cordeiro':'Lobo e cordeiro / Voto do Elo','rabbito':'Rabbito e ramos alternativos','riscaz':'Riscaz / Riscárion','tramino':'Tramino / Tramadraco','trinca-brasas':'Trinca-brasas / Tricórdio','viuva-anjo':'Viúva / Seraf Seda','yaguaru-memoria':'Yaguarú / Yaguarion'};
+const escape=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;');
+document.querySelector('#family').innerHTML+=families.map(f=>`<option value="${escape(f)}">${names[f]||f}</option>`).join('');
+const adults={'anaconda-retrato':['anaconda-cavaleiro'],'capivara-boia':['capibaluarte'],'caramund':['caramund'],'chaspiral':['chaspiral-imperial'],'doberman-c':['dobracula'],'flautrevo':['vesperalia'],'gambalhote':['gambalhote-adult'],'gata-lunar':['noctiluna'],'lobo-cordeiro':['voto-do-elo'],'alvacordo-family-v1':['alvacordo'],'rabbito':['rabbitknight','rabbito-conde-da-ultima-hora'],'riscaz':['riscarion'],'tramino':['tramadraco'],'trinca-brasas':['tricordio'],'viuva-anjo':['seraf-seda'],'yaguaru-memoria':['yaguarion']};
+function render(){const selected=document.querySelector('#family').value;document.querySelector('#gallery').innerHTML=families.filter(f=>selected==='all'||selected===f).map(f=>`<section><h2>${names[f]||f}</h2><div class="grid">${records.filter(r=>r.family_id===f).map(r=>`<article><h3>${escape(r.name==='Bebê'||r.name==='Criança'||r.name==='Jovem'?r.id:r.name)}</h3><div class="stage">${escape(r.stage)} · ${r.id==='tramassauro'?'frente SE / costas oblíquas à esquerda':r.id==='gambalhote-baby'?'frente SE / costas NW':'frente e costas em três quartos'}</div><div class="sprite"><img src="${r.id}/duas-vistas.png" loading="lazy" alt="${escape(r.id)} frente e costas"></div><div class="links"><a href="${r.id}/duas-vistas.png">PNG</a><a href="${r.id}/${r.id}-overworld.aseprite">Aseprite</a><a href="../../../${r.art}">Concept</a><a href="${r.id}/prompt.txt">Prompt</a></div></article>`).join('')}${(adults[f]||[]).map(id=>`<article><h3>${id}</h3><div class="stage">Adulto de referência · lote anterior · vínculo conforme documentação</div><div class="sprite"><img src="../cavaleiros-crepusculo-overworld-v1/${id}/duas-vistas.png" alt="${id} adulto de referência" loading="lazy"></div><div class="links"><a href="../cavaleiros-crepusculo-overworld-v1/index.html">Ver lote dos cavaleiros</a></div></article>`).join('')}</div></section>`).join('');}
+document.querySelector('#family').onchange=render;document.querySelectorAll('#scale,#bg').forEach(s=>s.onchange=()=>document.body.className=document.querySelector('#scale').value+' '+document.querySelector('#bg').value);render();
+</script></html>
+
+
+

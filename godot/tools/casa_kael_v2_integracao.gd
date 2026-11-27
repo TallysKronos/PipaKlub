@@ -2,12 +2,78 @@ extends SceneTree
 const State=preload("res://scripts/campaign/state.gd")
 const CP=preload("res://scripts/campaign/neighborhood_checkpoint.gd")
 const House=preload("res://scripts/overworld/kael_house_v2.gd")
+const Interior=preload("res://scripts/campaign/kael_house_interior.gd")
 const OUT="res://../art/casa-kael-v2/fachada/integracao/"
 var app:Control
 var checks:Array=[]
 func check(ok:bool,label:String) -> void:
 	checks.append({"ok":ok,"label":label})
 	if not ok:printerr("FAIL ",label)
+
+func interior_shot(file: String) -> void:
+	await create_timer(.35).timeout
+	for i in 3:
+		await process_frame
+	await RenderingServer.frame_post_draw
+	root.get_texture().get_image().save_png("res://../art/casa-kael-v2/interior/" + file + ".png")
+	var overlay: Control = app.room.get_meta("exploration_hud")
+	overlay.hide()
+	await process_frame
+	await RenderingServer.frame_post_draw
+	root.get_texture().get_image().get_region(Rect2i(205,24,890,607)).save_png("res://../art/casa-kael-v2/interior/" + file + "-sem-hud.png")
+	overlay.show()
+
+func room_walk(points: Array) -> bool:
+	for cell: Vector2 in points:
+		var destination := Interior.point(cell)
+		var start: Vector2 = app.room.actor
+		var samples := maxi(1, ceili(start.distance_to(destination) / 4))
+		for i in range(1, samples + 1):
+			var next := start.lerp(destination, float(i) / samples)
+			if not app.room._safe(next):
+				return false
+			app.room.actor = next
+	app.room._update_order()
+	return true
+
+func check_interior() -> void:
+	check(app.room.data.get("kaelHouseV2", false), "ground floor uses approved footprint and new art")
+	check(app.room.actor.distance_to(Interior.point(Interior.ENTRY)) < 1, "front door spawns at ground-floor threshold")
+	check(room_walk([Vector2(6.05,7.75),Vector2(5.35,5.7),Vector2(6.05,7.75)]), "walk from door to living room")
+	check(room_walk([Vector2(12.2,7.75),Vector2(12.2,2.08),Vector2(12.2,7.75)]), "walk to kitchen counter and back")
+	check(not app.room._safe(Interior.point(Vector2(8.5,4))), "dining tabletop blocks movement")
+	await interior_shot("terreo-no-jogo")
+	check(room_walk([Vector2(11.95,8.8),Vector2(11.95,9.6),Interior.STAIR_START]), "walk from kitchen aisle to foot of stairs")
+	await process_frame
+	await process_frame
+	check(app.room.near=="upstairs", "ground-floor stair prompt")
+	app.room.interacted.emit("upstairs")
+	for i in 100:
+		await process_frame
+		if is_instance_valid(app.room) and app.room.data.get("upperFloor", false):
+			break
+	check(app.session.snapshot().checkpoint.scene==Interior.UPPER and app.room.data.get("upperFloor", false), "stairs load the playable bedroom")
+	if not app.room.data.get("upperFloor", false):
+		return
+	check(app.room._safe(app.room.actor), "upper landing provides a free spawn")
+	check(not app.room._safe(Interior.point(Vector2(13.7,6.1))), "upper stairwell blocks traversal")
+	check(room_walk([Vector2(12.0,3.85),Vector2(8,3.85),Vector2(6.3,5.5)]), "walk from upper landing to bedroom")
+	await interior_shot("quarto-no-jogo")
+	check(app._remember_world_position(), "bedroom checkpoint can be saved")
+	app._show_saved()
+	await process_frame
+	check(app.room.data.get("upperFloor",false) and app.room.actor.distance_to(Interior.point(Vector2(6.3,5.5)))<1, "bedroom reload restores floor and position")
+	check(room_walk([Vector2(8,3.85),Vector2(12,3.85),Interior.STAIR_END]), "walk back to upper landing")
+	await process_frame
+	await process_frame
+	check(app.room.near=="downstairs", "bedroom stair prompt")
+	app.room.interacted.emit("downstairs")
+	for i in 100:
+		await process_frame
+		if is_instance_valid(app.room) and not app.room.data.get("upperFloor", true):
+			break
+	check(app.session.snapshot().checkpoint.scene==Interior.LOWER and app.room.actor.distance_to(Interior.point(Interior.STAIR_START))<1, "descending restores the lower landing")
+	check(room_walk([Vector2(11.95,9.6),Vector2(6.05,9.6),Interior.ENTRY]), "walk from lower landing back to exit")
 func _initialize() -> void:call_deferred("run")
 func ready_city() -> void:
 	for i in 300:
@@ -181,6 +247,8 @@ func run() -> void:
 		if is_instance_valid(app.room) and app.session.snapshot().checkpoint.scene=="kael-home":break
 		await process_frame
 	check(app.session.snapshot().checkpoint.scene=="kael-home" and is_instance_valid(app.room),"interaction opens real home interior")
+	if is_instance_valid(app.room):
+		await check_interior()
 	app._world_interact("exit")
 	await ready_city()
 	check(app.session.snapshot().checkpoint.scene=="quintal","home exit returns to city")

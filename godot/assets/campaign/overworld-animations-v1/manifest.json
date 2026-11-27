@@ -1749,5 +1749,2900 @@
     "art_version": "encontros-regionais-v1",
     "idle": "res://assets/campaign/overworld-animations-v1/vortespira/idle.png",
     "walk": "res://assets/campaign/overworld-animations-v1/vortespira/walk.png"
+  },
+  "fiapim": {
+    "frame_counts": {
+      "idle": 4,
+      "walk": 8
+    },
+    "idle_durations": [
+      0.38,
+      0.16,
+      0.3,
+      0.16
+    ],
+    "art_version": "familias-completas-v1",
+    "idle": "res://assets/campaign/overworld-animations-v1/fiapim/idle.png",
+    "walk": "res://assets/campaign/overworld-animations-v1/fiapim/walk.png"
+  },
+  "algodauro": {
+    "frame_counts": {
+      "idle": 4,
+      "walk": 8
+    },
+    "idle_durations": [
+      0.38,
+      0.16,
+      0.3,
+      0.16
+    ],
+    "art_version": "familias-completas-v1",
+    "idle": "res://assets/campaign/overworld-animations-v1/algodauro/idle.png",
+    "walk": "res://assets/campaign/overworld-animations-v1/algodauro/walk.png"
+  },
+  "nuviforte": {
+    "frame_counts": {
+      "idle": 4,
+      "walk": 8
+    },
+    "idle_durations": [
+      0.38,
+      0.16,
+      0.3,
+      0.16
+    ],
+    "art_version": "familias-completas-v1",
+    "idle": "res://assets/campaign/overworld-animations-v1/nuviforte/idle.png",
+    "walk": "res://assets/campaign/overworld-animations-v1/nuviforte/walk.png"
+  },
+  "algodauro-estrato": {
+    "frame_counts": {
+      "idle": 4,
+      "walk": 8
+    },
+    "idle_durations": [
+      0.38,
+      0.16,
+      0.3,
+      0.16
+    ],
+    "art_version": "familias-completas-v1",
+    "idle": "res://assets/campaign/overworld-animations-v1/algodauro-estrato/idle.png",
+    "walk": "res://assets/campaign/overworld-animations-v1/algodauro-estrato/walk.png"
+  },
+  "marulhim": {
+    "frame_counts": {
+      "idle": 4,
+      "walk": 8
+    },
+    "idle_durations": [
+      0.38,
+      0.16,
+      0.3,
+      0.16
+    ],
+    "art_version": "familias-completas-v1",
+    "idle": "res://assets/campaign/overworld-animations-v1/marulhim/idle.png",
+    "walk": "res://assets/campaign/overworld-animations-v1/marulhim/walk.png"
+  },
+  "marivela-alvorraia": {
+    "frame_counts": {
+      "idle": 4,
+      "walk": 8
+    },
+    "idle_durations": [
+      0.38,
+      0.16,
+      0.3,
+      0.16
+    ],
+    "art_version": "familias-completas-v1",
+    "idle": "res://assets/campaign/overworld-animations-v1/marivela-alvorraia/idle.png",
+    "walk": "res://assets/campaign/overworld-animations-v1/marivela-alvorraia/walk.png"
+  },
+  "alvorraia": {
+    "frame_counts": {
+      "idle": 4,
+      "walk": 8
+    },
+    "idle_durations": [
+      0.38,
+      0.16,
+      0.3,
+      0.16
+    ],
+    "art_version": "familias-completas-v1",
+    "idle": "res://assets/campaign/overworld-animations-v1/alvorraia/idle.png",
+    "walk": "res://assets/campaign/overworld-animations-v1/alvorraia/walk.png"
+  },
+  "azulao-moncao": {
+    "frame_counts": {
+      "idle": 4,
+      "walk": 8
+    },
+    "idle_durations": [
+      0.38,
+      0.16,
+      0.3,
+      0.16
+    ],
+    "art_version": "familias-completas-v1",
+    "idle": "res://assets/campaign/overworld-animations-v1/azulao-moncao/idle.png",
+    "walk": "res://assets/campaign/overworld-animations-v1/azulao-moncao/walk.png"
+  },
+  "azulao-alisio": {
+    "frame_counts": {
+      "idle": 4,
+      "walk": 8
+    },
+    "idle_durations": [
+      0.38,
+      0.16,
+      0.3,
+      0.16
+    ],
+    "art_version": "familias-completas-v1",
+    "idle": "res://assets/campaign/overworld-animations-v1/azulao-alisio/idle.png",
+    "walk": "res://assets/campaign/overworld-animations-v1/azulao-alisio/walk.png"
+  },
+  "azulao-zokk": {
+    "frame_counts": {
+      "idle": 4,
+      "walk": 8
+    },
+    "idle_durations": [
+      0.38,
+      0.16,
+      0.3,
+      0.16
+    ],
+    "art_version": "familias-completas-v1",
+    "idle": "res://assets/campaign/overworld-animations-v1/azulao-zokk/idle.png",
+    "walk": "res://assets/campaign/overworld-animations-v1/azulao-zokk/walk.png"
+  },
+  "boialuz": {
+    "frame_counts": {
+      "idle": 4,
+      "walk": 8
+    },
+    "idle_durations": [
+      0.38,
+      0.16,
+      0.3,
+      0.16
+    ],
+    "art_version": "familias-completas-v1",
+    "idle": "res://assets/campaign/overworld-animations-v1/boialuz/idle.png",
+    "walk": "res://assets/campaign/overworld-animations-v1/boialuz/walk.png"
+  },
+  "botolume": {
+    "frame_counts": {
+      "idle": 4,
+      "walk": 8
+    },
+    "idle_durations": [
+      0.38,
+      0.16,
+      0.3,
+      0.16
+    ],
+    "art_version": "familias-completas-v1",
+    "idle": "res://assets/campaign/overworld-animations-v1/botolume/idle.png",
+    "walk": "res://assets/campaign/overworld-animations-v1/botolume/walk.png"
+  },
+  "dobramare": {
+    "frame_counts": {
+      "idle": 4,
+      "walk": 8
+    },
+    "idle_durations": [
+      0.38,
+      0.16,
+      0.3,
+      0.16
+    ],
+    "art_version": "familias-completas-v1",
+    "idle": "res://assets/campaign/overworld-animations-v1/dobramare/idle.png",
+    "walk": "res://assets/campaign/overworld-animations-v1/dobramare/walk.png"
+  },
+  "festarrio": {
+    "frame_counts": {
+      "idle": 4,
+      "walk": 8
+    },
+    "idle_durations": [
+      0.38,
+      0.16,
+      0.3,
+      0.16
+    ],
+    "art_version": "familias-completas-v1",
+    "idle": "res://assets/campaign/overworld-animations-v1/festarrio/idle.png",
+    "walk": "res://assets/campaign/overworld-animations-v1/festarrio/walk.png"
+  },
+  "vazanterio": {
+    "frame_counts": {
+      "idle": 4,
+      "walk": 8
+    },
+    "idle_durations": [
+      0.38,
+      0.16,
+      0.3,
+      0.16
+    ],
+    "art_version": "familias-completas-v1",
+    "idle": "res://assets/campaign/overworld-animations-v1/vazanterio/idle.png",
+    "walk": "res://assets/campaign/overworld-animations-v1/vazanterio/walk.png"
+  },
+  "brancofaro": {
+    "frame_counts": {
+      "idle": 4,
+      "walk": 8
+    },
+    "idle_durations": [
+      0.38,
+      0.16,
+      0.3,
+      0.16
+    ],
+    "art_version": "familias-completas-v1",
+    "idle": "res://assets/campaign/overworld-animations-v1/brancofaro/idle.png",
+    "walk": "res://assets/campaign/overworld-animations-v1/brancofaro/walk.png"
+  },
+  "cacau-baby": {
+    "frame_counts": {
+      "idle": 4,
+      "walk": 8
+    },
+    "idle_durations": [
+      0.38,
+      0.16,
+      0.3,
+      0.16
+    ],
+    "art_version": "familias-completas-v1",
+    "idle": "res://assets/campaign/overworld-animations-v1/cacau-baby/idle.png",
+    "walk": "res://assets/campaign/overworld-animations-v1/cacau-baby/walk.png"
+  },
+  "cacau-child": {
+    "frame_counts": {
+      "idle": 4,
+      "walk": 8
+    },
+    "idle_durations": [
+      0.38,
+      0.16,
+      0.3,
+      0.16
+    ],
+    "art_version": "familias-completas-v1",
+    "idle": "res://assets/campaign/overworld-animations-v1/cacau-child/idle.png",
+    "walk": "res://assets/campaign/overworld-animations-v1/cacau-child/walk.png"
+  },
+  "cacaulento": {
+    "frame_counts": {
+      "idle": 4,
+      "walk": 8
+    },
+    "idle_durations": [
+      0.38,
+      0.16,
+      0.3,
+      0.16
+    ],
+    "art_version": "familias-completas-v1",
+    "idle": "res://assets/campaign/overworld-animations-v1/cacaulento/idle.png",
+    "walk": "res://assets/campaign/overworld-animations-v1/cacaulento/walk.png"
+  },
+  "cacaurama": {
+    "frame_counts": {
+      "idle": 4,
+      "walk": 8
+    },
+    "idle_durations": [
+      0.38,
+      0.16,
+      0.3,
+      0.16
+    ],
+    "art_version": "familias-completas-v1",
+    "idle": "res://assets/campaign/overworld-animations-v1/cacaurama/idle.png",
+    "walk": "res://assets/campaign/overworld-animations-v1/cacaurama/walk.png"
+  },
+  "preguicau-child": {
+    "frame_counts": {
+      "idle": 4,
+      "walk": 8
+    },
+    "idle_durations": [
+      0.38,
+      0.16,
+      0.3,
+      0.16
+    ],
+    "art_version": "familias-completas-v1",
+    "idle": "res://assets/campaign/overworld-animations-v1/preguicau-child/idle.png",
+    "walk": "res://assets/campaign/overworld-animations-v1/preguicau-child/walk.png"
+  },
+  "preguicau-young": {
+    "frame_counts": {
+      "idle": 4,
+      "walk": 8
+    },
+    "idle_durations": [
+      0.38,
+      0.16,
+      0.3,
+      0.16
+    ],
+    "art_version": "familias-completas-v1",
+    "idle": "res://assets/campaign/overworld-animations-v1/preguicau-young/idle.png",
+    "walk": "res://assets/campaign/overworld-animations-v1/preguicau-young/walk.png"
+  },
+  "preguicau-adult": {
+    "frame_counts": {
+      "idle": 4,
+      "walk": 8
+    },
+    "idle_durations": [
+      0.38,
+      0.16,
+      0.3,
+      0.16
+    ],
+    "art_version": "familias-completas-v1",
+    "idle": "res://assets/campaign/overworld-animations-v1/preguicau-adult/idle.png",
+    "walk": "res://assets/campaign/overworld-animations-v1/preguicau-adult/walk.png"
+  },
+  "cantim": {
+    "frame_counts": {
+      "idle": 4,
+      "walk": 8
+    },
+    "idle_durations": [
+      0.38,
+      0.16,
+      0.3,
+      0.16
+    ],
+    "art_version": "familias-completas-v1",
+    "idle": "res://assets/campaign/overworld-animations-v1/cantim/idle.png",
+    "walk": "res://assets/campaign/overworld-animations-v1/cantim/walk.png"
+  },
+  "cantilha": {
+    "frame_counts": {
+      "idle": 4,
+      "walk": 8
+    },
+    "idle_durations": [
+      0.38,
+      0.16,
+      0.3,
+      0.16
+    ],
+    "art_version": "familias-completas-v1",
+    "idle": "res://assets/campaign/overworld-animations-v1/cantilha/idle.png",
+    "walk": "res://assets/campaign/overworld-animations-v1/cantilha/walk.png"
+  },
+  "cantivara": {
+    "frame_counts": {
+      "idle": 4,
+      "walk": 8
+    },
+    "idle_durations": [
+      0.38,
+      0.16,
+      0.3,
+      0.16
+    ],
+    "art_version": "familias-completas-v1",
+    "idle": "res://assets/campaign/overworld-animations-v1/cantivara/idle.png",
+    "walk": "res://assets/campaign/overworld-animations-v1/cantivara/walk.png"
+  },
+  "canticripta": {
+    "frame_counts": {
+      "idle": 4,
+      "walk": 8
+    },
+    "idle_durations": [
+      0.38,
+      0.16,
+      0.3,
+      0.16
+    ],
+    "art_version": "familias-completas-v1",
+    "idle": "res://assets/campaign/overworld-animations-v1/canticripta/idle.png",
+    "walk": "res://assets/campaign/overworld-animations-v1/canticripta/walk.png"
+  },
+  "herdeiro-de-ghinues": {
+    "frame_counts": {
+      "idle": 4,
+      "walk": 8
+    },
+    "idle_durations": [
+      0.38,
+      0.16,
+      0.3,
+      0.16
+    ],
+    "art_version": "familias-completas-v1",
+    "idle": "res://assets/campaign/overworld-animations-v1/herdeiro-de-ghinues/idle.png",
+    "walk": "res://assets/campaign/overworld-animations-v1/herdeiro-de-ghinues/walk.png"
+  },
+  "caracol-pneu-baby": {
+    "frame_counts": {
+      "idle": 4,
+      "walk": 8
+    },
+    "idle_durations": [
+      0.38,
+      0.16,
+      0.3,
+      0.16
+    ],
+    "art_version": "familias-completas-v1",
+    "idle": "res://assets/campaign/overworld-animations-v1/caracol-pneu-baby/idle.png",
+    "walk": "res://assets/campaign/overworld-animations-v1/caracol-pneu-baby/walk.png"
+  },
+  "caracol-pneu-child": {
+    "frame_counts": {
+      "idle": 4,
+      "walk": 8
+    },
+    "idle_durations": [
+      0.38,
+      0.16,
+      0.3,
+      0.16
+    ],
+    "art_version": "familias-completas-v1",
+    "idle": "res://assets/campaign/overworld-animations-v1/caracol-pneu-child/idle.png",
+    "walk": "res://assets/campaign/overworld-animations-v1/caracol-pneu-child/walk.png"
+  },
+  "caracol-pneu-young": {
+    "frame_counts": {
+      "idle": 4,
+      "walk": 8
+    },
+    "idle_durations": [
+      0.38,
+      0.16,
+      0.3,
+      0.16
+    ],
+    "art_version": "familias-completas-v1",
+    "idle": "res://assets/campaign/overworld-animations-v1/caracol-pneu-young/idle.png",
+    "walk": "res://assets/campaign/overworld-animations-v1/caracol-pneu-young/walk.png"
+  },
+  "espirrodante": {
+    "frame_counts": {
+      "idle": 4,
+      "walk": 8
+    },
+    "idle_durations": [
+      0.38,
+      0.16,
+      0.3,
+      0.16
+    ],
+    "art_version": "familias-completas-v1",
+    "idle": "res://assets/campaign/overworld-animations-v1/espirrodante/idle.png",
+    "walk": "res://assets/campaign/overworld-animations-v1/espirrodante/walk.png"
+  },
+  "caldaco": {
+    "frame_counts": {
+      "idle": 4,
+      "walk": 8
+    },
+    "idle_durations": [
+      0.38,
+      0.16,
+      0.3,
+      0.16
+    ],
+    "art_version": "familias-completas-v1",
+    "idle": "res://assets/campaign/overworld-animations-v1/caldaco/idle.png",
+    "walk": "res://assets/campaign/overworld-animations-v1/caldaco/walk.png"
+  },
+  "caramastro-bisao": {
+    "frame_counts": {
+      "idle": 4,
+      "walk": 8
+    },
+    "idle_durations": [
+      0.38,
+      0.16,
+      0.3,
+      0.16
+    ],
+    "art_version": "familias-completas-v1",
+    "idle": "res://assets/campaign/overworld-animations-v1/caramastro-bisao/idle.png",
+    "walk": "res://assets/campaign/overworld-animations-v1/caramastro-bisao/walk.png"
+  },
+  "saltavela": {
+    "frame_counts": {
+      "idle": 4,
+      "walk": 8
+    },
+    "idle_durations": [
+      0.38,
+      0.16,
+      0.3,
+      0.16
+    ],
+    "art_version": "familias-completas-v1",
+    "idle": "res://assets/campaign/overworld-animations-v1/saltavela/idle.png",
+    "walk": "res://assets/campaign/overworld-animations-v1/saltavela/walk.png"
+  },
+  "caramastro-regente": {
+    "frame_counts": {
+      "idle": 4,
+      "walk": 8
+    },
+    "idle_durations": [
+      0.38,
+      0.16,
+      0.3,
+      0.16
+    ],
+    "art_version": "familias-completas-v1",
+    "idle": "res://assets/campaign/overworld-animations-v1/caramastro-regente/idle.png",
+    "walk": "res://assets/campaign/overworld-animations-v1/caramastro-regente/walk.png"
+  },
+  "cascoronte-baby": {
+    "frame_counts": {
+      "idle": 4,
+      "walk": 8
+    },
+    "idle_durations": [
+      0.38,
+      0.16,
+      0.3,
+      0.16
+    ],
+    "art_version": "familias-completas-v1",
+    "idle": "res://assets/campaign/overworld-animations-v1/cascoronte-baby/idle.png",
+    "walk": "res://assets/campaign/overworld-animations-v1/cascoronte-baby/walk.png"
+  },
+  "cascoronte-child": {
+    "frame_counts": {
+      "idle": 4,
+      "walk": 8
+    },
+    "idle_durations": [
+      0.38,
+      0.16,
+      0.3,
+      0.16
+    ],
+    "art_version": "familias-completas-v1",
+    "idle": "res://assets/campaign/overworld-animations-v1/cascoronte-child/idle.png",
+    "walk": "res://assets/campaign/overworld-animations-v1/cascoronte-child/walk.png"
+  },
+  "cascoronte-young": {
+    "frame_counts": {
+      "idle": 4,
+      "walk": 8
+    },
+    "idle_durations": [
+      0.38,
+      0.16,
+      0.3,
+      0.16
+    ],
+    "art_version": "familias-completas-v1",
+    "idle": "res://assets/campaign/overworld-animations-v1/cascoronte-young/idle.png",
+    "walk": "res://assets/campaign/overworld-animations-v1/cascoronte-young/walk.png"
+  },
+  "cascoronte": {
+    "frame_counts": {
+      "idle": 4,
+      "walk": 8
+    },
+    "idle_durations": [
+      0.38,
+      0.16,
+      0.3,
+      0.16
+    ],
+    "art_version": "familias-completas-v1",
+    "idle": "res://assets/campaign/overworld-animations-v1/cascoronte/idle.png",
+    "walk": "res://assets/campaign/overworld-animations-v1/cascoronte/walk.png"
+  },
+  "cernebravio": {
+    "frame_counts": {
+      "idle": 4,
+      "walk": 8
+    },
+    "idle_durations": [
+      0.38,
+      0.16,
+      0.3,
+      0.16
+    ],
+    "art_version": "familias-completas-v1",
+    "idle": "res://assets/campaign/overworld-animations-v1/cernebravio/idle.png",
+    "walk": "res://assets/campaign/overworld-animations-v1/cernebravio/walk.png"
+  },
+  "brotim-cervarco": {
+    "frame_counts": {
+      "idle": 4,
+      "walk": 8
+    },
+    "idle_durations": [
+      0.38,
+      0.16,
+      0.3,
+      0.16
+    ],
+    "art_version": "familias-completas-v1",
+    "idle": "res://assets/campaign/overworld-animations-v1/brotim-cervarco/idle.png",
+    "walk": "res://assets/campaign/overworld-animations-v1/brotim-cervarco/walk.png"
+  },
+  "cervela": {
+    "frame_counts": {
+      "idle": 4,
+      "walk": 8
+    },
+    "idle_durations": [
+      0.38,
+      0.16,
+      0.3,
+      0.16
+    ],
+    "art_version": "familias-completas-v1",
+    "idle": "res://assets/campaign/overworld-animations-v1/cervela/idle.png",
+    "walk": "res://assets/campaign/overworld-animations-v1/cervela/walk.png"
+  },
+  "cervarco": {
+    "frame_counts": {
+      "idle": 4,
+      "walk": 8
+    },
+    "idle_durations": [
+      0.38,
+      0.16,
+      0.3,
+      0.16
+    ],
+    "art_version": "familias-completas-v1",
+    "idle": "res://assets/campaign/overworld-animations-v1/cervarco/idle.png",
+    "walk": "res://assets/campaign/overworld-animations-v1/cervarco/walk.png"
+  },
+  "cervoraculo-baby": {
+    "frame_counts": {
+      "idle": 4,
+      "walk": 8
+    },
+    "idle_durations": [
+      0.38,
+      0.16,
+      0.3,
+      0.16
+    ],
+    "art_version": "familias-completas-v1",
+    "idle": "res://assets/campaign/overworld-animations-v1/cervoraculo-baby/idle.png",
+    "walk": "res://assets/campaign/overworld-animations-v1/cervoraculo-baby/walk.png"
+  },
+  "cervoraculo-child": {
+    "frame_counts": {
+      "idle": 4,
+      "walk": 8
+    },
+    "idle_durations": [
+      0.38,
+      0.16,
+      0.3,
+      0.16
+    ],
+    "art_version": "familias-completas-v1",
+    "idle": "res://assets/campaign/overworld-animations-v1/cervoraculo-child/idle.png",
+    "walk": "res://assets/campaign/overworld-animations-v1/cervoraculo-child/walk.png"
+  },
+  "cervoraculo-young": {
+    "frame_counts": {
+      "idle": 4,
+      "walk": 8
+    },
+    "idle_durations": [
+      0.38,
+      0.16,
+      0.3,
+      0.16
+    ],
+    "art_version": "familias-completas-v1",
+    "idle": "res://assets/campaign/overworld-animations-v1/cervoraculo-young/idle.png",
+    "walk": "res://assets/campaign/overworld-animations-v1/cervoraculo-young/walk.png"
+  },
+  "cervoraculo": {
+    "frame_counts": {
+      "idle": 4,
+      "walk": 8
+    },
+    "idle_durations": [
+      0.38,
+      0.16,
+      0.3,
+      0.16
+    ],
+    "art_version": "familias-completas-v1",
+    "idle": "res://assets/campaign/overworld-animations-v1/cervoraculo/idle.png",
+    "walk": "res://assets/campaign/overworld-animations-v1/cervoraculo/walk.png"
+  },
+  "brasca": {
+    "frame_counts": {
+      "idle": 4,
+      "walk": 8
+    },
+    "idle_durations": [
+      0.38,
+      0.16,
+      0.3,
+      0.16
+    ],
+    "art_version": "familias-completas-v1",
+    "idle": "res://assets/campaign/overworld-animations-v1/brasca/idle.png",
+    "walk": "res://assets/campaign/overworld-animations-v1/brasca/walk.png"
+  },
+  "contrapira": {
+    "frame_counts": {
+      "idle": 4,
+      "walk": 8
+    },
+    "idle_durations": [
+      0.38,
+      0.16,
+      0.3,
+      0.16
+    ],
+    "art_version": "familias-completas-v1",
+    "idle": "res://assets/campaign/overworld-animations-v1/contrapira/idle.png",
+    "walk": "res://assets/campaign/overworld-animations-v1/contrapira/walk.png"
+  },
+  "rastroavesso": {
+    "frame_counts": {
+      "idle": 4,
+      "walk": 8
+    },
+    "idle_durations": [
+      0.38,
+      0.16,
+      0.3,
+      0.16
+    ],
+    "art_version": "familias-completas-v1",
+    "idle": "res://assets/campaign/overworld-animations-v1/rastroavesso/idle.png",
+    "walk": "res://assets/campaign/overworld-animations-v1/rastroavesso/walk.png"
+  },
+  "matavolta": {
+    "frame_counts": {
+      "idle": 4,
+      "walk": 8
+    },
+    "idle_durations": [
+      0.38,
+      0.16,
+      0.3,
+      0.16
+    ],
+    "art_version": "familias-completas-v1",
+    "idle": "res://assets/campaign/overworld-animations-v1/matavolta/idle.png",
+    "walk": "res://assets/campaign/overworld-animations-v1/matavolta/walk.png"
+  },
+  "virarraiz": {
+    "frame_counts": {
+      "idle": 4,
+      "walk": 8
+    },
+    "idle_durations": [
+      0.38,
+      0.16,
+      0.3,
+      0.16
+    ],
+    "art_version": "familias-completas-v1",
+    "idle": "res://assets/campaign/overworld-animations-v1/virarraiz/idle.png",
+    "walk": "res://assets/campaign/overworld-animations-v1/virarraiz/walk.png"
+  },
+  "bolhim": {
+    "frame_counts": {
+      "idle": 4,
+      "walk": 8
+    },
+    "idle_durations": [
+      0.38,
+      0.16,
+      0.3,
+      0.16
+    ],
+    "art_version": "familias-completas-v1",
+    "idle": "res://assets/campaign/overworld-animations-v1/bolhim/idle.png",
+    "walk": "res://assets/campaign/overworld-animations-v1/bolhim/walk.png"
+  },
+  "corolho": {
+    "frame_counts": {
+      "idle": 4,
+      "walk": 8
+    },
+    "idle_durations": [
+      0.38,
+      0.16,
+      0.3,
+      0.16
+    ],
+    "art_version": "familias-completas-v1",
+    "idle": "res://assets/campaign/overworld-animations-v1/corolho/idle.png",
+    "walk": "res://assets/campaign/overworld-animations-v1/corolho/walk.png"
+  },
+  "coroabissal": {
+    "frame_counts": {
+      "idle": 4,
+      "walk": 8
+    },
+    "idle_durations": [
+      0.38,
+      0.16,
+      0.3,
+      0.16
+    ],
+    "art_version": "familias-completas-v1",
+    "idle": "res://assets/campaign/overworld-animations-v1/coroabissal/idle.png",
+    "walk": "res://assets/campaign/overworld-animations-v1/coroabissal/walk.png"
+  },
+  "coruja-baby": {
+    "frame_counts": {
+      "idle": 4,
+      "walk": 8
+    },
+    "idle_durations": [
+      0.38,
+      0.16,
+      0.3,
+      0.16
+    ],
+    "art_version": "familias-completas-v1",
+    "idle": "res://assets/campaign/overworld-animations-v1/coruja-baby/idle.png",
+    "walk": "res://assets/campaign/overworld-animations-v1/coruja-baby/walk.png"
+  },
+  "coruja-child": {
+    "frame_counts": {
+      "idle": 4,
+      "walk": 8
+    },
+    "idle_durations": [
+      0.38,
+      0.16,
+      0.3,
+      0.16
+    ],
+    "art_version": "familias-completas-v1",
+    "idle": "res://assets/campaign/overworld-animations-v1/coruja-child/idle.png",
+    "walk": "res://assets/campaign/overworld-animations-v1/coruja-child/walk.png"
+  },
+  "coruja-young": {
+    "frame_counts": {
+      "idle": 4,
+      "walk": 8
+    },
+    "idle_durations": [
+      0.38,
+      0.16,
+      0.3,
+      0.16
+    ],
+    "art_version": "familias-completas-v1",
+    "idle": "res://assets/campaign/overworld-animations-v1/coruja-young/idle.png",
+    "walk": "res://assets/campaign/overworld-animations-v1/coruja-young/walk.png"
+  },
+  "coruja-balanca": {
+    "frame_counts": {
+      "idle": 4,
+      "walk": 8
+    },
+    "idle_durations": [
+      0.38,
+      0.16,
+      0.3,
+      0.16
+    ],
+    "art_version": "familias-completas-v1",
+    "idle": "res://assets/campaign/overworld-animations-v1/coruja-balanca/idle.png",
+    "walk": "res://assets/campaign/overworld-animations-v1/coruja-balanca/walk.png"
+  },
+  "corvotengu": {
+    "frame_counts": {
+      "idle": 4,
+      "walk": 8
+    },
+    "idle_durations": [
+      0.38,
+      0.16,
+      0.3,
+      0.16
+    ],
+    "art_version": "familias-completas-v1",
+    "idle": "res://assets/campaign/overworld-animations-v1/corvotengu/idle.png",
+    "walk": "res://assets/campaign/overworld-animations-v1/corvotengu/walk.png"
+  },
+  "cravofenda": {
+    "frame_counts": {
+      "idle": 4,
+      "walk": 8
+    },
+    "idle_durations": [
+      0.38,
+      0.16,
+      0.3,
+      0.16
+    ],
+    "art_version": "familias-completas-v1",
+    "idle": "res://assets/campaign/overworld-animations-v1/cravofenda/idle.png",
+    "walk": "res://assets/campaign/overworld-animations-v1/cravofenda/walk.png"
+  },
+  "atadim": {
+    "frame_counts": {
+      "idle": 4,
+      "walk": 8
+    },
+    "idle_durations": [
+      0.38,
+      0.16,
+      0.3,
+      0.16
+    ],
+    "art_version": "familias-completas-v1",
+    "idle": "res://assets/campaign/overworld-animations-v1/atadim/idle.png",
+    "walk": "res://assets/campaign/overworld-animations-v1/atadim/walk.png"
+  },
+  "crocote": {
+    "frame_counts": {
+      "idle": 4,
+      "walk": 8
+    },
+    "idle_durations": [
+      0.38,
+      0.16,
+      0.3,
+      0.16
+    ],
+    "art_version": "familias-completas-v1",
+    "idle": "res://assets/campaign/overworld-animations-v1/crocote/idle.png",
+    "walk": "res://assets/campaign/overworld-animations-v1/crocote/walk.png"
+  },
+  "crocurna": {
+    "frame_counts": {
+      "idle": 4,
+      "walk": 8
+    },
+    "idle_durations": [
+      0.38,
+      0.16,
+      0.3,
+      0.16
+    ],
+    "art_version": "familias-completas-v1",
+    "idle": "res://assets/campaign/overworld-animations-v1/crocurna/idle.png",
+    "walk": "res://assets/campaign/overworld-animations-v1/crocurna/walk.png"
+  },
+  "crocafago": {
+    "frame_counts": {
+      "idle": 4,
+      "walk": 8
+    },
+    "idle_durations": [
+      0.38,
+      0.16,
+      0.3,
+      0.16
+    ],
+    "art_version": "familias-completas-v1",
+    "idle": "res://assets/campaign/overworld-animations-v1/crocafago/idle.png",
+    "walk": "res://assets/campaign/overworld-animations-v1/crocafago/walk.png"
+  },
+  "dirubastiao": {
+    "frame_counts": {
+      "idle": 4,
+      "walk": 8
+    },
+    "idle_durations": [
+      0.38,
+      0.16,
+      0.3,
+      0.16
+    ],
+    "art_version": "familias-completas-v1",
+    "idle": "res://assets/campaign/overworld-animations-v1/dirubastiao/idle.png",
+    "walk": "res://assets/campaign/overworld-animations-v1/dirubastiao/walk.png"
+  },
+  "seixim": {
+    "frame_counts": {
+      "idle": 4,
+      "walk": 8
+    },
+    "idle_durations": [
+      0.38,
+      0.16,
+      0.3,
+      0.16
+    ],
+    "art_version": "familias-completas-v1",
+    "idle": "res://assets/campaign/overworld-animations-v1/seixim/idle.png",
+    "walk": "res://assets/campaign/overworld-animations-v1/seixim/walk.png"
+  },
+  "brontela": {
+    "frame_counts": {
+      "idle": 4,
+      "walk": 8
+    },
+    "idle_durations": [
+      0.38,
+      0.16,
+      0.3,
+      0.16
+    ],
+    "art_version": "familias-completas-v1",
+    "idle": "res://assets/campaign/overworld-animations-v1/brontela/idle.png",
+    "walk": "res://assets/campaign/overworld-animations-v1/brontela/walk.png"
+  },
+  "etruslanca": {
+    "frame_counts": {
+      "idle": 4,
+      "walk": 8
+    },
+    "idle_durations": [
+      0.38,
+      0.16,
+      0.3,
+      0.16
+    ],
+    "art_version": "familias-completas-v1",
+    "idle": "res://assets/campaign/overworld-animations-v1/etruslanca/idle.png",
+    "walk": "res://assets/campaign/overworld-animations-v1/etruslanca/walk.png"
+  },
+  "fendafolha": {
+    "frame_counts": {
+      "idle": 4,
+      "walk": 8
+    },
+    "idle_durations": [
+      0.38,
+      0.16,
+      0.3,
+      0.16
+    ],
+    "art_version": "familias-completas-v1",
+    "idle": "res://assets/campaign/overworld-animations-v1/fendafolha/idle.png",
+    "walk": "res://assets/campaign/overworld-animations-v1/fendafolha/walk.png"
+  },
+  "pivico": {
+    "frame_counts": {
+      "idle": 4,
+      "walk": 8
+    },
+    "idle_durations": [
+      0.38,
+      0.16,
+      0.3,
+      0.16
+    ],
+    "art_version": "familias-completas-v1",
+    "idle": "res://assets/campaign/overworld-animations-v1/pivico/idle.png",
+    "walk": "res://assets/campaign/overworld-animations-v1/pivico/walk.png"
+  },
+  "esporilho": {
+    "frame_counts": {
+      "idle": 4,
+      "walk": 8
+    },
+    "idle_durations": [
+      0.38,
+      0.16,
+      0.3,
+      0.16
+    ],
+    "art_version": "familias-completas-v1",
+    "idle": "res://assets/campaign/overworld-animations-v1/esporilho/idle.png",
+    "walk": "res://assets/campaign/overworld-animations-v1/esporilho/walk.png"
+  },
+  "galofuso": {
+    "frame_counts": {
+      "idle": 4,
+      "walk": 8
+    },
+    "idle_durations": [
+      0.38,
+      0.16,
+      0.3,
+      0.16
+    ],
+    "art_version": "familias-completas-v1",
+    "idle": "res://assets/campaign/overworld-animations-v1/galofuso/idle.png",
+    "walk": "res://assets/campaign/overworld-animations-v1/galofuso/walk.png"
+  },
+  "ganchofenda": {
+    "frame_counts": {
+      "idle": 4,
+      "walk": 8
+    },
+    "idle_durations": [
+      0.38,
+      0.16,
+      0.3,
+      0.16
+    ],
+    "art_version": "familias-completas-v1",
+    "idle": "res://assets/campaign/overworld-animations-v1/ganchofenda/idle.png",
+    "walk": "res://assets/campaign/overworld-animations-v1/ganchofenda/walk.png"
+  },
+  "gevim": {
+    "frame_counts": {
+      "idle": 4,
+      "walk": 8
+    },
+    "idle_durations": [
+      0.38,
+      0.16,
+      0.3,
+      0.16
+    ],
+    "art_version": "familias-completas-v1",
+    "idle": "res://assets/campaign/overworld-animations-v1/gevim/idle.png",
+    "walk": "res://assets/campaign/overworld-animations-v1/gevim/walk.png"
+  },
+  "gevisco": {
+    "frame_counts": {
+      "idle": 4,
+      "walk": 8
+    },
+    "idle_durations": [
+      0.38,
+      0.16,
+      0.3,
+      0.16
+    ],
+    "art_version": "familias-completas-v1",
+    "idle": "res://assets/campaign/overworld-animations-v1/gevisco/idle.png",
+    "walk": "res://assets/campaign/overworld-animations-v1/gevisco/walk.png"
+  },
+  "gevoraz": {
+    "frame_counts": {
+      "idle": 4,
+      "walk": 8
+    },
+    "idle_durations": [
+      0.38,
+      0.16,
+      0.3,
+      0.16
+    ],
+    "art_version": "familias-completas-v1",
+    "idle": "res://assets/campaign/overworld-animations-v1/gevoraz/idle.png",
+    "walk": "res://assets/campaign/overworld-animations-v1/gevoraz/walk.png"
+  },
+  "gravurso-baby": {
+    "frame_counts": {
+      "idle": 4,
+      "walk": 8
+    },
+    "idle_durations": [
+      0.38,
+      0.16,
+      0.3,
+      0.16
+    ],
+    "art_version": "familias-completas-v1",
+    "idle": "res://assets/campaign/overworld-animations-v1/gravurso-baby/idle.png",
+    "walk": "res://assets/campaign/overworld-animations-v1/gravurso-baby/walk.png"
+  },
+  "gravurso-child": {
+    "frame_counts": {
+      "idle": 4,
+      "walk": 8
+    },
+    "idle_durations": [
+      0.38,
+      0.16,
+      0.3,
+      0.16
+    ],
+    "art_version": "familias-completas-v1",
+    "idle": "res://assets/campaign/overworld-animations-v1/gravurso-child/idle.png",
+    "walk": "res://assets/campaign/overworld-animations-v1/gravurso-child/walk.png"
+  },
+  "melicodia": {
+    "frame_counts": {
+      "idle": 4,
+      "walk": 8
+    },
+    "idle_durations": [
+      0.38,
+      0.16,
+      0.3,
+      0.16
+    ],
+    "art_version": "familias-completas-v1",
+    "idle": "res://assets/campaign/overworld-animations-v1/melicodia/idle.png",
+    "walk": "res://assets/campaign/overworld-animations-v1/melicodia/walk.png"
+  },
+  "mentisco": {
+    "frame_counts": {
+      "idle": 4,
+      "walk": 8
+    },
+    "idle_durations": [
+      0.38,
+      0.16,
+      0.3,
+      0.16
+    ],
+    "art_version": "familias-completas-v1",
+    "idle": "res://assets/campaign/overworld-animations-v1/mentisco/idle.png",
+    "walk": "res://assets/campaign/overworld-animations-v1/mentisco/walk.png"
+  },
+  "mentarranco": {
+    "frame_counts": {
+      "idle": 4,
+      "walk": 8
+    },
+    "idle_durations": [
+      0.38,
+      0.16,
+      0.3,
+      0.16
+    ],
+    "art_version": "familias-completas-v1",
+    "idle": "res://assets/campaign/overworld-animations-v1/mentarranco/idle.png",
+    "walk": "res://assets/campaign/overworld-animations-v1/mentarranco/walk.png"
+  },
+  "riscamenta": {
+    "frame_counts": {
+      "idle": 4,
+      "walk": 8
+    },
+    "idle_durations": [
+      0.38,
+      0.16,
+      0.3,
+      0.16
+    ],
+    "art_version": "familias-completas-v1",
+    "idle": "res://assets/campaign/overworld-animations-v1/riscamenta/idle.png",
+    "walk": "res://assets/campaign/overworld-animations-v1/riscamenta/walk.png"
+  },
+  "mentarranco-vendaval": {
+    "frame_counts": {
+      "idle": 4,
+      "walk": 8
+    },
+    "idle_durations": [
+      0.38,
+      0.16,
+      0.3,
+      0.16
+    ],
+    "art_version": "familias-completas-v1",
+    "idle": "res://assets/campaign/overworld-animations-v1/mentarranco-vendaval/idle.png",
+    "walk": "res://assets/campaign/overworld-animations-v1/mentarranco-vendaval/walk.png"
+  },
+  "miralcaide": {
+    "frame_counts": {
+      "idle": 4,
+      "walk": 8
+    },
+    "idle_durations": [
+      0.38,
+      0.16,
+      0.3,
+      0.16
+    ],
+    "art_version": "familias-completas-v1",
+    "idle": "res://assets/campaign/overworld-animations-v1/miralcaide/idle.png",
+    "walk": "res://assets/campaign/overworld-animations-v1/miralcaide/walk.png"
+  },
+  "nebrisco": {
+    "frame_counts": {
+      "idle": 4,
+      "walk": 8
+    },
+    "idle_durations": [
+      0.38,
+      0.16,
+      0.3,
+      0.16
+    ],
+    "art_version": "familias-completas-v1",
+    "idle": "res://assets/campaign/overworld-animations-v1/nebrisco/idle.png",
+    "walk": "res://assets/campaign/overworld-animations-v1/nebrisco/walk.png"
+  },
+  "nimbim": {
+    "frame_counts": {
+      "idle": 4,
+      "walk": 8
+    },
+    "idle_durations": [
+      0.38,
+      0.16,
+      0.3,
+      0.16
+    ],
+    "art_version": "familias-completas-v1",
+    "idle": "res://assets/campaign/overworld-animations-v1/nimbim/idle.png",
+    "walk": "res://assets/campaign/overworld-animations-v1/nimbim/walk.png"
+  },
+  "nimbala": {
+    "frame_counts": {
+      "idle": 4,
+      "walk": 8
+    },
+    "idle_durations": [
+      0.38,
+      0.16,
+      0.3,
+      0.16
+    ],
+    "art_version": "familias-completas-v1",
+    "idle": "res://assets/campaign/overworld-animations-v1/nimbala/idle.png",
+    "walk": "res://assets/campaign/overworld-animations-v1/nimbala/walk.png"
+  },
+  "nimbalio": {
+    "frame_counts": {
+      "idle": 4,
+      "walk": 8
+    },
+    "idle_durations": [
+      0.38,
+      0.16,
+      0.3,
+      0.16
+    ],
+    "art_version": "familias-completas-v1",
+    "idle": "res://assets/campaign/overworld-animations-v1/nimbalio/idle.png",
+    "walk": "res://assets/campaign/overworld-animations-v1/nimbalio/walk.png"
+  },
+  "ofita": {
+    "frame_counts": {
+      "idle": 4,
+      "walk": 8
+    },
+    "idle_durations": [
+      0.38,
+      0.16,
+      0.3,
+      0.16
+    ],
+    "art_version": "familias-completas-v1",
+    "idle": "res://assets/campaign/overworld-animations-v1/ofita/idle.png",
+    "walk": "res://assets/campaign/overworld-animations-v1/ofita/walk.png"
+  },
+  "ofirisco": {
+    "frame_counts": {
+      "idle": 4,
+      "walk": 8
+    },
+    "idle_durations": [
+      0.38,
+      0.16,
+      0.3,
+      0.16
+    ],
+    "art_version": "familias-completas-v1",
+    "idle": "res://assets/campaign/overworld-animations-v1/ofirisco/idle.png",
+    "walk": "res://assets/campaign/overworld-animations-v1/ofirisco/walk.png"
+  },
+  "ofirastro": {
+    "frame_counts": {
+      "idle": 4,
+      "walk": 8
+    },
+    "idle_durations": [
+      0.38,
+      0.16,
+      0.3,
+      0.16
+    ],
+    "art_version": "familias-completas-v1",
+    "idle": "res://assets/campaign/overworld-animations-v1/ofirastro/idle.png",
+    "walk": "res://assets/campaign/overworld-animations-v1/ofirastro/walk.png"
+  },
+  "ofirante": {
+    "frame_counts": {
+      "idle": 4,
+      "walk": 8
+    },
+    "idle_durations": [
+      0.38,
+      0.16,
+      0.3,
+      0.16
+    ],
+    "art_version": "familias-completas-v1",
+    "idle": "res://assets/campaign/overworld-animations-v1/ofirante/idle.png",
+    "walk": "res://assets/campaign/overworld-animations-v1/ofirante/walk.png"
+  },
+  "pangolim-baby": {
+    "frame_counts": {
+      "idle": 4,
+      "walk": 8
+    },
+    "idle_durations": [
+      0.38,
+      0.16,
+      0.3,
+      0.16
+    ],
+    "art_version": "familias-completas-v1",
+    "idle": "res://assets/campaign/overworld-animations-v1/pangolim-baby/idle.png",
+    "walk": "res://assets/campaign/overworld-animations-v1/pangolim-baby/walk.png"
+  },
+  "pangolim-child": {
+    "frame_counts": {
+      "idle": 4,
+      "walk": 8
+    },
+    "idle_durations": [
+      0.38,
+      0.16,
+      0.3,
+      0.16
+    ],
+    "art_version": "familias-completas-v1",
+    "idle": "res://assets/campaign/overworld-animations-v1/pangolim-child/idle.png",
+    "walk": "res://assets/campaign/overworld-animations-v1/pangolim-child/walk.png"
+  },
+  "gravurso-young": {
+    "frame_counts": {
+      "idle": 4,
+      "walk": 8
+    },
+    "idle_durations": [
+      0.38,
+      0.16,
+      0.3,
+      0.16
+    ],
+    "art_version": "familias-completas-v1",
+    "idle": "res://assets/campaign/overworld-animations-v1/gravurso-young/idle.png",
+    "walk": "res://assets/campaign/overworld-animations-v1/gravurso-young/walk.png"
+  },
+  "gravurso": {
+    "frame_counts": {
+      "idle": 4,
+      "walk": 8
+    },
+    "idle_durations": [
+      0.38,
+      0.16,
+      0.3,
+      0.16
+    ],
+    "art_version": "familias-completas-v1",
+    "idle": "res://assets/campaign/overworld-animations-v1/gravurso/idle.png",
+    "walk": "res://assets/campaign/overworld-animations-v1/gravurso/walk.png"
+  },
+  "grifim": {
+    "frame_counts": {
+      "idle": 4,
+      "walk": 8
+    },
+    "idle_durations": [
+      0.38,
+      0.16,
+      0.3,
+      0.16
+    ],
+    "art_version": "familias-completas-v1",
+    "idle": "res://assets/campaign/overworld-animations-v1/grifim/idle.png",
+    "walk": "res://assets/campaign/overworld-animations-v1/grifim/walk.png"
+  },
+  "grifote": {
+    "frame_counts": {
+      "idle": 4,
+      "walk": 8
+    },
+    "idle_durations": [
+      0.38,
+      0.16,
+      0.3,
+      0.16
+    ],
+    "art_version": "familias-completas-v1",
+    "idle": "res://assets/campaign/overworld-animations-v1/grifote/idle.png",
+    "walk": "res://assets/campaign/overworld-animations-v1/grifote/walk.png"
+  },
+  "grifalce": {
+    "frame_counts": {
+      "idle": 4,
+      "walk": 8
+    },
+    "idle_durations": [
+      0.38,
+      0.16,
+      0.3,
+      0.16
+    ],
+    "art_version": "familias-completas-v1",
+    "idle": "res://assets/campaign/overworld-animations-v1/grifalce/idle.png",
+    "walk": "res://assets/campaign/overworld-animations-v1/grifalce/walk.png"
+  },
+  "grifarca": {
+    "frame_counts": {
+      "idle": 4,
+      "walk": 8
+    },
+    "idle_durations": [
+      0.38,
+      0.16,
+      0.3,
+      0.16
+    ],
+    "art_version": "familias-completas-v1",
+    "idle": "res://assets/campaign/overworld-animations-v1/grifarca/idle.png",
+    "walk": "res://assets/campaign/overworld-animations-v1/grifarca/walk.png"
+  },
+  "pevidim": {
+    "frame_counts": {
+      "idle": 4,
+      "walk": 8
+    },
+    "idle_durations": [
+      0.38,
+      0.16,
+      0.3,
+      0.16
+    ],
+    "art_version": "familias-completas-v1",
+    "idle": "res://assets/campaign/overworld-animations-v1/pevidim/idle.png",
+    "walk": "res://assets/campaign/overworld-animations-v1/pevidim/walk.png"
+  },
+  "cavalume": {
+    "frame_counts": {
+      "idle": 4,
+      "walk": 8
+    },
+    "idle_durations": [
+      0.38,
+      0.16,
+      0.3,
+      0.16
+    ],
+    "art_version": "familias-completas-v1",
+    "idle": "res://assets/campaign/overworld-animations-v1/cavalume/idle.png",
+    "walk": "res://assets/campaign/overworld-animations-v1/cavalume/walk.png"
+  },
+  "hipolanterna": {
+    "frame_counts": {
+      "idle": 4,
+      "walk": 8
+    },
+    "idle_durations": [
+      0.38,
+      0.16,
+      0.3,
+      0.16
+    ],
+    "art_version": "familias-completas-v1",
+    "idle": "res://assets/campaign/overworld-animations-v1/hipolanterna/idle.png",
+    "walk": "res://assets/campaign/overworld-animations-v1/hipolanterna/walk.png"
+  },
+  "penim": {
+    "frame_counts": {
+      "idle": 4,
+      "walk": 8
+    },
+    "idle_durations": [
+      0.38,
+      0.16,
+      0.3,
+      0.16
+    ],
+    "art_version": "familias-completas-v1",
+    "idle": "res://assets/campaign/overworld-animations-v1/penim/idle.png",
+    "walk": "res://assets/campaign/overworld-animations-v1/penim/walk.png"
+  },
+  "ibisco": {
+    "frame_counts": {
+      "idle": 4,
+      "walk": 8
+    },
+    "idle_durations": [
+      0.38,
+      0.16,
+      0.3,
+      0.16
+    ],
+    "art_version": "familias-completas-v1",
+    "idle": "res://assets/campaign/overworld-animations-v1/ibisco/idle.png",
+    "walk": "res://assets/campaign/overworld-animations-v1/ibisco/walk.png"
+  },
+  "caligibis": {
+    "frame_counts": {
+      "idle": 4,
+      "walk": 8
+    },
+    "idle_durations": [
+      0.38,
+      0.16,
+      0.3,
+      0.16
+    ],
+    "art_version": "familias-completas-v1",
+    "idle": "res://assets/campaign/overworld-animations-v1/caligibis/idle.png",
+    "walk": "res://assets/campaign/overworld-animations-v1/caligibis/walk.png"
+  },
+  "ibiscrito": {
+    "frame_counts": {
+      "idle": 4,
+      "walk": 8
+    },
+    "idle_durations": [
+      0.38,
+      0.16,
+      0.3,
+      0.16
+    ],
+    "art_version": "familias-completas-v1",
+    "idle": "res://assets/campaign/overworld-animations-v1/ibiscrito/idle.png",
+    "walk": "res://assets/campaign/overworld-animations-v1/ibiscrito/walk.png"
+  },
+  "javali-baby": {
+    "frame_counts": {
+      "idle": 4,
+      "walk": 8
+    },
+    "idle_durations": [
+      0.38,
+      0.16,
+      0.3,
+      0.16
+    ],
+    "art_version": "familias-completas-v1",
+    "idle": "res://assets/campaign/overworld-animations-v1/javali-baby/idle.png",
+    "walk": "res://assets/campaign/overworld-animations-v1/javali-baby/walk.png"
+  },
+  "javali-young": {
+    "frame_counts": {
+      "idle": 4,
+      "walk": 8
+    },
+    "idle_durations": [
+      0.38,
+      0.16,
+      0.3,
+      0.16
+    ],
+    "art_version": "familias-completas-v1",
+    "idle": "res://assets/campaign/overworld-animations-v1/javali-young/idle.png",
+    "walk": "res://assets/campaign/overworld-animations-v1/javali-young/walk.png"
+  },
+  "javali-guerreiro": {
+    "frame_counts": {
+      "idle": 4,
+      "walk": 8
+    },
+    "idle_durations": [
+      0.38,
+      0.16,
+      0.3,
+      0.16
+    ],
+    "art_version": "familias-completas-v1",
+    "idle": "res://assets/campaign/overworld-animations-v1/javali-guerreiro/idle.png",
+    "walk": "res://assets/campaign/overworld-animations-v1/javali-guerreiro/walk.png"
+  },
+  "lamacorno": {
+    "frame_counts": {
+      "idle": 4,
+      "walk": 8
+    },
+    "idle_durations": [
+      0.38,
+      0.16,
+      0.3,
+      0.16
+    ],
+    "art_version": "familias-completas-v1",
+    "idle": "res://assets/campaign/overworld-animations-v1/lamacorno/idle.png",
+    "walk": "res://assets/campaign/overworld-animations-v1/lamacorno/walk.png"
+  },
+  "lumicerno": {
+    "frame_counts": {
+      "idle": 4,
+      "walk": 8
+    },
+    "idle_durations": [
+      0.38,
+      0.16,
+      0.3,
+      0.16
+    ],
+    "art_version": "familias-completas-v1",
+    "idle": "res://assets/campaign/overworld-animations-v1/lumicerno/idle.png",
+    "walk": "res://assets/campaign/overworld-animations-v1/lumicerno/walk.png"
+  },
+  "lunafauce": {
+    "frame_counts": {
+      "idle": 4,
+      "walk": 8
+    },
+    "idle_durations": [
+      0.38,
+      0.16,
+      0.3,
+      0.16
+    ],
+    "art_version": "familias-completas-v1",
+    "idle": "res://assets/campaign/overworld-animations-v1/lunafauce/idle.png",
+    "walk": "res://assets/campaign/overworld-animations-v1/lunafauce/walk.png"
+  },
+  "uivim": {
+    "frame_counts": {
+      "idle": 4,
+      "walk": 8
+    },
+    "idle_durations": [
+      0.38,
+      0.16,
+      0.3,
+      0.16
+    ],
+    "art_version": "familias-completas-v1",
+    "idle": "res://assets/campaign/overworld-animations-v1/uivim/idle.png",
+    "walk": "res://assets/campaign/overworld-animations-v1/uivim/walk.png"
+  },
+  "lunarrufo": {
+    "frame_counts": {
+      "idle": 4,
+      "walk": 8
+    },
+    "idle_durations": [
+      0.38,
+      0.16,
+      0.3,
+      0.16
+    ],
+    "art_version": "familias-completas-v1",
+    "idle": "res://assets/campaign/overworld-animations-v1/lunarrufo/idle.png",
+    "walk": "res://assets/campaign/overworld-animations-v1/lunarrufo/walk.png"
+  },
+  "umbrauivo": {
+    "frame_counts": {
+      "idle": 4,
+      "walk": 8
+    },
+    "idle_durations": [
+      0.38,
+      0.16,
+      0.3,
+      0.16
+    ],
+    "art_version": "familias-completas-v1",
+    "idle": "res://assets/campaign/overworld-animations-v1/umbrauivo/idle.png",
+    "walk": "res://assets/campaign/overworld-animations-v1/umbrauivo/walk.png"
+  },
+  "lobumbrario": {
+    "frame_counts": {
+      "idle": 4,
+      "walk": 8
+    },
+    "idle_durations": [
+      0.38,
+      0.16,
+      0.3,
+      0.16
+    ],
+    "art_version": "familias-completas-v1",
+    "idle": "res://assets/campaign/overworld-animations-v1/lobumbrario/idle.png",
+    "walk": "res://assets/campaign/overworld-animations-v1/lobumbrario/walk.png"
+  },
+  "eclipsarro": {
+    "frame_counts": {
+      "idle": 4,
+      "walk": 8
+    },
+    "idle_durations": [
+      0.38,
+      0.16,
+      0.3,
+      0.16
+    ],
+    "art_version": "familias-completas-v1",
+    "idle": "res://assets/campaign/overworld-animations-v1/eclipsarro/idle.png",
+    "walk": "res://assets/campaign/overworld-animations-v1/eclipsarro/walk.png"
+  },
+  "makim": {
+    "frame_counts": {
+      "idle": 4,
+      "walk": 8
+    },
+    "idle_durations": [
+      0.38,
+      0.16,
+      0.3,
+      0.16
+    ],
+    "art_version": "familias-completas-v1",
+    "idle": "res://assets/campaign/overworld-animations-v1/makim/idle.png",
+    "walk": "res://assets/campaign/overworld-animations-v1/makim/walk.png"
+  },
+  "makarim": {
+    "frame_counts": {
+      "idle": 4,
+      "walk": 8
+    },
+    "idle_durations": [
+      0.38,
+      0.16,
+      0.3,
+      0.16
+    ],
+    "art_version": "familias-completas-v1",
+    "idle": "res://assets/campaign/overworld-animations-v1/makarim/idle.png",
+    "walk": "res://assets/campaign/overworld-animations-v1/makarim/walk.png"
+  },
+  "makaronda": {
+    "frame_counts": {
+      "idle": 4,
+      "walk": 8
+    },
+    "idle_durations": [
+      0.38,
+      0.16,
+      0.3,
+      0.16
+    ],
+    "art_version": "familias-completas-v1",
+    "idle": "res://assets/campaign/overworld-animations-v1/makaronda/idle.png",
+    "walk": "res://assets/campaign/overworld-animations-v1/makaronda/walk.png"
+  },
+  "makareu": {
+    "frame_counts": {
+      "idle": 4,
+      "walk": 8
+    },
+    "idle_durations": [
+      0.38,
+      0.16,
+      0.3,
+      0.16
+    ],
+    "art_version": "familias-completas-v1",
+    "idle": "res://assets/campaign/overworld-animations-v1/makareu/idle.png",
+    "walk": "res://assets/campaign/overworld-animations-v1/makareu/walk.png"
+  },
+  "marfenda": {
+    "frame_counts": {
+      "idle": 4,
+      "walk": 8
+    },
+    "idle_durations": [
+      0.38,
+      0.16,
+      0.3,
+      0.16
+    ],
+    "art_version": "familias-completas-v1",
+    "idle": "res://assets/campaign/overworld-animations-v1/marfenda/idle.png",
+    "walk": "res://assets/campaign/overworld-animations-v1/marfenda/walk.png"
+  },
+  "melicodia-baby": {
+    "frame_counts": {
+      "idle": 4,
+      "walk": 8
+    },
+    "idle_durations": [
+      0.38,
+      0.16,
+      0.3,
+      0.16
+    ],
+    "art_version": "familias-completas-v1",
+    "idle": "res://assets/campaign/overworld-animations-v1/melicodia-baby/idle.png",
+    "walk": "res://assets/campaign/overworld-animations-v1/melicodia-baby/walk.png"
+  },
+  "melicodia-child": {
+    "frame_counts": {
+      "idle": 4,
+      "walk": 8
+    },
+    "idle_durations": [
+      0.38,
+      0.16,
+      0.3,
+      0.16
+    ],
+    "art_version": "familias-completas-v1",
+    "idle": "res://assets/campaign/overworld-animations-v1/melicodia-child/idle.png",
+    "walk": "res://assets/campaign/overworld-animations-v1/melicodia-child/walk.png"
+  },
+  "melicodia-young": {
+    "frame_counts": {
+      "idle": 4,
+      "walk": 8
+    },
+    "idle_durations": [
+      0.38,
+      0.16,
+      0.3,
+      0.16
+    ],
+    "art_version": "familias-completas-v1",
+    "idle": "res://assets/campaign/overworld-animations-v1/melicodia-young/idle.png",
+    "walk": "res://assets/campaign/overworld-animations-v1/melicodia-young/walk.png"
+  },
+  "torronco": {
+    "frame_counts": {
+      "idle": 4,
+      "walk": 8
+    },
+    "idle_durations": [
+      0.38,
+      0.16,
+      0.3,
+      0.16
+    ],
+    "art_version": "familias-completas-v1",
+    "idle": "res://assets/campaign/overworld-animations-v1/torronco/idle.png",
+    "walk": "res://assets/campaign/overworld-animations-v1/torronco/walk.png"
+  },
+  "trancatorte": {
+    "frame_counts": {
+      "idle": 4,
+      "walk": 8
+    },
+    "idle_durations": [
+      0.38,
+      0.16,
+      0.3,
+      0.16
+    ],
+    "art_version": "familias-completas-v1",
+    "idle": "res://assets/campaign/overworld-animations-v1/trancatorte/idle.png",
+    "walk": "res://assets/campaign/overworld-animations-v1/trancatorte/walk.png"
+  },
+  "torronco-bastao": {
+    "frame_counts": {
+      "idle": 4,
+      "walk": 8
+    },
+    "idle_durations": [
+      0.38,
+      0.16,
+      0.3,
+      0.16
+    ],
+    "art_version": "familias-completas-v1",
+    "idle": "res://assets/campaign/overworld-animations-v1/torronco-bastao/idle.png",
+    "walk": "res://assets/campaign/overworld-animations-v1/torronco-bastao/walk.png"
+  },
+  "torvargo-baby": {
+    "frame_counts": {
+      "idle": 4,
+      "walk": 8
+    },
+    "idle_durations": [
+      0.38,
+      0.16,
+      0.3,
+      0.16
+    ],
+    "art_version": "familias-completas-v1",
+    "idle": "res://assets/campaign/overworld-animations-v1/torvargo-baby/idle.png",
+    "walk": "res://assets/campaign/overworld-animations-v1/torvargo-baby/walk.png"
+  },
+  "torvargo-child": {
+    "frame_counts": {
+      "idle": 4,
+      "walk": 8
+    },
+    "idle_durations": [
+      0.38,
+      0.16,
+      0.3,
+      0.16
+    ],
+    "art_version": "familias-completas-v1",
+    "idle": "res://assets/campaign/overworld-animations-v1/torvargo-child/idle.png",
+    "walk": "res://assets/campaign/overworld-animations-v1/torvargo-child/walk.png"
+  },
+  "torvargo-young": {
+    "frame_counts": {
+      "idle": 4,
+      "walk": 8
+    },
+    "idle_durations": [
+      0.38,
+      0.16,
+      0.3,
+      0.16
+    ],
+    "art_version": "familias-completas-v1",
+    "idle": "res://assets/campaign/overworld-animations-v1/torvargo-young/idle.png",
+    "walk": "res://assets/campaign/overworld-animations-v1/torvargo-young/walk.png"
+  },
+  "torvargo": {
+    "frame_counts": {
+      "idle": 4,
+      "walk": 8
+    },
+    "idle_durations": [
+      0.38,
+      0.16,
+      0.3,
+      0.16
+    ],
+    "art_version": "familias-completas-v1",
+    "idle": "res://assets/campaign/overworld-animations-v1/torvargo/idle.png",
+    "walk": "res://assets/campaign/overworld-animations-v1/torvargo/walk.png"
+  },
+  "bobim": {
+    "frame_counts": {
+      "idle": 4,
+      "walk": 8
+    },
+    "idle_durations": [
+      0.38,
+      0.16,
+      0.3,
+      0.16
+    ],
+    "art_version": "familias-completas-v1",
+    "idle": "res://assets/campaign/overworld-animations-v1/bobim/idle.png",
+    "walk": "res://assets/campaign/overworld-animations-v1/bobim/walk.png"
+  },
+  "tatimbo": {
+    "frame_counts": {
+      "idle": 4,
+      "walk": 8
+    },
+    "idle_durations": [
+      0.38,
+      0.16,
+      0.3,
+      0.16
+    ],
+    "art_version": "familias-completas-v1",
+    "idle": "res://assets/campaign/overworld-animations-v1/tatimbo/idle.png",
+    "walk": "res://assets/campaign/overworld-animations-v1/tatimbo/walk.png"
+  },
+  "trancasco": {
+    "frame_counts": {
+      "idle": 4,
+      "walk": 8
+    },
+    "idle_durations": [
+      0.38,
+      0.16,
+      0.3,
+      0.16
+    ],
+    "art_version": "familias-completas-v1",
+    "idle": "res://assets/campaign/overworld-animations-v1/trancasco/idle.png",
+    "walk": "res://assets/campaign/overworld-animations-v1/trancasco/walk.png"
+  },
+  "trancoura": {
+    "frame_counts": {
+      "idle": 4,
+      "walk": 8
+    },
+    "idle_durations": [
+      0.38,
+      0.16,
+      0.3,
+      0.16
+    ],
+    "art_version": "familias-completas-v1",
+    "idle": "res://assets/campaign/overworld-animations-v1/trancoura/idle.png",
+    "walk": "res://assets/campaign/overworld-animations-v1/trancoura/walk.png"
+  },
+  "urso-polar-baby": {
+    "frame_counts": {
+      "idle": 4,
+      "walk": 8
+    },
+    "idle_durations": [
+      0.38,
+      0.16,
+      0.3,
+      0.16
+    ],
+    "art_version": "familias-completas-v1",
+    "idle": "res://assets/campaign/overworld-animations-v1/urso-polar-baby/idle.png",
+    "walk": "res://assets/campaign/overworld-animations-v1/urso-polar-baby/walk.png"
+  },
+  "urso-polar-child": {
+    "frame_counts": {
+      "idle": 4,
+      "walk": 8
+    },
+    "idle_durations": [
+      0.38,
+      0.16,
+      0.3,
+      0.16
+    ],
+    "art_version": "familias-completas-v1",
+    "idle": "res://assets/campaign/overworld-animations-v1/urso-polar-child/idle.png",
+    "walk": "res://assets/campaign/overworld-animations-v1/urso-polar-child/walk.png"
+  },
+  "velim": {
+    "frame_counts": {
+      "idle": 4,
+      "walk": 8
+    },
+    "idle_durations": [
+      0.38,
+      0.16,
+      0.3,
+      0.16
+    ],
+    "art_version": "familias-completas-v1",
+    "idle": "res://assets/campaign/overworld-animations-v1/velim/idle.png",
+    "walk": "res://assets/campaign/overworld-animations-v1/velim/walk.png"
+  },
+  "dunelo": {
+    "frame_counts": {
+      "idle": 4,
+      "walk": 8
+    },
+    "idle_durations": [
+      0.38,
+      0.16,
+      0.3,
+      0.16
+    ],
+    "art_version": "familias-completas-v1",
+    "idle": "res://assets/campaign/overworld-animations-v1/dunelo/idle.png",
+    "walk": "res://assets/campaign/overworld-animations-v1/dunelo/walk.png"
+  },
+  "velaruta": {
+    "frame_counts": {
+      "idle": 4,
+      "walk": 8
+    },
+    "idle_durations": [
+      0.38,
+      0.16,
+      0.3,
+      0.16
+    ],
+    "art_version": "familias-completas-v1",
+    "idle": "res://assets/campaign/overworld-animations-v1/velaruta/idle.png",
+    "walk": "res://assets/campaign/overworld-animations-v1/velaruta/walk.png"
+  },
+  "pangolim-young": {
+    "frame_counts": {
+      "idle": 4,
+      "walk": 8
+    },
+    "idle_durations": [
+      0.38,
+      0.16,
+      0.3,
+      0.16
+    ],
+    "art_version": "familias-completas-v1",
+    "idle": "res://assets/campaign/overworld-animations-v1/pangolim-young/idle.png",
+    "walk": "res://assets/campaign/overworld-animations-v1/pangolim-young/walk.png"
+  },
+  "pangolim-adult-bastiao": {
+    "frame_counts": {
+      "idle": 4,
+      "walk": 8
+    },
+    "idle_durations": [
+      0.38,
+      0.16,
+      0.3,
+      0.16
+    ],
+    "art_version": "familias-completas-v1",
+    "idle": "res://assets/campaign/overworld-animations-v1/pangolim-adult-bastiao/idle.png",
+    "walk": "res://assets/campaign/overworld-animations-v1/pangolim-adult-bastiao/walk.png"
+  },
+  "pangolim-adult-dragao": {
+    "frame_counts": {
+      "idle": 4,
+      "walk": 8
+    },
+    "idle_durations": [
+      0.38,
+      0.16,
+      0.3,
+      0.16
+    ],
+    "art_version": "familias-completas-v1",
+    "idle": "res://assets/campaign/overworld-animations-v1/pangolim-adult-dragao/idle.png",
+    "walk": "res://assets/campaign/overworld-animations-v1/pangolim-adult-dragao/walk.png"
+  },
+  "entreflor": {
+    "frame_counts": {
+      "idle": 4,
+      "walk": 8
+    },
+    "idle_durations": [
+      0.38,
+      0.16,
+      0.3,
+      0.16
+    ],
+    "art_version": "familias-completas-v1",
+    "idle": "res://assets/campaign/overworld-animations-v1/entreflor/idle.png",
+    "walk": "res://assets/campaign/overworld-animations-v1/entreflor/walk.png"
+  },
+  "solim": {
+    "frame_counts": {
+      "idle": 4,
+      "walk": 8
+    },
+    "idle_durations": [
+      0.38,
+      0.16,
+      0.3,
+      0.16
+    ],
+    "art_version": "familias-completas-v1",
+    "idle": "res://assets/campaign/overworld-animations-v1/solim/idle.png",
+    "walk": "res://assets/campaign/overworld-animations-v1/solim/walk.png"
+  },
+  "raio-de-sol-crianca": {
+    "frame_counts": {
+      "idle": 4,
+      "walk": 8
+    },
+    "idle_durations": [
+      0.38,
+      0.16,
+      0.3,
+      0.16
+    ],
+    "art_version": "familias-completas-v1",
+    "idle": "res://assets/campaign/overworld-animations-v1/raio-de-sol-crianca/idle.png",
+    "walk": "res://assets/campaign/overworld-animations-v1/raio-de-sol-crianca/walk.png"
+  },
+  "raptorio-baby": {
+    "frame_counts": {
+      "idle": 4,
+      "walk": 8
+    },
+    "idle_durations": [
+      0.38,
+      0.16,
+      0.3,
+      0.16
+    ],
+    "art_version": "familias-completas-v1",
+    "idle": "res://assets/campaign/overworld-animations-v1/raptorio-baby/idle.png",
+    "walk": "res://assets/campaign/overworld-animations-v1/raptorio-baby/walk.png"
+  },
+  "raptorio-child": {
+    "frame_counts": {
+      "idle": 4,
+      "walk": 8
+    },
+    "idle_durations": [
+      0.38,
+      0.16,
+      0.3,
+      0.16
+    ],
+    "art_version": "familias-completas-v1",
+    "idle": "res://assets/campaign/overworld-animations-v1/raptorio-child/idle.png",
+    "walk": "res://assets/campaign/overworld-animations-v1/raptorio-child/walk.png"
+  },
+  "raptorio-young": {
+    "frame_counts": {
+      "idle": 4,
+      "walk": 8
+    },
+    "idle_durations": [
+      0.38,
+      0.16,
+      0.3,
+      0.16
+    ],
+    "art_version": "familias-completas-v1",
+    "idle": "res://assets/campaign/overworld-animations-v1/raptorio-young/idle.png",
+    "walk": "res://assets/campaign/overworld-animations-v1/raptorio-young/walk.png"
+  },
+  "raptorio": {
+    "frame_counts": {
+      "idle": 4,
+      "walk": 8
+    },
+    "idle_durations": [
+      0.38,
+      0.16,
+      0.3,
+      0.16
+    ],
+    "art_version": "familias-completas-v1",
+    "idle": "res://assets/campaign/overworld-animations-v1/raptorio/idle.png",
+    "walk": "res://assets/campaign/overworld-animations-v1/raptorio/walk.png"
+  },
+  "recim": {
+    "frame_counts": {
+      "idle": 4,
+      "walk": 8
+    },
+    "idle_durations": [
+      0.38,
+      0.16,
+      0.3,
+      0.16
+    ],
+    "art_version": "familias-completas-v1",
+    "idle": "res://assets/campaign/overworld-animations-v1/recim/idle.png",
+    "walk": "res://assets/campaign/overworld-animations-v1/recim/walk.png"
+  },
+  "recipinca": {
+    "frame_counts": {
+      "idle": 4,
+      "walk": 8
+    },
+    "idle_durations": [
+      0.38,
+      0.16,
+      0.3,
+      0.16
+    ],
+    "art_version": "familias-completas-v1",
+    "idle": "res://assets/campaign/overworld-animations-v1/recipinca/idle.png",
+    "walk": "res://assets/campaign/overworld-animations-v1/recipinca/walk.png"
+  },
+  "reciferreo": {
+    "frame_counts": {
+      "idle": 4,
+      "walk": 8
+    },
+    "idle_durations": [
+      0.38,
+      0.16,
+      0.3,
+      0.16
+    ],
+    "art_version": "familias-completas-v1",
+    "idle": "res://assets/campaign/overworld-animations-v1/reciferreo/idle.png",
+    "walk": "res://assets/campaign/overworld-animations-v1/reciferreo/walk.png"
+  },
+  "risaco": {
+    "frame_counts": {
+      "idle": 4,
+      "walk": 8
+    },
+    "idle_durations": [
+      0.38,
+      0.16,
+      0.3,
+      0.16
+    ],
+    "art_version": "familias-completas-v1",
+    "idle": "res://assets/campaign/overworld-animations-v1/risaco/idle.png",
+    "walk": "res://assets/campaign/overworld-animations-v1/risaco/walk.png"
+  },
+  "rasquim": {
+    "frame_counts": {
+      "idle": 4,
+      "walk": 8
+    },
+    "idle_durations": [
+      0.38,
+      0.16,
+      0.3,
+      0.16
+    ],
+    "art_version": "familias-completas-v1",
+    "idle": "res://assets/campaign/overworld-animations-v1/rasquim/idle.png",
+    "walk": "res://assets/campaign/overworld-animations-v1/rasquim/walk.png"
+  },
+  "rasgargal": {
+    "frame_counts": {
+      "idle": 4,
+      "walk": 8
+    },
+    "idle_durations": [
+      0.38,
+      0.16,
+      0.3,
+      0.16
+    ],
+    "art_version": "familias-completas-v1",
+    "idle": "res://assets/campaign/overworld-animations-v1/rasgargal/idle.png",
+    "walk": "res://assets/campaign/overworld-animations-v1/rasgargal/walk.png"
+  },
+  "velaravan": {
+    "frame_counts": {
+      "idle": 4,
+      "walk": 8
+    },
+    "idle_durations": [
+      0.38,
+      0.16,
+      0.3,
+      0.16
+    ],
+    "art_version": "familias-completas-v1",
+    "idle": "res://assets/campaign/overworld-animations-v1/velaravan/idle.png",
+    "walk": "res://assets/campaign/overworld-animations-v1/velaravan/walk.png"
+  },
+  "vespim": {
+    "frame_counts": {
+      "idle": 4,
+      "walk": 8
+    },
+    "idle_durations": [
+      0.38,
+      0.16,
+      0.3,
+      0.16
+    ],
+    "art_version": "familias-completas-v1",
+    "idle": "res://assets/campaign/overworld-animations-v1/vespim/idle.png",
+    "walk": "res://assets/campaign/overworld-animations-v1/vespim/walk.png"
+  },
+  "vespardo": {
+    "frame_counts": {
+      "idle": 4,
+      "walk": 8
+    },
+    "idle_durations": [
+      0.38,
+      0.16,
+      0.3,
+      0.16
+    ],
+    "art_version": "familias-completas-v1",
+    "idle": "res://assets/campaign/overworld-animations-v1/vespardo/idle.png",
+    "walk": "res://assets/campaign/overworld-animations-v1/vespardo/walk.png"
+  },
+  "vesperante": {
+    "frame_counts": {
+      "idle": 4,
+      "walk": 8
+    },
+    "idle_durations": [
+      0.38,
+      0.16,
+      0.3,
+      0.16
+    ],
+    "art_version": "familias-completas-v1",
+    "idle": "res://assets/campaign/overworld-animations-v1/vesperante/idle.png",
+    "walk": "res://assets/campaign/overworld-animations-v1/vesperante/walk.png"
+  },
+  "vesperalito": {
+    "frame_counts": {
+      "idle": 4,
+      "walk": 8
+    },
+    "idle_durations": [
+      0.38,
+      0.16,
+      0.3,
+      0.16
+    ],
+    "art_version": "familias-completas-v1",
+    "idle": "res://assets/campaign/overworld-animations-v1/vesperalito/idle.png",
+    "walk": "res://assets/campaign/overworld-animations-v1/vesperalito/walk.png"
+  },
+  "vortim": {
+    "frame_counts": {
+      "idle": 4,
+      "walk": 8
+    },
+    "idle_durations": [
+      0.38,
+      0.16,
+      0.3,
+      0.16
+    ],
+    "art_version": "familias-completas-v1",
+    "idle": "res://assets/campaign/overworld-animations-v1/vortim/idle.png",
+    "walk": "res://assets/campaign/overworld-animations-v1/vortim/walk.png"
+  },
+  "vortelo": {
+    "frame_counts": {
+      "idle": 4,
+      "walk": 8
+    },
+    "idle_durations": [
+      0.38,
+      0.16,
+      0.3,
+      0.16
+    ],
+    "art_version": "familias-completas-v1",
+    "idle": "res://assets/campaign/overworld-animations-v1/vortelo/idle.png",
+    "walk": "res://assets/campaign/overworld-animations-v1/vortelo/walk.png"
+  },
+  "vortentaculo": {
+    "frame_counts": {
+      "idle": 4,
+      "walk": 8
+    },
+    "idle_durations": [
+      0.38,
+      0.16,
+      0.3,
+      0.16
+    ],
+    "art_version": "familias-completas-v1",
+    "idle": "res://assets/campaign/overworld-animations-v1/vortentaculo/idle.png",
+    "walk": "res://assets/campaign/overworld-animations-v1/vortentaculo/walk.png"
+  },
+  "celofita": {
+    "frame_counts": {
+      "idle": 4,
+      "walk": 8
+    },
+    "idle_durations": [
+      0.38,
+      0.16,
+      0.3,
+      0.16
+    ],
+    "art_version": "familias-completas-v1",
+    "idle": "res://assets/campaign/overworld-animations-v1/celofita/idle.png",
+    "walk": "res://assets/campaign/overworld-animations-v1/celofita/walk.png"
+  },
+  "javali-biscoito": {
+    "frame_counts": {
+      "idle": 4,
+      "walk": 8
+    },
+    "idle_durations": [
+      0.38,
+      0.16,
+      0.3,
+      0.16
+    ],
+    "art_version": "familias-completas-v1",
+    "idle": "res://assets/campaign/overworld-animations-v1/javali-biscoito/idle.png",
+    "walk": "res://assets/campaign/overworld-animations-v1/javali-biscoito/walk.png"
+  },
+  "platofolha": {
+    "frame_counts": {
+      "idle": 4,
+      "walk": 8
+    },
+    "idle_durations": [
+      0.38,
+      0.16,
+      0.3,
+      0.16
+    ],
+    "art_version": "familias-completas-v1",
+    "idle": "res://assets/campaign/overworld-animations-v1/platofolha/idle.png",
+    "walk": "res://assets/campaign/overworld-animations-v1/platofolha/walk.png"
+  },
+  "riovela": {
+    "frame_counts": {
+      "idle": 4,
+      "walk": 8
+    },
+    "idle_durations": [
+      0.38,
+      0.16,
+      0.3,
+      0.16
+    ],
+    "art_version": "familias-completas-v1",
+    "idle": "res://assets/campaign/overworld-animations-v1/riovela/idle.png",
+    "walk": "res://assets/campaign/overworld-animations-v1/riovela/walk.png"
+  },
+  "tamoata-memoria": {
+    "frame_counts": {
+      "idle": 4,
+      "walk": 8
+    },
+    "idle_durations": [
+      0.38,
+      0.16,
+      0.3,
+      0.16
+    ],
+    "art_version": "familias-completas-v1",
+    "idle": "res://assets/campaign/overworld-animations-v1/tamoata-memoria/idle.png",
+    "walk": "res://assets/campaign/overworld-animations-v1/tamoata-memoria/walk.png"
+  },
+  "umbrocasco": {
+    "frame_counts": {
+      "idle": 4,
+      "walk": 8
+    },
+    "idle_durations": [
+      0.38,
+      0.16,
+      0.3,
+      0.16
+    ],
+    "art_version": "familias-completas-v1",
+    "idle": "res://assets/campaign/overworld-animations-v1/umbrocasco/idle.png",
+    "walk": "res://assets/campaign/overworld-animations-v1/umbrocasco/walk.png"
+  },
+  "tamandua-tear": {
+    "frame_counts": {
+      "idle": 4,
+      "walk": 8
+    },
+    "idle_durations": [
+      0.38,
+      0.16,
+      0.3,
+      0.16
+    ],
+    "art_version": "familias-completas-v1",
+    "idle": "res://assets/campaign/overworld-animations-v1/tamandua-tear/idle.png",
+    "walk": "res://assets/campaign/overworld-animations-v1/tamandua-tear/walk.png"
+  },
+  "ibex-astrolabio": {
+    "frame_counts": {
+      "idle": 4,
+      "walk": 8
+    },
+    "idle_durations": [
+      0.38,
+      0.16,
+      0.3,
+      0.16
+    ],
+    "art_version": "familias-completas-v1",
+    "idle": "res://assets/campaign/overworld-animations-v1/ibex-astrolabio/idle.png",
+    "walk": "res://assets/campaign/overworld-animations-v1/ibex-astrolabio/walk.png"
+  },
+  "ressonhiena": {
+    "frame_counts": {
+      "idle": 4,
+      "walk": 8
+    },
+    "idle_durations": [
+      0.38,
+      0.16,
+      0.3,
+      0.16
+    ],
+    "art_version": "familias-completas-v1",
+    "idle": "res://assets/campaign/overworld-animations-v1/ressonhiena/idle.png",
+    "walk": "res://assets/campaign/overworld-animations-v1/ressonhiena/walk.png"
+  },
+  "calquim": {
+    "frame_counts": {
+      "idle": 4,
+      "walk": 8
+    },
+    "idle_durations": [
+      0.38,
+      0.16,
+      0.3,
+      0.16
+    ],
+    "art_version": "familias-completas-v1",
+    "idle": "res://assets/campaign/overworld-animations-v1/calquim/idle.png",
+    "walk": "res://assets/campaign/overworld-animations-v1/calquim/walk.png"
+  },
+  "ossirrex": {
+    "frame_counts": {
+      "idle": 4,
+      "walk": 8
+    },
+    "idle_durations": [
+      0.38,
+      0.16,
+      0.3,
+      0.16
+    ],
+    "art_version": "familias-completas-v1",
+    "idle": "res://assets/campaign/overworld-animations-v1/ossirrex/idle.png",
+    "walk": "res://assets/campaign/overworld-animations-v1/ossirrex/walk.png"
+  },
+  "rexestrato": {
+    "frame_counts": {
+      "idle": 4,
+      "walk": 8
+    },
+    "idle_durations": [
+      0.38,
+      0.16,
+      0.3,
+      0.16
+    ],
+    "art_version": "familias-completas-v1",
+    "idle": "res://assets/campaign/overworld-animations-v1/rexestrato/idle.png",
+    "walk": "res://assets/campaign/overworld-animations-v1/rexestrato/walk.png"
+  },
+  "rugikor": {
+    "frame_counts": {
+      "idle": 4,
+      "walk": 8
+    },
+    "idle_durations": [
+      0.38,
+      0.16,
+      0.3,
+      0.16
+    ],
+    "art_version": "familias-completas-v1",
+    "idle": "res://assets/campaign/overworld-animations-v1/rugikor/idle.png",
+    "walk": "res://assets/campaign/overworld-animations-v1/rugikor/walk.png"
+  },
+  "pirilo": {
+    "frame_counts": {
+      "idle": 4,
+      "walk": 8
+    },
+    "idle_durations": [
+      0.38,
+      0.16,
+      0.3,
+      0.16
+    ],
+    "art_version": "familias-completas-v1",
+    "idle": "res://assets/campaign/overworld-animations-v1/pirilo/idle.png",
+    "walk": "res://assets/campaign/overworld-animations-v1/pirilo/walk.png"
+  },
+  "saciventim": {
+    "frame_counts": {
+      "idle": 4,
+      "walk": 8
+    },
+    "idle_durations": [
+      0.38,
+      0.16,
+      0.3,
+      0.16
+    ],
+    "art_version": "familias-completas-v1",
+    "idle": "res://assets/campaign/overworld-animations-v1/saciventim/idle.png",
+    "walk": "res://assets/campaign/overworld-animations-v1/saciventim/walk.png"
+  },
+  "ventapulo": {
+    "frame_counts": {
+      "idle": 4,
+      "walk": 8
+    },
+    "idle_durations": [
+      0.38,
+      0.16,
+      0.3,
+      0.16
+    ],
+    "art_version": "familias-completas-v1",
+    "idle": "res://assets/campaign/overworld-animations-v1/ventapulo/idle.png",
+    "walk": "res://assets/campaign/overworld-animations-v1/ventapulo/walk.png"
+  },
+  "rodamastro": {
+    "frame_counts": {
+      "idle": 4,
+      "walk": 8
+    },
+    "idle_durations": [
+      0.38,
+      0.16,
+      0.3,
+      0.16
+    ],
+    "art_version": "familias-completas-v1",
+    "idle": "res://assets/campaign/overworld-animations-v1/rodamastro/idle.png",
+    "walk": "res://assets/campaign/overworld-animations-v1/rodamastro/walk.png"
+  },
+  "redemastro": {
+    "frame_counts": {
+      "idle": 4,
+      "walk": 8
+    },
+    "idle_durations": [
+      0.38,
+      0.16,
+      0.3,
+      0.16
+    ],
+    "art_version": "familias-completas-v1",
+    "idle": "res://assets/campaign/overworld-animations-v1/redemastro/idle.png",
+    "walk": "res://assets/campaign/overworld-animations-v1/redemastro/walk.png"
+  },
+  "selim": {
+    "frame_counts": {
+      "idle": 4,
+      "walk": 8
+    },
+    "idle_durations": [
+      0.38,
+      0.16,
+      0.3,
+      0.16
+    ],
+    "art_version": "familias-completas-v1",
+    "idle": "res://assets/campaign/overworld-animations-v1/selim/idle.png",
+    "walk": "res://assets/campaign/overworld-animations-v1/selim/walk.png"
+  },
+  "lacrulo": {
+    "frame_counts": {
+      "idle": 4,
+      "walk": 8
+    },
+    "idle_durations": [
+      0.38,
+      0.16,
+      0.3,
+      0.16
+    ],
+    "art_version": "familias-completas-v1",
+    "idle": "res://assets/campaign/overworld-animations-v1/lacrulo/idle.png",
+    "walk": "res://assets/campaign/overworld-animations-v1/lacrulo/walk.png"
+  },
+  "selatrava": {
+    "frame_counts": {
+      "idle": 4,
+      "walk": 8
+    },
+    "idle_durations": [
+      0.38,
+      0.16,
+      0.3,
+      0.16
+    ],
+    "art_version": "familias-completas-v1",
+    "idle": "res://assets/campaign/overworld-animations-v1/selatrava/idle.png",
+    "walk": "res://assets/campaign/overworld-animations-v1/selatrava/walk.png"
+  },
+  "selacrabio": {
+    "frame_counts": {
+      "idle": 4,
+      "walk": 8
+    },
+    "idle_durations": [
+      0.38,
+      0.16,
+      0.3,
+      0.16
+    ],
+    "art_version": "familias-completas-v1",
+    "idle": "res://assets/campaign/overworld-animations-v1/selacrabio/idle.png",
+    "walk": "res://assets/campaign/overworld-animations-v1/selacrabio/walk.png"
+  },
+  "suturanoite": {
+    "frame_counts": {
+      "idle": 4,
+      "walk": 8
+    },
+    "idle_durations": [
+      0.38,
+      0.16,
+      0.3,
+      0.16
+    ],
+    "art_version": "familias-completas-v1",
+    "idle": "res://assets/campaign/overworld-animations-v1/suturanoite/idle.png",
+    "walk": "res://assets/campaign/overworld-animations-v1/suturanoite/walk.png"
+  },
+  "torri": {
+    "frame_counts": {
+      "idle": 4,
+      "walk": 8
+    },
+    "idle_durations": [
+      0.38,
+      0.16,
+      0.3,
+      0.16
+    ],
+    "art_version": "familias-completas-v1",
+    "idle": "res://assets/campaign/overworld-animations-v1/torri/idle.png",
+    "walk": "res://assets/campaign/overworld-animations-v1/torri/walk.png"
+  },
+  "paleorix": {
+    "frame_counts": {
+      "idle": 4,
+      "walk": 8
+    },
+    "idle_durations": [
+      0.38,
+      0.16,
+      0.3,
+      0.16
+    ],
+    "art_version": "familias-completas-v1",
+    "idle": "res://assets/campaign/overworld-animations-v1/paleorix/idle.png",
+    "walk": "res://assets/campaign/overworld-animations-v1/paleorix/walk.png"
   }
 }

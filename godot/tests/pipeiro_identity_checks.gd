@@ -25,18 +25,18 @@ func run() -> void:
 	check(app.session.start("slot-1").status=="ok","isolated journey")
 	check(Identity.ensure_legacy(app.session).status=="already_applied" and not Identity.issued(app.session.snapshot().player),"no documents before training")
 	var saved: Dictionary = app.session.snapshot()
-	saved.player.journey = {"lesson":4,"phase":"practice"}
+	saved.player.journey = {"lesson":2,"phase":"practice"}
 	saved.player.partners = [{"id":"identity-partner","modelId":"rabbito","personalName":"Rabbito","xp":880,"condition":{"line":100,"structure":100}}]
 	saved.player.equippedPartnerId = "identity-partner"
 	saved.player.coins = 342
 	saved.player.tamerXp = 120
-	check(app.session.checkpoint({"kind":"practice","lesson":4},saved.player).status=="ok","final training fixture")
-	check(app.journey.lesson_completed(3).status=="wrong_step","earlier lesson cannot issue documents")
+	check(app.session.checkpoint({"kind":"practice","lesson":2},saved.player).status=="ok","mid-tutorial legacy checkpoint")
+	check(app.journey.complete_practice(3).status=="wrong_step","unmatched checkpoint cannot issue documents")
 	var external: Dictionary = app.session._store.load_slot("slot-1").data
 	check(app.session._store.save_slot(external).status=="ok","concurrent save fixture")
-	check(app.journey.lesson_completed(4).status=="stale" and not Identity.issued(app.session.snapshot().player),"failed lesson save grants no documents")
+	check(app.journey.complete_practice(2).status=="stale" and not Identity.issued(app.session.snapshot().player),"failed training save grants no documents")
 	check(app.session.resume_slot("slot-1").status=="ok","reload latest revision")
-	check(app.journey.lesson_completed(4).status=="ok","last lesson and documents commit together")
+	check(app.journey.complete_practice(2).status=="ok","training completion and documents commit together")
 	saved = app.session.snapshot()
 	var registration: String = saved.player.pipeiroIdentity.id
 	check(saved.player.inventory["carteira-pipeiro"]==1 and saved.player.inventory["porta-emblemas"]==1,"both permanent items received once")
@@ -48,7 +48,7 @@ func run() -> void:
 	load("res://scripts/campaign/tutorial_staging.gd").after_practice(app)
 	var confirmed := {}
 	for frame in 1600:
-		if app.last_scene_key=="page:oficina": break
+		if app.last_scene_key=="starter:lab": break
 		for banner in app.get_children():
 			if banner.has_meta("key_item_banner"): banner._process(2.5)
 		for dialog in get_nodes_in_group("manga_dialogue"):
@@ -57,7 +57,7 @@ func run() -> void:
 			dialog.confirmed.emit()
 		await process_frame
 	Engine.time_scale = 1
-	check(app.last_scene_key=="page:oficina" and not is_instance_valid(card()),"professor scene presents banners then goes directly to workshop")
+	check(app.last_scene_key=="starter:lab" and not is_instance_valid(card()),"professor scene presents banners then opens the partner selection")
 	check(confirmed.size()==2,"both professor handoff conversations complete")
 	check(not Identity.pending(app.session.snapshot()),"delivery acknowledged after menu guidance")
 	app._show_identity()
@@ -84,7 +84,7 @@ func run() -> void:
 	check(not is_instance_valid(card()),"loading does not open full identity automatically")
 	await settle()
 	check(app.session.snapshot().checkpoint.kind=="starter" and not Identity.pending(app.session.snapshot()),"store documents and continue to workshop")
-	check(app.last_scene_key=="page:oficina","workshop selection displayed")
+	check(app.last_scene_key=="starter:lab","lab selection displayed")
 	var player: Dictionary = app.session.snapshot().player
 	check(Identity.award_district(player,0,"boss-test","Emblema de teste"),"future boss settlement can assign a slot")
 	check(not Identity.award_district(player,0,"boss-test","Emblema de teste"),"same slot cannot reward twice")

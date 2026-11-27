@@ -182,9 +182,13 @@ def planicie_b():
     p.edge_exit(63, 42, "planicie-c", (61, 40), "Seguir para o Vale das Pedras")
     # Serra do norte: encosta (1) e crista (2)
     p.blob(34, 14, 24, 7, "grama", 1, salt=27)
+    # Ombros largos acima da trilha. Bordas sucessivas têm comprimentos distintos.
+    p.rect(30, 17, 39, 21, "grama", 1)
+    p.rect(40, 15, 48, 19, "grama", 1)
     p.stairs(20, 21, 3, 0)
     p.path([(21, 24), (24, 30), (24, 37)], 3, "terra", 0)
     p.blob(36, 8, 12, 3.5, "grama", 2, salt=29)
+    p.rect(34, 8, 42, 11, "grama", 2)
     p.stairs(30, 11, 3, 1)
     # Boca da gruta na crista: a entrada fica no patamar, encostada na rocha
     p.rect(40, 2, 46, 5, "rocha", 3)

@@ -19,6 +19,7 @@ static func build(view) -> void:
 static func line(root:Node2D,a:Vector2,b:Vector2,color:Color,width:float) -> void:
  var l:=Line2D.new();l.points=PackedVector2Array([a,b]);l.default_color=color;l.width=width;l.antialiased=true;root.add_child(l)
 static func prop(view,p:Dictionary) -> void:
+ if preload("res://scripts/overworld/kronasta_blender.gd").place(view,p):return
  var kind:String=str(p.props.get("variante","rocha"));var texture:=Assets.texture(BASE+kind+".png")
  if texture==null:return
  var at:=Vector2(p.u+p.fu*.5,p.v+p.fv*.5);var height:float=view.model.height_at(at)*64

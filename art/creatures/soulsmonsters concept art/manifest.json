@@ -1,5 +1,5 @@
 {
-  "total": 421,
+  "total": 426,
   "sheets": [
     {
       "name": "Adulto — Lince de Cerco",
@@ -3306,6 +3306,96 @@
       "origins": [
         "art/creatures/concepts-lote-100/guaravento.png"
       ]
+    },
+    {
+      "name": "Freyalince",
+      "key": "guardioes-nordicos:freyalince",
+      "family": "Guardiões nórdicos",
+      "stage": "Adulto",
+      "batch": "Concepts dos guardiões nórdicos",
+      "file": "freyalince-concept-v1.png",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "06ef2873374eaec6640c0a34faea763918acff3c71c493c57c807070218922da",
+      "status": "Folha de concept para revisão",
+      "tool": "image_gen.imagegen",
+      "generated_file": "exec-8487c9c8-33af-4d7f-b94d-8c49f05351e9.png",
+      "references": [
+        "art/creatures/guardioes-nordicos/concepts-v1/freyalince-design-fornecido.png"
+      ],
+      "prompt": "Crie UMA folha de concept art horizontal 3:2 de SOULMONSTERS para Freyalince, seguindo fielmente o design da referência autoral anexada. Fundo branco puro até as bordas. Título pequeno só Freyalince. À esquerda uma pose maior colorida de corpo inteiro em três quartos com silhueta e acessórios todos inteiros e margens. À direita na faixa superior três vistas técnicas do MESMO design em lineart preta sem preenchimento, escala consistente, base e cabeça alinhadas, legendas Frente, Perfil, Costas. Orientar torso e cabeça para cada vista de fato. Faixa inferior com dois estudos pequenos de ação/expressão em lineart e um detalhe de construção ampliado. As vistas de linha são desenhos claros legíveis com poucos traços, sem hachura. Apenas a pose principal é completamente colorida. Poucas cores locais saturadas, uma sombra cel em blocos por material, contorno escuro preciso, mangá 2D limpo. Evitar textura, estrias musculares, render metálico complexo, ruído, gradientes e detalhes minúsculos. Preservar maturidade, proporções, espécie, face, paleta, número e raiz dos membros, nós e rabiola da referência. Os volumes sugeridos pelas sombras se tornam linha econômica e limpa. Sem molduras, UI, card, logo, ficha de stats, decoração de página ou parágrafos de texto. Setas e rótulos portugueses curtos só para informar encaixes. Uma folha por criatura, nenhuma evolução nova. \nIDENTIDADE OBSERVADA: Felino quadrúpede adulto alaranjado com listras castanhas, patas creme com garras curvas escuras, olhos verdes estreitos. Dois longos tufos castanhos curvados para trás acima da cabeça e juba creme ampla em mechas grandes. Manto vermelho vinho com grafismos largos creme e fecho central dourado de quatro pétalas/losangos. O manto se amplia lateralmente como duas grandes velas-asas flexíveis, cada uma ligada ao membro dianteiro e ao ombro. Bracelete dourado visível. Cauda felina curta afilada prolongada por fita vermelho e creme, com tufo e extremidade legível. Preserve sua construção felina de quatro patas e exata identidade da referência. Na referência há a palavra Solrang: o nome a escrever é só Freyalince, como solicitado pelo autor. Ignore totalmente a ficha, números, logotipos de franquia, tipos, peso e texto da referência.\nESTUDOS DE AÇÃO: deitado com o manto recolhido e salto curto abrindo as velas-manto. São estudos propostos de funcionamento, sem texto de lore novo.\nDETALHE: fecho dourado do peitoral e continuidade do manto no ombro e bracelete. Todas as vistas documentam o mesmo desenho."
+    },
+    {
+      "name": "Juramentauro",
+      "key": "guardioes-nordicos:juramentauro",
+      "family": "Guardiões nórdicos",
+      "stage": "Adulto",
+      "batch": "Concepts dos guardiões nórdicos",
+      "file": "juramentauro-concept-v1.png",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "5ebd80ef5db95e4b98af955f9aca96dd44dc501788441bbb5c7a3a50b2f6c744",
+      "status": "Folha de concept para revisão",
+      "tool": "image_gen.imagegen",
+      "generated_file": "exec-5f2b59f0-5ed4-41f9-ae33-8dc934eb881d.png",
+      "references": [
+        "art/creatures/guardioes-nordicos/adultos-v1/juramentauro.png"
+      ],
+      "prompt": "Crie UMA folha de concept art horizontal 3:2 de SOULMONSTERS para Juramentauro, seguindo fielmente o design da referência autoral anexada. Fundo branco puro até as bordas. Título pequeno só Juramentauro. À esquerda uma pose maior colorida de corpo inteiro em três quartos com silhueta e acessórios todos inteiros e margens. À direita na faixa superior três vistas técnicas do MESMO design em lineart preta sem preenchimento, escala consistente, base e cabeça alinhadas, legendas Frente, Perfil, Costas. Orientar torso e cabeça para cada vista de fato. Faixa inferior com dois estudos pequenos de ação/expressão em lineart e um detalhe de construção ampliado. As vistas de linha são desenhos claros legíveis com poucos traços, sem hachura. Apenas a pose principal é completamente colorida. Poucas cores locais saturadas, uma sombra cel em blocos por material, contorno escuro preciso, mangá 2D limpo. Evitar textura, estrias musculares, render metálico complexo, ruído, gradientes e detalhes minúsculos. Preservar maturidade, proporções, espécie, face, paleta, número e raiz dos membros, nós e rabiola da referência. Os volumes sugeridos pelas sombras se tornam linha econômica e limpa. Sem molduras, UI, card, logo, ficha de stats, decoração de página ou parágrafos de texto. Setas e rótulos portugueses curtos só para informar encaixes. Uma folha por criatura, nenhuma evolução nova. \nIDENTIDADE OBSERVADA: Touro quadrúpede enorme, compacto e musculoso com dorso arqueado, pelo índigo quase preto, focinho creme curto, olhos magenta pequenos. Dois chifres marfim imensos curvados adiante e abaixo, pontas externas altas. Faixas de linha vermelha enroladas nos chifres. Velame dorsal vermelho vinho sobre armação marfim dourada em arcos de pipa, ligado com nós vermelhos. Grande membrana-escudo vermelha dianteira tensionada entre as patas da frente por suportes marfim/dourados e linhas, com borda inferior acompanhando cascos. Quatro patas terminadas em cascos fendidos marfim, braceletes dourados e nós vermelhos. Um nó grande vermelho no flanco com anel marfim pendente. Cauda longa em fita vermelha e terminal em pipa vermelho-dourado. Preserve as relações reais de velame, ombros, escudo e quatro patas, revelando a conexão sem acrescentar um terceiro chifre ou patas.\nESTUDOS DE AÇÃO: postura de repouso com peso nas quatro patas e postura baixa ancorando o escudo dianteiro. São estudos propostos de funcionamento, sem texto de lore novo.\nDETALHE: nó vermelho com anel pendente e união do arco dorsal ao suporte do escudo. Todas as vistas documentam o mesmo desenho."
+    },
+    {
+      "name": "Marenove",
+      "key": "guardioes-nordicos:marenove",
+      "family": "Guardiões nórdicos",
+      "stage": "Adulto",
+      "batch": "Concepts dos guardiões nórdicos",
+      "file": "marenove-concept-v1.png",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "8ea07de681f693b2dcd4bd382d407a6c80fae133cd4a575217473f09c2e80a8b",
+      "status": "Folha de concept para revisão",
+      "tool": "image_gen.imagegen",
+      "generated_file": "exec-b17b7621-a301-4f62-ab3b-86c40664074a.png",
+      "references": [
+        "art/creatures/guardioes-nordicos/adultos-v1/marenove.png"
+      ],
+      "prompt": "Crie UMA folha de concept art horizontal 3:2 de SOULMONSTERS para Marenove, seguindo fielmente o design da referência autoral anexada. Fundo branco puro até as bordas. Título pequeno só Marenove. À esquerda uma pose maior colorida de corpo inteiro em três quartos com silhueta e acessórios todos inteiros e margens. À direita na faixa superior três vistas técnicas do MESMO design em lineart preta sem preenchimento, escala consistente, base e cabeça alinhadas, legendas Frente, Perfil, Costas. Orientar torso e cabeça para cada vista de fato. Faixa inferior com dois estudos pequenos de ação/expressão em lineart e um detalhe de construção ampliado. As vistas de linha são desenhos claros legíveis com poucos traços, sem hachura. Apenas a pose principal é completamente colorida. Poucas cores locais saturadas, uma sombra cel em blocos por material, contorno escuro preciso, mangá 2D limpo. Evitar textura, estrias musculares, render metálico complexo, ruído, gradientes e detalhes minúsculos. Preservar maturidade, proporções, espécie, face, paleta, número e raiz dos membros, nós e rabiola da referência. Os volumes sugeridos pelas sombras se tornam linha econômica e limpa. Sem molduras, UI, card, logo, ficha de stats, decoração de página ou parágrafos de texto. Setas e rótulos portugueses curtos só para informar encaixes. Uma folha por criatura, nenhuma evolução nova. \nIDENTIDADE OBSERVADA: Criatura marinha longa serpentiforme, grande curva em C ascendente. Corpo de faixas largas vinho rosado e creme, focinho achatado sob testa em ponta, olhos amarelos semicerrados, bigodes longos e barba em grandes lâminas creme/vinho. Exatamente DOIS apêndices anteriores robustos em forma de nadadeiras recurvas teal escuro com proteção dourada, apoiados na água, sem patas traseiras e sem pés humanos. Uma grande estrutura dourada vazada em espiral se ergue da região superior dianteira e termina em enorme campânula de sopro dourada, continuidade fiel à referência. Ao fim da curva traseira, velame amplo teal e violeta, armação marfim dourada e uma esfera violeta pendente em eixo dourado. Cordão listrado teal/violeta com dois encaixes dourados percorre a curva do corpo e tensiona a vela. Fitas laterais e traseiras fluidas vinho/creme e teal/violeta. Preservar forma marinha e as duas nadadeiras, trompa e esfera distintas.\nESTUDOS DE AÇÃO: quieto com a vela em descanso e emissão de ondas circulares suaves pela campânula. São estudos propostos de funcionamento, sem texto de lore novo.\nDETALHE: encaixe da campânula dourada e suspensão da esfera na armação da vela. Todas as vistas documentam o mesmo desenho."
+    },
+    {
+      "name": "Runalce",
+      "key": "guardioes-nordicos:runalce",
+      "family": "Guardiões nórdicos",
+      "stage": "Adulto",
+      "batch": "Concepts dos guardiões nórdicos",
+      "file": "runalce-concept-v1.png",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "e89116ef321a5f167128f5085fb312603118c443707686d28b5b9ba42ec55059",
+      "status": "Folha de concept para revisão",
+      "tool": "image_gen.imagegen",
+      "generated_file": "exec-538884de-8762-452f-9586-fba4e936b07f.png",
+      "references": [
+        "art/creatures/guardioes-nordicos/adultos-v1/runalce.png"
+      ],
+      "prompt": "Crie UMA folha de concept art horizontal 3:2 de SOULMONSTERS para Runalce, seguindo fielmente o design da referência autoral anexada. Fundo branco puro até as bordas. Título pequeno só Runalce. À esquerda uma pose maior colorida de corpo inteiro em três quartos com silhueta e acessórios todos inteiros e margens. À direita na faixa superior três vistas técnicas do MESMO design em lineart preta sem preenchimento, escala consistente, base e cabeça alinhadas, legendas Frente, Perfil, Costas. Orientar torso e cabeça para cada vista de fato. Faixa inferior com dois estudos pequenos de ação/expressão em lineart e um detalhe de construção ampliado. As vistas de linha são desenhos claros legíveis com poucos traços, sem hachura. Apenas a pose principal é completamente colorida. Poucas cores locais saturadas, uma sombra cel em blocos por material, contorno escuro preciso, mangá 2D limpo. Evitar textura, estrias musculares, render metálico complexo, ruído, gradientes e detalhes minúsculos. Preservar maturidade, proporções, espécie, face, paleta, número e raiz dos membros, nós e rabiola da referência. Os volumes sugeridos pelas sombras se tornam linha econômica e limpa. Sem molduras, UI, card, logo, ficha de stats, decoração de página ou parágrafos de texto. Setas e rótulos portugueses curtos só para informar encaixes. Uma folha por criatura, nenhuma evolução nova. \nIDENTIDADE OBSERVADA: Alce quadrúpede esguio adulto de patas longas, focinho alongado índigo, olhos azul gelo pequenos, pescoço e corpo cobertos por massas de pelo/manto verde floresta escuro em lâminas amplas e mechas creme. Galhadas marfim enormes abertas simétricas com terminações planas pontiagudas. Placas marfim orgânicas ao redor de testa, ombros e flancos. Quatro cascos índigo e grevas prata pontudas nas quatro pernas. Duas pipas externas em forma de CORVOS, uma de cada lado, azul índigo com marca de lua crescente branca e olho branco. Cada pipa-corvo tem nervura marfim e aro com cordão bege ligado às galhadas, flutuando ao lado sem nascer como asas do dorso. As pipas são duas no total e linhas inteiras conectam os aros aos chifres, sem nós flutuando desconectados. Cauda/manto traseiro verde longo divide em fitas. Não transformar o animal em cavalo ou humano.\nESTUDOS DE AÇÃO: passo alto com uma pata dianteira elevada e escuta lateral com a pipa-corvo acompanhando a rotação da galhada. São estudos propostos de funcionamento, sem texto de lore novo.\nDETALHE: aro de amarração e percurso completo da linha entre galhada e pipa-corvo. Todas as vistas documentam o mesmo desenho.\nCORREÇÃO: Edite esta folha de concept de Runalce. Corrija APENAS as duas pequenas vistas de lineart no alto intituladas Frente e Costas: em cada uma faltam as DUAS pipas-corvo externas. Acrescente duas pipas-corvo inteiras em linha preta, uma flutuando de cada lado das galhadas, ligadas por linhas e aros às galhadas, exatamente conforme o desenho colorido principal e o detalhe inferior. Amplie o respiro entre as vistas e reduza ligeiramente o conjunto dos três desenhos técnicos se necessário para encaixar as duas pipas por vista sem sobreposição entre desenhos. Preserve o mesmo número de pontas dos chifres e a altura alinhada dos três estudos. Corpo frontal permanece frontal, corpo de costas permanece de costas. A vista de perfil já tem suas duas pipas e deve permanecer coerente. Preserve o desenho colorido grande, as duas poses inferiores, o detalhe da linha e o nome Runalce. Fundo branco puro, lineart preta econômica com o mesmo peso. As duas pipas-corvo são parte obrigatória de TODAS as vistas e não são asas presas ao dorso."
+    },
+    {
+      "name": "Trovabode",
+      "key": "guardioes-nordicos:trovabode",
+      "family": "Guardiões nórdicos",
+      "stage": "Adulto",
+      "batch": "Concepts dos guardiões nórdicos",
+      "file": "trovabode-concept-v1.png",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "3e657812978bb4df23708ffc47d75b2f8ebb1b3ba8356fc3db071fb5da79bebf",
+      "status": "Folha de concept para revisão",
+      "tool": "image_gen.imagegen",
+      "generated_file": "exec-bd77d1d0-1ed7-43b8-a3e5-1f0cf8a1b391.png",
+      "references": [
+        "art/creatures/guardioes-nordicos/adultos-v1/trovabode.png"
+      ],
+      "prompt": "Crie UMA folha de concept art horizontal 3:2 de SOULMONSTERS para Trovabode, seguindo fielmente o design da referência autoral anexada. Fundo branco puro até as bordas. Título pequeno só Trovabode. À esquerda uma pose maior colorida de corpo inteiro em três quartos com silhueta e acessórios todos inteiros e margens. À direita na faixa superior três vistas técnicas do MESMO design em lineart preta sem preenchimento, escala consistente, base e cabeça alinhadas, legendas Frente, Perfil, Costas. Orientar torso e cabeça para cada vista de fato. Faixa inferior com dois estudos pequenos de ação/expressão em lineart e um detalhe de construção ampliado. As vistas de linha são desenhos claros legíveis com poucos traços, sem hachura. Apenas a pose principal é completamente colorida. Poucas cores locais saturadas, uma sombra cel em blocos por material, contorno escuro preciso, mangá 2D limpo. Evitar textura, estrias musculares, render metálico complexo, ruído, gradientes e detalhes minúsculos. Preservar maturidade, proporções, espécie, face, paleta, número e raiz dos membros, nós e rabiola da referência. Os volumes sugeridos pelas sombras se tornam linha econômica e limpa. Sem molduras, UI, card, logo, ficha de stats, decoração de página ou parágrafos de texto. Setas e rótulos portugueses curtos só para informar encaixes. Uma folha por criatura, nenhuma evolução nova. \nIDENTIDADE OBSERVADA: Bode quadrúpede adulto muito forte com massa frontal ampla, tronco vermelho ferrugem, peito e barba creme em grandes mechas, focinho caprino compacto e olhos azuis estreitos. Dois chifres negros enormes curvados para cima e para fora com aros dourados. Uma pipa vermelha em losango com raio branco e detalhes azul elétrico presa por armação geométrica dourada entre chifres e acima dos ombros. Duas proteções largas de ombro negras facetadas com raio azul, estrutura dourada visível. Quatro pernas, dianteiras muito robustas com aros dourados, grandes cascos fendidos negros com planos inferiores azul elétrico, traseiras menores porém legíveis. Cauda-rabiola longa trançada vermelha creme azul, com nó e ponta larga tricolor marcada por raio. Não confundir a trança com quinta pata. Preserve raiz de todas as patas, testa e montagem da pipa. Descargas azuis só nos estudos de ação e pequenos traços junto ao casco, sem esconder os membros.\nESTUDOS DE AÇÃO: repouso nas quatro patas e batida controlada de um casco com dois arcos elétricos azuis e indicação gráfica de peso. São estudos propostos de funcionamento, sem texto de lore novo.\nDETALHE: aro dourado e casco fendido com plano azul, mais amarração da pipa aos chifres. Todas as vistas documentam o mesmo desenho."
     },
     {
       "name": "Herravento",

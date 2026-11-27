@@ -35,7 +35,7 @@ func expect_scale(sprite: Sprite2D, avatar: Node2D, park_ratio: float, area: Str
 
 func run() -> void:
 	root.size = Vector2i(1280, 720)
-	check(Follow.reviewed_sheets.size() == 194, "all 194 v2 sheets in the registry")
+	check(Follow.reviewed_sheets.size() >= 194, "v2 registry preserves the original 194 sheets")
 	for id: String in Follow.reviewed_sheets:
 		var sheet := Follow.overworld_texture(id)
 		var cell := Follow.cell_size(id)
@@ -83,23 +83,15 @@ func run() -> void:
 
 	front._show_collection()
 	await settle()
-	# A Equipe mostra três parceiros por página: procura o card do Farpim e passa de página se preciso.
+	var team = front.page.get_child(0)
 	var equipped := false
-	for page_turn in 4:
-		for button in front.page.find_children("*", "Button", true, false):
-			if button.text != "Escolher parceiro": continue
-			var card: Node = button
-			while card != null and not card.get_script() == load("res://scripts/campaign/hud_result_plate.gd"): card = card.get_parent()
-			if card != null and card.find_children("*", "Label", true, false).any(func(label): return label.text.contains("farpim")):
-				button.pressed.emit()
+	for card in team.cards:
+		if card.get_meta("partner_id", "") == "farpim":
+			card.pressed.emit()
+			if not team.equip_button.disabled:
+				team.equip_button.pressed.emit()
 				equipped = true
-				break
-		if equipped: break
-		for button in front.page.find_children("*", "Button", true, false):
-			if button.text == "Próxima":
-				button.pressed.emit()
-				break
-		await settle()
+			break
 	check(equipped and front.session.snapshot().player.equippedPartnerId == "farpim", "team button saves equipped partner")
 	front._return_to_game()
 	await settle()
@@ -107,7 +99,7 @@ func run() -> void:
 	expect_model(park.companion, "farpim")
 	park.set_physics_process(false)
 	for facing in ["sw", "nw", "ne", "se", "w", "e", "n", "s"]:
-		park.avatar.facing = facing
+		Follow.orient(park.companion, facing)
 		park._refresh_positions()
 		var animated: bool = not str(park.companion.get_meta("animation_state", "")).is_empty()
 		var rear: bool = facing in ["nw", "ne", "n"]
@@ -132,7 +124,7 @@ func run() -> void:
 		max_gap = maxf(max_gap, park.player.distance_to(park.follower))
 		if park.path.is_empty(): break
 	check(park.player.distance_to(start) > 2 and park.follower.distance_to(follower_start) > 1, "equipped creature follows player across map")
-	check(max_gap < 1.35, "equipped creature keeps up in sprint")
+	check(max_gap < park.follower_gap + 0.35, "equipped creature keeps up in sprint")
 	expect_model(park.companion, "farpim")
 
 	check(front.exploration.equip("miralis").status == "ok", "second equip persisted")

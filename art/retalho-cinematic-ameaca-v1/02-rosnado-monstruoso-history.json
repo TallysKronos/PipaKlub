@@ -1,0 +1,332 @@
+{
+  "prompt": [
+    27,
+    "1830ff95-9ba8-4f4a-8908-40a2282ce003",
+    {
+      "1": {
+        "class_type": "UNETLoader",
+        "inputs": {
+          "unet_name": "minimax_h3_ref2va_pruned_int8_convrot.safetensors",
+          "weight_dtype": "default"
+        }
+      },
+      "2": {
+        "class_type": "CLIPLoader",
+        "inputs": {
+          "clip_name": "qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors",
+          "type": "minimax",
+          "device": "default"
+        }
+      },
+      "3": {
+        "class_type": "VAELoader",
+        "inputs": {
+          "vae_name": "minimax_h3_video_vae_int8_convrot.safetensors"
+        }
+      },
+      "4": {
+        "class_type": "VAELoader",
+        "inputs": {
+          "vae_name": "minimax_h3_audio_vae_fp32.safetensors"
+        }
+      },
+      "5": {
+        "class_type": "LoadImage",
+        "inputs": {
+          "image": "retalho-ameaca-v1-01-respiracao.png"
+        }
+      },
+      "7": {
+        "class_type": "LoadImage",
+        "inputs": {
+          "image": "retalho-ameaca-v1-03-vigilia.png"
+        }
+      },
+      "8": {
+        "class_type": "MiniMaxH3ReferenceToVideo",
+        "inputs": {
+          "clip": [
+            "2",
+            0
+          ],
+          "vae": [
+            "3",
+            0
+          ],
+          "audio_vae": [
+            "4",
+            0
+          ],
+          "prompt": "CLASSIC SIMPLE HAND-DRAWN 2D ANIME CEL film. Clean ink, flat local colors, one hard shadow, graphic forest background, no 3D, texture, pixel art, text or HUD. Exactly ONE creature, MASKED HUNCHED RETALHO. No humans, new characters, duplicates or talking. Keep physical eggplant face mask, AMBER animal eyes, high hunched shoulders above low fox muzzle, cream/ochre/plum paper folds and sparse coral scars, two bamboo kite EARS, TWO long claw ARMS with forearm diamond sails, TWO bent claw LEGS, multicolor hip ribbon fan tied to big brown knot. Preserve all anatomy and attachments. No transformation, purple eyes, control cords, added limbs or new species. Same grounded raised forest clearing and daylight. <Picture 1> START: coiled Retalho. <Picture 2> END: same creature, jaw closed after the threat. <Picture 3> PEAK ACTION at frame48 (2seconds), same creature releasing ONE animal growl with a monstrous aura. One continuous FIVE SECOND creature acting shot; absolutely NO SPEECH, NO human voice, no syllables, no conversation, no narrator, no lip-synced words. Audio is only ONE raw low-frequency NONVERBAL CANINE/FELINE GROWL, breath and paper creak, forest rustle. Jaw opens ONCE, sustains a guttural animal sound, closes ONCE. Never repeated open-close speech mouth flaps. 0-1s: visible anticipation, two knees bend, claw feet press down, high shoulders bunch up, chest draws in a tense breath, long claw fingers spread; head sinks LOW under shoulder crest. Aura begins as a few near-black plum ink tendrils lifting from the high back, not from an external villain. 1-2.8s: full-body pressure release, shoulders thrust forward and low head pushes LEFT, forearms brace toward ground, jaw opens to show teeth for ONE long rough animal growl, throat and chest vibrate with exhale, ears angle forward and connected ribbons flare from bodily impulse. Match Picture3 at second2. Dark plum aura swells BEHIND silhouette with thin muted coral edges, bends grass and lifts a few leaves; face, mask and limbs remain visible. One brief tiny camera jolt at peak, not a substitute for body motion. No aura-face, extra creature, tentacles, wings, explosion or laser. 2.8-5s: breath subsides, jaw closes and stays closed, shoulders relax only a little into threatening hunched vigil, aura thins to trailing wisps. Match Picture2, same amber-eyed stare LEFT at unseen Kael, no smile. Both feet stay grounded, creature does NOT charge out of frame. Camera remains full-body low three-quarter with restrained short push, ears and feet within frame. Convey animal danger through compression, planted claws, breath and one roar, not a static posing creature reciting words. No music. Sound of low animal growl dominates, no human-sounding vocalizations anywhere.",
+          "width": 864,
+          "height": 480,
+          "length": 124,
+          "ref_image_size": "match",
+          "ref_images.ref_image_0": [
+            "5",
+            0
+          ],
+          "ref_images.ref_image_1": [
+            "7",
+            0
+          ],
+          "ref_images.ref_image_2": [
+            "32",
+            0
+          ]
+        }
+      },
+      "9": {
+        "class_type": "MiniMaxH3AddGuide",
+        "inputs": {
+          "positive": [
+            "8",
+            0
+          ],
+          "latent": [
+            "8",
+            1
+          ],
+          "vae": [
+            "3",
+            0
+          ],
+          "image": [
+            "5",
+            0
+          ],
+          "frame_idx": 0
+        }
+      },
+      "10": {
+        "class_type": "BasicGuider",
+        "inputs": {
+          "model": [
+            "1",
+            0
+          ],
+          "conditioning": [
+            "19",
+            0
+          ]
+        }
+      },
+      "11": {
+        "class_type": "RandomNoise",
+        "inputs": {
+          "noise_seed": 3112026301
+        }
+      },
+      "12": {
+        "class_type": "KSamplerSelect",
+        "inputs": {
+          "sampler_name": "res_multistep"
+        }
+      },
+      "13": {
+        "class_type": "BasicScheduler",
+        "inputs": {
+          "model": [
+            "1",
+            0
+          ],
+          "scheduler": "beta",
+          "steps": 20,
+          "denoise": 1.0
+        }
+      },
+      "14": {
+        "class_type": "SamplerCustomAdvanced",
+        "inputs": {
+          "noise": [
+            "11",
+            0
+          ],
+          "guider": [
+            "10",
+            0
+          ],
+          "sampler": [
+            "12",
+            0
+          ],
+          "sigmas": [
+            "13",
+            0
+          ],
+          "latent_image": [
+            "8",
+            1
+          ]
+        }
+      },
+      "15": {
+        "class_type": "VAEDecode",
+        "inputs": {
+          "samples": [
+            "14",
+            0
+          ],
+          "vae": [
+            "3",
+            0
+          ]
+        }
+      },
+      "16": {
+        "class_type": "VAEDecodeAudio",
+        "inputs": {
+          "samples": [
+            "14",
+            0
+          ],
+          "vae": [
+            "4",
+            0
+          ]
+        }
+      },
+      "17": {
+        "class_type": "CreateVideo",
+        "inputs": {
+          "images": [
+            "15",
+            0
+          ],
+          "audio": [
+            "16",
+            0
+          ],
+          "fps": 24.0
+        }
+      },
+      "18": {
+        "class_type": "SaveVideo",
+        "inputs": {
+          "video": [
+            "17",
+            0
+          ],
+          "filename_prefix": "SoulmonstersRetalhoAmeaca/02-rosnado-monstruoso",
+          "format": "auto",
+          "format.codec": "auto",
+          "codec": "auto"
+        }
+      },
+      "32": {
+        "class_type": "LoadImage",
+        "inputs": {
+          "image": "retalho-ameaca-v1-02-pico-ameaca.png"
+        }
+      },
+      "19": {
+        "class_type": "MiniMaxH3AddGuide",
+        "inputs": {
+          "positive": [
+            "40",
+            0
+          ],
+          "latent": [
+            "8",
+            1
+          ],
+          "vae": [
+            "3",
+            0
+          ],
+          "image": [
+            "7",
+            0
+          ],
+          "frame_idx": -1
+        }
+      },
+      "40": {
+        "class_type": "MiniMaxH3AddGuide",
+        "inputs": {
+          "positive": [
+            "9",
+            0
+          ],
+          "latent": [
+            "8",
+            1
+          ],
+          "vae": [
+            "3",
+            0
+          ],
+          "image": [
+            "32",
+            0
+          ],
+          "frame_idx": 48
+        }
+      }
+    },
+    {
+      "client_id": "retalho-ameaca-v1",
+      "create_time": 1793700482194
+    },
+    [
+      "18"
+    ]
+  ],
+  "outputs": {
+    "18": {
+      "images": [
+        {
+          "filename": "02-rosnado-monstruoso_00001_.mp4",
+          "subfolder": "SoulmonstersRetalhoAmeaca",
+          "type": "output"
+        }
+      ],
+      "animated": [
+        true
+      ]
+    }
+  },
+  "status": {
+    "status_str": "success",
+    "completed": true,
+    "messages": [
+      [
+        "execution_start",
+        {
+          "prompt_id": "1830ff95-9ba8-4f4a-8908-40a2282ce003",
+          "timestamp": 1793700482207
+        }
+      ],
+      [
+        "execution_cached",
+        {
+          "nodes": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "12",
+            "13"
+          ],
+          "prompt_id": "1830ff95-9ba8-4f4a-8908-40a2282ce003",
+          "timestamp": 1793700483037
+        }
+      ],
+      [
+        "execution_success",
+        {
+          "prompt_id": "1830ff95-9ba8-4f4a-8908-40a2282ce003",
+          "timestamp": 1793700800238
+        }
+      ]
+    ]
+  },
+  "meta": {
+    "18": {
+      "node_id": "18",
+      "display_node": "18",
+      "parent_node": null,
+      "real_node_id": "18"
+    }
+  }
+}

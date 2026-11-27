@@ -1,0 +1,266 @@
+{
+  "idle": [
+    {
+      "frame": 0,
+      "view": "sw",
+      "bounds": [
+        21,
+        16,
+        90,
+        100
+      ],
+      "opaque": 3304,
+      "colors": 16,
+      "hash": "9d559b5b0fb84a40b656fd8ee5f1999abf90b05f2cae900bbb92fa88b8ce47a9"
+    },
+    {
+      "frame": 0,
+      "view": "nw",
+      "bounds": [
+        24,
+        16,
+        88,
+        100
+      ],
+      "opaque": 2974,
+      "colors": 16,
+      "hash": "b9e98eb00d2d9f3df30888f1b5fa2ea679ad3a9fba4073b0368f98e062ab6afe"
+    },
+    {
+      "frame": 1,
+      "view": "sw",
+      "bounds": [
+        21,
+        16,
+        90,
+        100
+      ],
+      "opaque": 3257,
+      "colors": 16,
+      "hash": "56e7c699f312af6c1d3fec79a0087a5427de8b6a8395d5a11d685439c1d1d5ac"
+    },
+    {
+      "frame": 1,
+      "view": "nw",
+      "bounds": [
+        24,
+        16,
+        88,
+        100
+      ],
+      "opaque": 3008,
+      "colors": 16,
+      "hash": "a361add722c6f38c0b04d2fb29492fe5443d56bf92b3ac70a16d3c0985f3b946"
+    },
+    {
+      "frame": 2,
+      "view": "sw",
+      "bounds": [
+        21,
+        17,
+        90,
+        100
+      ],
+      "opaque": 3302,
+      "colors": 16,
+      "hash": "5018979d799bcf2085b52cadf7aa6fb1264aa01b45b0aeaa2713d68a04be21bb"
+    },
+    {
+      "frame": 2,
+      "view": "nw",
+      "bounds": [
+        24,
+        16,
+        88,
+        100
+      ],
+      "opaque": 2967,
+      "colors": 16,
+      "hash": "986bb587ddd25b9d8751b56f2cef080ae9ca6bb297ceee250509ad91813608bd"
+    },
+    {
+      "frame": 3,
+      "view": "sw",
+      "bounds": [
+        21,
+        16,
+        90,
+        100
+      ],
+      "opaque": 3303,
+      "colors": 16,
+      "hash": "4870a26a16de7b6e33b47b0dd989a6f335235a6266c41b4240802b3465681989"
+    },
+    {
+      "frame": 3,
+      "view": "nw",
+      "bounds": [
+        24,
+        16,
+        88,
+        100
+      ],
+      "opaque": 2968,
+      "colors": 16,
+      "hash": "85e2a11d335607ea3a2720fa63e5869adbcf4f123195c4a77441459c084dbff8"
+    }
+  ],
+  "walk": [
+    {
+      "frame": 0,
+      "view": "sw",
+      "bounds": [
+        21,
+        16,
+        90,
+        100
+      ],
+      "opaque": 2934,
+      "colors": 16,
+      "hash": "9a3b6631ac3f225f1fa174bb738a5f7e7b432b0d3d1f3a5bf39b5273697564b3"
+    },
+    {
+      "frame": 0,
+      "view": "nw",
+      "bounds": [
+        28,
+        15,
+        85,
+        100
+      ],
+      "opaque": 2753,
+      "colors": 16,
+      "hash": "f2dbd60e02fce72eb52ab2d400d345401dcd3ecc630874f7568233679de47871"
+    },
+    {
+      "frame": 1,
+      "view": "sw",
+      "bounds": [
+        21,
+        16,
+        91,
+        100
+      ],
+      "opaque": 2758,
+      "colors": 16,
+      "hash": "b0a2a8cda056f05d471fd646365c87f5ff77ac75731af9ec272f27b058c69263"
+    },
+    {
+      "frame": 1,
+      "view": "nw",
+      "bounds": [
+        28,
+        15,
+        84,
+        99
+      ],
+      "opaque": 2588,
+      "colors": 16,
+      "hash": "37fd76accd91afedb8cde216f37885e58a2b49bbfdd2c225d76f97e4a0332fde"
+    },
+    {
+      "frame": 2,
+      "view": "sw",
+      "bounds": [
+        21,
+        16,
+        87,
+        99
+      ],
+      "opaque": 2730,
+      "colors": 16,
+      "hash": "ec4a73966b6d217d06017a82b207d814f1d8fce3c1161109058036b5dc909568"
+    },
+    {
+      "frame": 2,
+      "view": "nw",
+      "bounds": [
+        28,
+        15,
+        81,
+        99
+      ],
+      "opaque": 2495,
+      "colors": 16,
+      "hash": "a2c9ca6c3230a9150c5eeddfa0e4c27fa59a261694f49b5cc63a68f956ba06b6"
+    },
+    {
+      "frame": 3,
+      "view": "sw",
+      "bounds": [
+        21,
+        17,
+        87,
+        100
+      ],
+      "opaque": 2806,
+      "colors": 16,
+      "hash": "099c3a7c06d59566f6b2e2b0edb14036257081052d590212a9f3614b08a5ab0b"
+    },
+    {
+      "frame": 3,
+      "view": "nw",
+      "bounds": [
+        28,
+        15,
+        81,
+        100
+      ],
+      "opaque": 2569,
+      "colors": 16,
+      "hash": "3efd163fadb7972ebda8a342c1f9d4ed14ff2ca5bb66ecf12e2d966057a090cc"
+    },
+    {
+      "frame": 4,
+      "view": "sw",
+      "bounds": [
+        22,
+        16,
+        90,
+        100
+      ],
+      "opaque": 2735,
+      "colors": 16,
+      "hash": "f829d9ab2bf3b8c45ea38b524d32ffc0e4938873c42162efcff326d8172fc13e"
+    },
+    {
+      "frame": 4,
+      "view": "nw",
+      "bounds": [
+        28,
+        16,
+        81,
+        100
+      ],
+      "opaque": 2576,
+      "colors": 16,
+      "hash": "4a974620f13e3f3b5f1b942f1e9e0e6335595ee51d31b945d17fa0bab42edb6e"
+    },
+    {
+      "frame": 5,
+      "view": "sw",
+      "bounds": [
+        25,
+        16,
+        89,
+        100
+      ],
+      "opaque": 2751,
+      "colors": 16,
+      "hash": "2c557416e7ddcf50c9f44ea51fdb2211fd89dde72d1e50840c36e1f794d267ad"
+    },
+    {
+      "frame": 5,
+      "view": "nw",
+      "bounds": [
+        28,
+        16,
+        84,
+        100
+      ],
+      "opaque": 2593,
+      "colors": 16,
+      "hash": "2c24649696c35842c0cbb8554b7b82654d92ac0bdadd85445a4f7e1ab8f2bfa2"
+    }
+  ]
+}

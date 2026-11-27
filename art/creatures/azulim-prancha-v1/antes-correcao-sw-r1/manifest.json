@@ -1,0 +1,54 @@
+{
+  "id": "azulim",
+  "cell": [
+    112,
+    112
+  ],
+  "anchor": [
+    56,
+    100
+  ],
+  "views": [
+    "sw",
+    "nw"
+  ],
+  "source": "art/creatures/soulmonsters-overworld-v2/azulim/duas-vistas.png",
+  "runtime_replaced": false,
+  "method": "ImageGen walk poses; Aseprite grid/palette/alpha finalization; source-authored stationary idle",
+  "status": "blocked: SW identity",
+  "animations": {
+    "idle": {
+      "image": "idle.png",
+      "frames": 4,
+      "durations_ms": [
+        750,
+        200,
+        750,
+        200
+      ],
+      "loop": true
+    },
+    "walk": {
+      "image": "walk.png",
+      "frames": 6,
+      "durations_ms": [
+        140,
+        100,
+        120,
+        140,
+        100,
+        120
+      ],
+      "loop": true
+    }
+  },
+  "generation_count": 2,
+  "batch_generation_count": 10,
+  "batch_generated_walk_poses": 60,
+  "batch_authored_idle_frames": 40,
+  "reviewer": "/root/animation_pixel_critic",
+  "review_score": 6,
+  "blocking_findings": [
+    "SW wing poses3/4 replace source cut feather tips with round ear-like lobes; frontal face simplifies source angle."
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "frames": 240,
+  "fps": 24.0,
+  "seconds": 10.0,
+  "limit_seconds": 12,
+  "decode_exit": 0,
+  "decode_errors": "",
+  "source_ranges_frames": [
+    [
+      0,
+      48
+    ],
+    [
+      40,
+      124
+    ],
+    [
+      16,
+      124
+    ]
+  ],
+  "cuts_seconds": [
+    2,
+    5.5
+  ],
+  "new_h3_generations": 0,
+  "review": "Temporal sampling and full stream decode only; continuous playback/audio listening and author approval pending."
+}

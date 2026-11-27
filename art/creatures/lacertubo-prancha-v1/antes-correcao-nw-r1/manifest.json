@@ -1,0 +1,54 @@
+{
+  "id": "lacertubo",
+  "cell": [
+    112,
+    112
+  ],
+  "anchor": [
+    56,
+    100
+  ],
+  "views": [
+    "sw",
+    "nw"
+  ],
+  "source": "art/creatures/soulmonsters-overworld-v2/lacertubo/duas-vistas.png",
+  "runtime_replaced": false,
+  "method": "ImageGen walk poses; Aseprite grid/palette/alpha finalization; source-authored stationary idle",
+  "status": "blocked: NW identity/perspective",
+  "animations": {
+    "idle": {
+      "image": "idle.png",
+      "frames": 4,
+      "durations_ms": [
+        750,
+        200,
+        750,
+        200
+      ],
+      "loop": true
+    },
+    "walk": {
+      "image": "walk.png",
+      "frames": 6,
+      "durations_ms": [
+        140,
+        100,
+        120,
+        140,
+        100,
+        120
+      ],
+      "loop": true
+    }
+  },
+  "generation_count": 2,
+  "batch_generation_count": 10,
+  "batch_generated_walk_poses": 60,
+  "batch_authored_idle_frames": 40,
+  "reviewer": "/root/animation_pixel_critic",
+  "review_score": 6,
+  "blocking_findings": [
+    "Walk NW gira para lateral3/4: focinho inteiro e corpo horizontal substituem a perspectiva traseira da fonte. Corrigir só NW; cabeça quase oculta e traseiro dominante."
+  ]
+}

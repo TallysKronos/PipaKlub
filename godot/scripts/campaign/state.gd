@@ -10,6 +10,11 @@ static func migrate_progression(value: Dictionary) -> Dictionary:
 	if migrated.get("rulesVersion")=="demo-1":
 		for partner in migrated.player.partners: partner.xp=Levels.from_legacy(int(partner.get("xp",0)))
 		migrated.rulesVersion=RULES_VERSION
+	var inventory:Dictionary=migrated.get("player",{}).get("inventory",{})
+	if inventory.has("carta-heleana-assis"):
+		if not migrated.player.get("flags",{}).get("heleanaLetterDelivered",false) and int(inventory["carta-heleana-assis"])>0:
+			inventory["modulo-registro-almatico"]=maxi(1,int(inventory.get("modulo-registro-almatico",0)))
+		inventory.erase("carta-heleana-assis")
 	return migrated
 
 static func fresh(slot_id: String) -> Dictionary:
@@ -69,7 +74,7 @@ static func inspect(value: Variant, slot_id: String) -> String:
 	if kind == "practice" and (not whole(checkpoint.get("lesson")) or checkpoint.lesson > 4):
 		return "invalid"
 	if kind == "world":
-		if checkpoint.get("scene") not in ["kronasta-aracati-a","kronasta-aracati-b","kronasta-aracati-c","kronasta-estadio-a","kronasta-mirante-a","kronasta-mirante-b","kronasta-mirante-c","kronasta-coracao-a","kronasta-coracao-b","kronasta-coracao-c","kronasta-coracao-d","kronasta-porto-a","kronasta-porto-b","kronasta-porto-c","kronasta-centro-a","kronasta-centro-b","kronasta-centro-c","kronasta-lajes-a","kronasta-lajes-b","kronasta-lajes-c","parque-patio-liga","kael-home","kronasta-palafitas-a","kronasta-palafitas-b","kronasta-palafitas-c","kronasta-industrial-d","kronasta-bosque-d","kronasta-cais-a","kronasta-cais-b","kronasta-cais-c","caverna-mural-a","caverna-mural-b","caverna-mural-c","kronasta-feira-a","kronasta-feira-b","kronasta-feira-c","kronasta-beira-canal-a","kronasta-beira-canal-b","kronasta-beira-canal-c","kronasta-bambuzal-a","kronasta-bambuzal-b","kronasta-bambuzal-c","quintal", "professor-home", "kite-shop", "vulcao-a", "planicie-a", "planicie-b", "planicie-c", "planicie-d", "caverna-a", "caverna-b", "caverna-c", "abismo-a", "abismo-b", "abismo-c", "abismo-d", "serra-gelada-a", "serra-gelada-b", "serra-gelada-c", "park-trail", "park-clearing", "park-veredas", "morro", "morro-area-2", "morro-area-3", "morro-area-4", "morro-area-5","kronasta-bosque-a","kronasta-bosque-b","kronasta-bosque-c","kronasta-pantano-a","kronasta-pantano-b","kronasta-pantano-c","kronasta-montanha-a","kronasta-montanha-b","kronasta-montanha-c","kronasta-industrial-a","kronasta-industrial-b","kronasta-industrial-c","mina-ferro-a","mina-ferro-b","mina-ferro-c","mina-ferro-d","gelo-a","gelo-b","gelo-c","gelo-d","submerso-a","submerso-b","submerso-c"] or not checkpoint.get("position") is Array or checkpoint.position.size() != 2:
+		if checkpoint.get("scene") not in ["kronasta-aracati-a","kronasta-aracati-b","kronasta-aracati-c","kronasta-estadio-a","kronasta-mirante-a","kronasta-mirante-b","kronasta-mirante-c","kronasta-coracao-a","kronasta-coracao-b","kronasta-coracao-c","kronasta-coracao-d","kronasta-porto-a","kronasta-porto-b","kronasta-porto-c","kronasta-centro-a","kronasta-centro-b","kronasta-centro-c","kronasta-lajes-a","kronasta-lajes-b","kronasta-lajes-c","parque-patio-liga","kael-home","kael-bedroom","kronasta-palafitas-a","kronasta-palafitas-b","kronasta-palafitas-c","kronasta-industrial-d","kronasta-bosque-d","kronasta-cais-a","kronasta-cais-b","kronasta-cais-c","caverna-mural-a","caverna-mural-b","caverna-mural-c","kronasta-feira-a","kronasta-feira-b","kronasta-feira-c","kronasta-beira-canal-a","kronasta-beira-canal-b","kronasta-beira-canal-c","kronasta-bambuzal-a","kronasta-bambuzal-b","kronasta-bambuzal-c","quintal", "professor-home", "kite-shop", "vulcao-a", "planicie-a", "planicie-b", "planicie-c", "planicie-d", "caverna-a", "caverna-b", "caverna-c", "abismo-a", "abismo-b", "abismo-c", "abismo-d", "serra-gelada-a", "serra-gelada-b", "serra-gelada-c", "park-trail", "park-clearing", "park-veredas", "morro", "morro-area-2", "morro-area-3", "morro-area-4", "morro-area-5","kronasta-bosque-a","kronasta-bosque-b","kronasta-bosque-c","kronasta-pantano-a","kronasta-pantano-b","kronasta-pantano-c","kronasta-montanha-a","kronasta-montanha-b","kronasta-montanha-c","kronasta-industrial-a","kronasta-industrial-b","kronasta-industrial-c","mina-ferro-a","mina-ferro-b","mina-ferro-c","mina-ferro-d","gelo-a","gelo-b","gelo-c","gelo-d","submerso-a","submerso-b","submerso-c"] or not checkpoint.get("position") is Array or checkpoint.position.size() != 2:
 			return "invalid"
 		for coordinate in checkpoint.position:
 			if not (coordinate is float or coordinate is int) or not is_finite(float(coordinate)) or absf(coordinate) > 4096:
@@ -134,7 +139,10 @@ static func inspect(value: Variant, slot_id: String) -> String:
 			if inspect(probe,"slot-1")!="ok":return "invalid"
 			reserved[reward.id]=true
 	if not whole(player.get("tamerXp", 0)) or player.get("tamerXp", 0) > 31383: return "invalid"
-	for field in ["sightings", "acquiredModels"]:
+	if not preload("res://scripts/campaign/pipeiro_skills.gd").valid(player): return "invalid"
+	if player.has("profileMessage") and (not player.profileMessage is String or player.profileMessage.length() > 100): return "invalid"
+	if player.has("profilePortrait") and player.profilePortrait not in ["kael", "aventura"]: return "invalid"
+	for field in ["sightings", "acquiredModels", "dexFavorites"]:
 		if player.has(field):
 			if not player[field] is Array: return "invalid"
 			for entry in player[field]:
@@ -183,6 +191,10 @@ static func inspect(value: Variant, slot_id: String) -> String:
 	return "ok"
 
 static func valid_workshop(state: Dictionary) -> bool:
+	var craft_skills: Variant = state.get("craftSkills", {})
+	if not craft_skills is Dictionary: return false
+	for id in craft_skills:
+		if id not in ["encaixe", "nos", "acabamento"] or not whole(craft_skills[id]) or craft_skills[id] > (2 if id == "acabamento" else 3): return false
 	if not whole(state.get("seed")) or state.seed > 4294967295 or not number(state.get("clock")) or state.clock < 0 or not state.get("artesao") is bool or not state.get("blocked") is String: return false
 	for key in ["linha", "folha"]:
 		if not whole(state.materials.get(key)): return false
@@ -228,7 +240,7 @@ static func valid_workshop(state: Dictionary) -> bool:
 
 static func valid_encounter(value: Variant) -> bool:
 	if value is Dictionary and value.has("rewardXp") and (not whole(value.rewardXp) or value.rewardXp>100000): return false
-	if not value is Dictionary or not value.get("id") is String or value.get("kind") not in ["endgame-step", "lacertubo", "wild", "morro", "trainer", "district","canal-gate","feira-story","retalho-story","warehouse-story","retalho-rescue","mormaco-story","tufanocorte-story","tyler-lab","ruinas-elo","geleira-boss","abismo-boss","gruta-boss","vulcao-boss"] or not value.get("state") is Dictionary: return false
+	if not value is Dictionary or not value.get("id") is String or value.get("kind") not in ["endgame-step", "lacertubo", "wild", "morro", "trainer", "district","canal-gate","feira-story","retalho-story","warehouse-story","retalho-rescue","mormaco-story","tufanocorte-story","tyler-lab","ruinas-elo","geleira-boss","abismo-boss","gruta-boss","vulcao-boss","planicie-boss"] or not value.get("state") is Dictionary: return false
 	if not value.get("returnPoint") is Array or value.returnPoint.size() != 2: return false
 	for point in value.returnPoint:
 		if not number(point) or point < 0 or point > 1536: return false
@@ -257,7 +269,7 @@ static func valid_encounter(value: Variant) -> bool:
 	var guardians: Dictionary = load("res://scripts/campaign/encounters.gd").GUARDIANS
 	if guardians.has(value.kind):
 		var g: Array = guardians[value.kind]
-		if value.get("scene")!=g[0] or value.get("space")!="parque-overworld-v1" or state.get("enemyModelId")!=g[2] or state.get("enemyLevel")!=g[3]:return false
+		if value.get("scene")!=g[0] or value.get("space")!="parque-overworld-v1" or state.get("enemyModelId") not in [g[2], {"gruta-boss":"estratonte","vulcao-boss":"tricordio","abismo-boss":"coromar","geleira-boss":"borealvo"}.get(value.kind, g[2])] or state.get("enemyLevel")!=g[3]:return false
 	if value.kind=="canal-gate" and (value.get("scene")!="park-veredas" or value.get("space")!="parque-overworld-v1" or state.get("enemyModelId")!="platyx-draft" or state.get("enemyLevel")!=14):return false
 	if value.kind in ["wild","trainer"]:
 		if not number(value.get("dropRoll")) or value.dropRoll < 0 or value.dropRoll >= 1 or not whole(state.get("enemyLevel")):return false
@@ -314,6 +326,7 @@ static func valid_encounter(value: Variant) -> bool:
 		if not actor.get("stats") is Dictionary or not actor.get("lineMove") is Dictionary: return false
 		for key in ["line", "energy", "attack", "defense", "speed", "regen"]:
 			if not number(actor.stats.get(key)) or actor.stats[key] <= 0: return false
+		if actor.has("pipeiroDodgeScale") and (not number(actor.pipeiroDodgeScale) or actor.pipeiroDodgeScale < .84 - .000001 or actor.pipeiroDodgeScale > 1.0): return false
 		if not vector_data(actor.get("signatureAim")): return false
 		if actor.has("dodgeDir") and not vector_data(actor.dodgeDir): return false
 		if actor.evade > 0 and not actor.has("dodgeDir"): return false

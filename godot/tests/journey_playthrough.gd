@@ -7,7 +7,7 @@ const State = preload("res://scripts/campaign/state.gd")
 const Controls = preload("res://scripts/campaign/controls.gd")
 const ParkCheckpoint = preload("res://scripts/campaign/park_checkpoint.gd")
 var view: Control
-var directory := "user://playthrough-" + State.new_id()
+var directory := ProjectSettings.globalize_path("res://../.local/qa/playthrough-" + State.new_id())
 var checks := 0
 var failures := 0
 var walked := 0.0
@@ -162,8 +162,7 @@ func enter_atelier() -> bool:
 ## Sr. Assis answers with dialogue boxes; the player confirms each until the lesson opens.
 func answer_assis_until_lesson() -> bool:
 	for wait in 1800:
-		for child in view.get_children():
-			if child.get_script() == view.FlightView: return true
+		if is_instance_valid(view.battle) and view.battle.is_practice(): return true
 		for dialog in get_nodes_in_group("manga_dialogue"):
 			if dialog.is_visible_in_tree(): dialog.confirmed.emit()
 		await process_frame
@@ -217,6 +216,15 @@ func fixture_path(name: String) -> String:
 	# Release packs exclude test data. An external runner reads its sibling fixtures.
 	return bundled if FileAccess.file_exists(bundled) else get_script().resource_path.get_base_dir().path_join("fixtures").path_join(name + ".json")
 
+func await_opening_input(step: int) -> bool:
+	var deadline := Time.get_ticks_msec() + 45000
+	while Time.get_ticks_msec() < deadline:
+		var point: Dictionary = view.session.snapshot().checkpoint
+		if step == 14 and point.kind == "world": return true
+		if point.get("step", -1) == step and not view.opening_busy: return true
+		await process_frame
+	return check(false, "opening scene did not release input at step %d" % step)
+
 func run_journey() -> void:
 	for argument in OS.get_cmdline_user_args():
 		if argument.begins_with("--resume-directory="):
@@ -242,57 +250,75 @@ func run_journey() -> void:
 		if film and step == 1: continue
 		# Leaving a step (stairs, door) and staging the next one both animate first;
 		# the player can only act once the scene settles.
-		for wait in 900:
-			if not view.opening_busy and view.session.snapshot().checkpoint.get("step", -1) == step: break
-			await process_frame
-		# The front door (step 13) leads straight to the street; step 14 is legacy.
+		if not await await_opening_input(step): return finish()
+		# Step 14 leaves home after the morning letter handoff.
 		if step == 14 and view.session.snapshot().checkpoint.get("kind") == "world": break
 		if not check(view.session.snapshot().checkpoint.get("step", -1) == step, "opening step %d" % step): return finish()
 		if film and step == 0:
 			view._finish_opening_film()
 			if not check(view.session.snapshot().checkpoint.step == 2, "broadcast film hands off to the room"): return finish()
-		elif step in [3, 11, 13]:
-			if not interact_room("desk" if step == 3 else "stairs" if step == 11 else "exit"): return finish()
+		elif step in [3,12,14]:
+			if not interact_room("desk" if step==3 else "stairs" if step==12 else "exit"):return finish()
 		elif step == 10:
+			await process_frame
+			if not check(view.name_input.is_visible_in_tree() and view.next.disabled, "name field visible; empty name cannot be confirmed"): return finish()
+			if not check(view.name_input.has_focus(), "name field receives focus before confirmation"): return finish()
 			view.name_input.text = "Brisa"
-			# Typing emits text_changed, which turns "Confirmar · Rabbito" into "Confirmar nome".
 			view.name_input.text_changed.emit("Brisa")
 			if not click("Confirmar nome"): return finish()
-		elif not click("Sair para a rua" if step == 14 else "Avançar"): return finish()
+			if not check(view.session.snapshot().player.partners.any(func(p): return p.get("personalName")=="Brisa"), "chosen name saved on the partner"): return finish()
+		else:
+			var lines: Array=view.content.opening[mini(step,13)].get("lines",[])
+			while view.opening_line+1<lines.size():
+				view.opening_page_index=maxi(0,view.opening_pages.size()-1)
+				if not click("Avançar"):return finish()
+				if not await await_opening_input(step): return finish()
+			view.opening_page_index=maxi(0,view.opening_pages.size()-1)
+			if not click("Sair para a rua" if step == 14 else "Avançar"):return finish()
 		await frame()
 	if not await enter_atelier(): return finish()
 	await frame()
 	if not interact_room("professor"): return finish()
 	if not await answer_assis_until_lesson(): return finish()
 	await frame()
-	var tutorial: Array = JSON.parse_string(FileAccess.get_file_as_string(fixture_path("tutorial")))
-	for fixture in tutorial:
-		var flight: Control
-		for child in view.get_children():
-			if child.get_script() == view.FlightView: flight = child
-		if not check(flight != null, "lesson view %d" % fixture.lesson): return finish()
-		# The view accepts input only after it settles and every button is released.
-		for action in Controls.DEFAULTS: Input.action_release("campaign_" + action)
-		direction(Vector2.ZERO)
-		for wait in 240:
-			if not flight.paused and not flight.require_action_release and flight.settling_age >= flight.SETTLING_TIME: break
-			flight._process(1.0 / 60.0)
-		var previous_nonce := 0
-		for event in fixture.events:
-			var input: Dictionary = event.input
-			direction(Vector2(input.x, input.y))
-			for action in ["cut", "skill", "dodge", "guard"]:
-				if input.get(action, false): Input.action_press("campaign_" + action)
-				else: Input.action_release("campaign_" + action)
-			var nonce: int = input.get("lineNonce", 0)
-			if nonce > previous_nonce: Input.action_press("campaign_line")
-			else: Input.action_release("campaign_line")
-			previous_nonce = nonce
-			flight._process(event.dt)
-		for action in Controls.DEFAULTS: Input.action_release("campaign_" + action)
-		if not check(flight.model.complete, "lesson completed through input %d" % fixture.lesson): return finish()
-		if not click(flight.next_button.text): return finish()
-		await frame()
+	check(view.session.snapshot().player.flags.get("heleanaLetterDelivered",false),"professor received the letter through dialogue")
+	check(not view.session.snapshot().player.flags.get("heleanaLetterRead",false),"sealed delivery does not reveal the secret")
+	var duel: Control = view.battle
+	if "--prologue-only" in OS.get_cmdline_user_args():
+		check(is_instance_valid(duel) and duel.is_practice(),"prologue hands off to normal professor battle")
+		finish()
+		return
+	if not check(is_instance_valid(duel) and duel.is_practice(), "standard battle opens for the professor"): return finish()
+	duel.paused = false
+	for tick in 1600:
+		if not duel.model.outcome.is_empty(): break
+		duel._physics_process(.05)
+	if not check(duel.model.outcome == "lost", "idle player cannot pass the duel"): return finish()
+	if not click("Tentar novamente"): return finish()
+	await frame()
+	if not check(view.battle != duel and view.session.snapshot().checkpoint.kind == "practice", "defeat restarts the duel safely"): return finish()
+	duel = view.battle
+	duel.paused = false
+	for tick in 4700:
+		if not duel.model.outcome.is_empty(): break
+		var p: Dictionary = duel.model.p
+		var q: Dictionary = duel.model.q
+		direction(((Vector2(700, 170) - Vector2(p.x, p.y)) / 65).limit_length())
+		var cut: bool = duel.model.contact(p, q).get("valid", false)
+		if duel.model.uses_soulflight_pilot():
+			cut = cut and p.attackCooldown <= 0.017 and not duel.model.cut_held
+		for action in ["cut", "skill"]:
+			if cut: Input.action_press("campaign_" + action)
+			else: Input.action_release("campaign_" + action)
+		duel._physics_process(1.0 / 60)
+	for action in Controls.DEFAULTS: Input.action_release("campaign_" + action)
+	if not check(duel.model.outcome == "won" and duel.model.q.hp < duel.model.q.stats.line and not duel.paused, "won a continuous duel using normal battle inputs"): return finish()
+	if not click("Voltar ao ateliê"): return finish()
+	await frame()
+	if "--through-training" in OS.get_cmdline_user_args():
+		var checkpoint: Dictionary = view.session.snapshot().checkpoint
+		check(checkpoint.kind == "starter", "winning the Soulflight duel advances to starter selection")
+		return finish()
 	if not await confirm_dialogue_until_button("Carcará"): return finish()
 	if not click("Carcará"): return finish()
 	await frame()

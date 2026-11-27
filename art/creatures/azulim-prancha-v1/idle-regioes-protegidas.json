@@ -1,0 +1,18 @@
+{
+  "id": "azulim",
+  "revision": 3,
+  "basis": "Canonical ORIGINAL source, not generated R1/R2",
+  "sw_original_head_face_beak_eyes_diamond_crest_exact": true,
+  "sw_original_tail_exact": true,
+  "sw_wing_silhouette_intentionally_varies": true,
+  "nw_byte_exact": true,
+  "head_and_tail_translation": [
+    0,
+    0
+  ],
+  "proof": [
+    "rosto-original-audit-r3.json",
+    "rosto-original-protected-r3.json"
+  ],
+  "previous_r2_audit": "antes-rosto-fonte-r3/idle-regioes-protegidas.json"
+}

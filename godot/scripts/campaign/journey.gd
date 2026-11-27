@@ -1,7 +1,8 @@
 extends RefCounted
 ## Local equivalents of 015, 026, 027 and 030. No authenticated account is faked.
 const State = preload("res://scripts/campaign/state.gd")
-const Workshop = preload("res://scripts/campaign/workshop_model.gd")
+const Lab = preload("res://scripts/campaign/professor_interior_v2.gd")
+const Workshop = preload("res://scripts/campaign/holo_workshop_model.gd")
 const Progression = preload("res://scripts/campaign/progression.gd")
 const STARTERS := {"basica": "Carcará", "mata": "Mata verde", "azulao": "Azulão", "raio": "Raio de sol"}
 const CATALOG := {"basica": "Carcará", "mata": "Mata verde", "azulao": "Azulão", "raio": "Raio de sol", "lacertubo": "Lacertubo"}
@@ -33,17 +34,15 @@ func practice() -> Dictionary:
 		return session.checkpoint({"kind": "starter"}, player)
 	return session.checkpoint({"kind": "practice", "lesson": player.journey.lesson}, player)
 
-func lesson_completed(index: int) -> Dictionary:
+func complete_practice(index: int) -> Dictionary:
 	var saved: Dictionary = session.snapshot()
 	if saved.checkpoint.get("kind") != "practice" or saved.checkpoint.lesson != index:
 		return {"status": "wrong_step"}
 	var player: Dictionary = saved.player
-	player.journey.lesson = index + 1
-	var point := {"kind": "practice", "lesson": index + 1} if index < 4 else {"kind": "starter"}
-	if index == 4:
-		player.journey.phase = "choose"
-		preload("res://scripts/campaign/pipeiro_identity.gd").issue_into(player)
-	return session.commit_operation("first-flight-lesson-%d" % index, point, player)
+	player.journey.lesson = 5
+	player.journey.phase = "choose"
+	preload("res://scripts/campaign/pipeiro_identity.gd").issue_into(player)
+	return session.commit_operation("first-flight-lesson-4", {"kind": "starter"}, player)
 
 func choose(model_id: String) -> Dictionary:
 	var saved: Dictionary = session.snapshot()
@@ -66,6 +65,7 @@ func start_workshop() -> Dictionary:
 	var bytes := Crypto.new().generate_random_bytes(8)
 	var seed_value := bytes.decode_u32(0)
 	var model := Workshop.new("comum", seed_value)
+	model.apply_skills(player)
 	player.workshop = {"id": State.new_id(), "modelId": player.starter.modelId, "seed": seed_value,
 		"variant": bytes.decode_u32(4) % 459 == 0, "status": "building", "state": model.run}
 	player.starter.status = "used"
@@ -88,6 +88,7 @@ func start_summon(model_id: String) -> Dictionary:
 	var bytes := Crypto.new().generate_random_bytes(8)
 	var seed_value := bytes.decode_u32(0)
 	var model := Workshop.new("raro" if model_id == "lacertubo" else "comum", seed_value)
+	model.apply_skills(player)
 	player.inventory[item] -= 1
 	if player.inventory[item] == 0: player.inventory.erase(item)
 	player.workshop = {"id": State.new_id(), "modelId": model_id, "seed": seed_value, "source": "inventory", "variant": bytes.decode_u32(4) % 459 == 0, "status": "building", "state": model.run}
@@ -117,7 +118,7 @@ func finish_workshop() -> Dictionary:
 			var item: String = "damaged-rabiola-" + job.modelId
 			player.inventory[item] = player.inventory.get(item, 0) + 1
 			job.status = "failed"
-			return session.commit_operation("workshop-failed-" + job.id, {"kind": "world", "scene": "professor-home", "position": [1440, 672]}, player)
+			return session.commit_operation("workshop-failed-" + job.id, {"kind": "world", "scene": "professor-home", "position": [Lab.WORKBENCH.x, Lab.WORKBENCH.y]}, player)
 		player.starter.status = "damaged"
 		job.status = "failed"
 		return session.commit_operation("workshop-failed-" + job.id, {"kind": "starter"}, player)
@@ -133,7 +134,7 @@ func finish_workshop() -> Dictionary:
 	if not inventory_job: player.starter.completed = true
 	job.status = "completed"
 	player.journey.phase = "complete"
-	return session.commit_operation("workshop-birth-" + job.id, {"kind": "world", "scene": "professor-home", "position": [1440, 672]}, player)
+	return session.commit_operation("workshop-birth-" + job.id, {"kind": "world", "scene": "professor-home", "position": [Lab.WORKBENCH.x, Lab.WORKBENCH.y]}, player)
 
 func cancel_workshop() -> Dictionary:
 	var saved: Dictionary = session.snapshot()
@@ -146,7 +147,7 @@ func cancel_workshop() -> Dictionary:
 		player.inventory[item] = player.inventory.get(item, 0) + 1
 		job.status = "cancelled"
 		job.state = {}
-		return session.commit_operation("workshop-cancelled-" + job.id, {"kind": "world", "scene": "professor-home", "position": [1440, 672]}, player)
+		return session.commit_operation("workshop-cancelled-" + job.id, {"kind": "world", "scene": "professor-home", "position": [Lab.WORKBENCH.x, Lab.WORKBENCH.y]}, player)
 	player.workshop.status = "cancelled"
 	player.workshop.state = {}
 	player.starter.status = "ready"

@@ -1,6 +1,7 @@
 extends RefCounted
 ## Reads the authoritative contact/quality contract; never calculates damage.
 const T = preload("res://scripts/campaign/ui_tokens.gd")
+const Rope = preload("res://scripts/campaign/soulflight_rope.gd")
 
 static func state(model: RefCounted, rival: Dictionary) -> Dictionary:
 	var crossing: Dictionary = model.contact(model.p,rival)
@@ -57,6 +58,7 @@ static func draw_on(canvas: CanvasItem, model: RefCounted, project: Callable, ag
 	var p: Dictionary = model.p
 	var own: Vector2 = project.call(Vector2(p.x,p.y))
 	var rivals: Array = model.actors.slice(1) if model.get("actors") != null else [model.q]
+	var pilot: bool = model.has_method("uses_soulflight_pilot") and model.uses_soulflight_pilot()
 	var others: Array = []
 	for rival: Dictionary in rivals: others.append(project.call(Vector2(rival.x,rival.y)))
 	var marker := own+Vector2(0,42)
@@ -95,11 +97,21 @@ static func draw_on(canvas: CanvasItem, model: RefCounted, project: Callable, ag
 			continue
 		if status.evade:
 			var progress := float(model.attack_notice(rival).progress)
+			if pilot:
+				var points: PackedVector2Array = model.line_points(p)
+				var fraction: float = model.attack_notice(rival).segment
+				var segment := PackedVector2Array()
+				for i in 17:
+					segment.append(project.call(Rope.sample(points,fraction-.12+.24*i/16.0)))
+				canvas.draw_polyline(segment,T.NANQUIM,6,true)
+				canvas.draw_polyline(segment,Color("ff867b"),3,true)
+				continue
 			var radius := 38.0 if reduced else lerpf(76,38,progress)
 			if safe(own,others,radius+2):
 				canvas.draw_circle(own,radius,T.CEU,false,3,true)
 			continue
 		if warning_present or evade_present:continue
+		if pilot:continue # The arena draws one cut marker for the live crossing.
 		var c: Dictionary = status.hint
 		if own.distance_to(rival_point)<160:
 			var start: Vector2 = project.call(Vector2(rival.anchor,585))

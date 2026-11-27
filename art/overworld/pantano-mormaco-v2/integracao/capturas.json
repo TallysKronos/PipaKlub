@@ -1,0 +1,29 @@
+{
+  "areas": [
+    {
+      "area": "a",
+      "kit": "pantano-v2",
+      "nodes": 2068,
+      "roundTrips": 10,
+      "shots": 7,
+      "targets": 10
+    },
+    {
+      "area": "b",
+      "kit": "pantano-v2",
+      "nodes": 2165,
+      "roundTrips": 6,
+      "shots": 7,
+      "targets": 6
+    },
+    {
+      "area": "c",
+      "kit": "pantano-v2",
+      "nodes": 2207,
+      "roundTrips": 8,
+      "shots": 11,
+      "targets": 8
+    }
+  ],
+  "failures": []
+}

@@ -3618,11 +3618,146 @@
       "pitch_variation": 0,
       "integration_status": "reserved_asset",
       "review_status": "technical_pass_listening_pending"
+    },
+    {
+      "id": "battle.field_spores",
+      "category": "battle",
+      "title": "Flor · sopro de esporos",
+      "recipe": "field_spores",
+      "duration_requested": 0.52,
+      "variants": 1,
+      "notes": "",
+      "action_status": "existing",
+      "source": "godot/scripts/campaign/turn_duel_view.gd · play_effect",
+      "pitch": 1.0,
+      "files": [
+        {
+          "path": "res://assets/audio/sfx-v1/battle/field_spores_01.wav",
+          "seconds": 0.52,
+          "sample_peak_dbfs": -7
+        }
+      ],
+      "bus": "SFX",
+      "loop": false,
+      "cooldown_ms": 100,
+      "max_voices": 2,
+      "pitch_variation": 0,
+      "method": "original procedural DSP",
+      "integration_status": "connected_in_native_client",
+      "review_status": "technical_pass_listening_pending"
+    },
+    {
+      "id": "battle.field_burn_flower",
+      "category": "battle",
+      "title": "Flor · combustão seca",
+      "recipe": "field_burn_flower",
+      "duration_requested": 0.58,
+      "variants": 1,
+      "notes": "",
+      "action_status": "existing",
+      "source": "godot/scripts/campaign/turn_duel_view.gd · play_effect",
+      "pitch": 1.0,
+      "files": [
+        {
+          "path": "res://assets/audio/sfx-v1/battle/field_burn_flower_01.wav",
+          "seconds": 0.58,
+          "sample_peak_dbfs": -7
+        }
+      ],
+      "bus": "SFX",
+      "loop": false,
+      "cooldown_ms": 100,
+      "max_voices": 2,
+      "pitch_variation": 0,
+      "method": "original procedural DSP",
+      "integration_status": "connected_in_native_client",
+      "review_status": "technical_pass_listening_pending"
+    },
+    {
+      "id": "battle.field_melt",
+      "category": "battle",
+      "title": "Gelo · fusão e gotas",
+      "recipe": "field_melt",
+      "duration_requested": 0.72,
+      "variants": 1,
+      "notes": "",
+      "action_status": "existing",
+      "source": "godot/scripts/campaign/turn_duel_view.gd · play_effect",
+      "pitch": 1.0,
+      "files": [
+        {
+          "path": "res://assets/audio/sfx-v1/battle/field_melt_01.wav",
+          "seconds": 0.72,
+          "sample_peak_dbfs": -7
+        }
+      ],
+      "bus": "SFX",
+      "loop": false,
+      "cooldown_ms": 100,
+      "max_voices": 2,
+      "pitch_variation": 0,
+      "method": "original procedural DSP",
+      "integration_status": "connected_in_native_client",
+      "review_status": "technical_pass_listening_pending"
+    },
+    {
+      "id": "battle.field_fissure",
+      "category": "battle",
+      "title": "Gelo · fissura",
+      "recipe": "field_fissure",
+      "duration_requested": 0.28,
+      "variants": 1,
+      "notes": "",
+      "action_status": "existing",
+      "source": "godot/scripts/campaign/turn_duel_view.gd · play_effect",
+      "pitch": 1.0,
+      "files": [
+        {
+          "path": "res://assets/audio/sfx-v1/battle/field_fissure_01.wav",
+          "seconds": 0.28,
+          "sample_peak_dbfs": -7
+        }
+      ],
+      "bus": "SFX",
+      "loop": false,
+      "cooldown_ms": 100,
+      "max_voices": 2,
+      "pitch_variation": 0,
+      "method": "original procedural DSP",
+      "integration_status": "connected_in_native_client",
+      "review_status": "technical_pass_listening_pending"
+    },
+    {
+      "id": "battle.field_fall",
+      "category": "battle",
+      "title": "Gelo · impacto e lascas",
+      "recipe": "field_fall",
+      "duration_requested": 0.59,
+      "variants": 1,
+      "notes": "",
+      "action_status": "existing",
+      "source": "godot/scripts/campaign/turn_duel_view.gd · play_effect",
+      "pitch": 1.0,
+      "files": [
+        {
+          "path": "res://assets/audio/sfx-v1/battle/field_fall_01.wav",
+          "seconds": 0.59,
+          "sample_peak_dbfs": -7
+        }
+      ],
+      "bus": "SFX",
+      "loop": false,
+      "cooldown_ms": 100,
+      "max_voices": 2,
+      "pitch_variation": 0,
+      "method": "original procedural DSP",
+      "integration_status": "connected_in_native_client",
+      "review_status": "technical_pass_listening_pending"
     }
   ],
-  "event_count": 115,
-  "file_count": 215,
-  "sources": "209 original procedural DSP files plus six locally generated Stable Audio Open textures. No commercial game samples.",
+  "event_count": 120,
+  "file_count": 220,
+  "sources": "Original procedural DSP and locally generated Stable Audio Open textures.",
   "technical_review": "Finite signals, non-silence, conservative sample peaks, PCM decode. Musical/perceptual quality requires listening.",
   "note": "Mapped hooks indicate candidate consumers, not implemented wiring. Existing/future status refers to the action, not audio integration.",
   "model_source": "https://huggingface.co/Comfy-Org/stable-audio-open-1.0"

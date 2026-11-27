@@ -1,0 +1,65 @@
+{
+  "job": "alvacordo/walk/sw",
+  "frame_indices": [
+    0,
+    8,
+    16,
+    24,
+    31,
+    39,
+    47,
+    55
+  ],
+  "fps": 24.0,
+  "frames": 56,
+  "native_cell": [
+    112,
+    112
+  ],
+  "native_anchor": [
+    56,
+    100
+  ],
+  "poses": [
+    {
+      "file": "review\\alvacordo-walk-sw\\pose-0.rgba",
+      "width": 336,
+      "height": 336
+    },
+    {
+      "file": "review\\alvacordo-walk-sw\\pose-1.rgba",
+      "width": 336,
+      "height": 336
+    },
+    {
+      "file": "review\\alvacordo-walk-sw\\pose-2.rgba",
+      "width": 336,
+      "height": 336
+    },
+    {
+      "file": "review\\alvacordo-walk-sw\\pose-3.rgba",
+      "width": 336,
+      "height": 336
+    },
+    {
+      "file": "review\\alvacordo-walk-sw\\pose-4.rgba",
+      "width": 336,
+      "height": 336
+    },
+    {
+      "file": "review\\alvacordo-walk-sw\\pose-5.rgba",
+      "width": 336,
+      "height": 336
+    },
+    {
+      "file": "review\\alvacordo-walk-sw\\pose-6.rgba",
+      "width": 336,
+      "height": 336
+    },
+    {
+      "file": "review\\alvacordo-walk-sw\\pose-7.rgba",
+      "width": 336,
+      "height": 336
+    }
+  ]
+}

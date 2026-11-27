@@ -237,6 +237,7 @@ static func draw_result(canvas: CanvasItem, won: bool, fled: bool = false) -> vo
 	canvas.draw_string(display(), Vector2(500 - text_width / 2, 480), text, HORIZONTAL_ALIGNMENT_LEFT, -1, 42, INK)
 
 const ILLUSTRATED_ITEMS := [
+	"modulo-registro-almatico",
 	"rabiola-rascunho-bicho-pau",
 	"rabiola-rascunho-joaninha",
 	"bracadeira-do-bando",
@@ -263,6 +264,7 @@ static func item_icon(id: String) -> Texture2D:
 
 static func item_art(id: String) -> Texture2D:
 	if id in SHOP_ITEM_ICONS: return load("res://assets/ui/loja-itens-v1/"+id+".png")
+	if id=="modulo-registro-almatico":return load("res://assets/ui/key-items/modulo-registro-almatico.png")
 	if id in ILLUSTRATED_ITEMS: return load("res://assets/ui/key-items/" + id + ".svg")
 	if id=="agulha-desatar":return load("res://assets/campaign/warehouse-v1/agulha-desatar.svg")
 	if id in ["apito-de-elo","carteira-pipeiro","porta-emblemas","insignia-morro-do-sol"]:return load("res://assets/ui/key-items/"+id+".png")

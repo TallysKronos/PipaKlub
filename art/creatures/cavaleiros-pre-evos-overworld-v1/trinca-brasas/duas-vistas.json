@@ -1,0 +1,38 @@
+{ "frames": [
+   {
+    "filename": "trinca-brasas-overworld 0.aseprite",
+    "frame": { "x": 0, "y": 0, "w": 80, "h": 80 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 80, "h": 80 },
+    "sourceSize": { "w": 80, "h": 80 },
+    "duration": 100
+   },
+   {
+    "filename": "trinca-brasas-overworld 1.aseprite",
+    "frame": { "x": 80, "y": 0, "w": 80, "h": 80 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 80, "h": 80 },
+    "sourceSize": { "w": 80, "h": 80 },
+    "duration": 100
+   }
+ ],
+ "meta": {
+  "app": "https://www.aseprite.org/",
+  "version": "1.3.18.6-x64",
+  "image": "duas-vistas.png",
+  "format": "RGBA8888",
+  "size": { "w": 160, "h": 80 },
+  "scale": "1",
+  "frameTags": [
+  ],
+  "layers": [
+   { "name": "frente", "opacity": 255, "blendMode": "normal" },
+   { "name": "costas", "opacity": 255, "blendMode": "normal" }
+  ],
+  "slices": [
+   { "name": "chao", "keys": [{ "frame": 0, "bounds": {"x": 0, "y": 0, "w": 80, "h": 80 }, "pivot": {"x": 40, "y": 66 } }] }
+  ]
+ }
+}

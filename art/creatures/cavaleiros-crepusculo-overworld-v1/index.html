@@ -1,0 +1,183 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Cavaleiros · overworld</title>
+<style>*{box-sizing:border-box}body{margin:0;background:#13212a;color:#f7efda;font:16px system-ui}header{padding:28px 32px;border-bottom:1px solid #50616b}h1{margin:0 0 8px;font-size:27px}p{margin:8px 0;color:#c6d6dc;max-width:900px}nav{display:flex;gap:18px;flex-wrap:wrap;margin-top:20px}button,select,a{color:inherit}button,select{background:#273b47;border:1px solid #788a92;border-radius:5px;padding:8px;font:inherit}main{padding:28px;display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:20px}article{border:1px solid #50616b;background:#1c303c;border-radius:8px;overflow:hidden}h2{font-size:17px;padding:15px 18px;margin:0}.sprite{height:290px;display:flex;align-items:center;justify-content:center;background:#69757b;overflow:auto}.sprite img{width:320px;height:160px;image-rendering:pixelated;flex-shrink:0}.native .sprite img{width:160px;height:80px}.large .sprite img{width:480px;height:240px}.links{padding:12px 18px;display:flex;gap:16px;flex-wrap:wrap;font-size:13px}.meta{padding:0 18px 14px;color:#b9cbd2;font-size:12px}.light .sprite{background:#f0eadd}.dark .sprite{background:#112228}footer{padding:30px}</style>
+<header><h1>Cavaleiros do Crepúsculo · overworld</h1><p>25 personagens · duas vistas diagonais por personagem · células 80 × 80 px. Frente SW à esquerda, costas NW à direita. Alvacordo preserva a folha já aprovada.</p><p>Poses estáticas para avaliação de identidade, câmera e escala. Os dois frames representam direções; não formam um ciclo animado.</p><nav><label>Escala <select id="scale"><option value="native">1× nativa</option><option value="" selected>2×</option><option value="large">3×</option></select></label><label>Fundo <select id="background"><option value="">Cinza</option><option value="light">Claro</option><option value="dark">Escuro</option></select></label><a href="README.md">Notas e limites</a><a href="validacao.json">Verificação técnica</a></nav></header><main id="gallery"></main><footer>Fonte de identidade: concepts locais indicados em elenco.json. Geração assistida + normalização no Aseprite. Fontes editáveis em cada pasta.</footer>
+<script id="roster" type="application/json">[
+  {
+    "id": "anaconda-cavaleiro",
+    "name": "Adulto — cavaleiro do retrato",
+    "art": "art/creatures/anaconda-retrato-family-v1/anaconda-cavaleiro/concept-v1/concept.png",
+    "status": "Aprovado visualmente",
+    "brief": "art/creatures/anaconda-retrato-family-v1/anaconda-cavaleiro/concept-v1/brief.md"
+  },
+  {
+    "id": "bradamara",
+    "name": "Bradamara",
+    "art": "art/creatures/bradamara/concept-v1/concept.png",
+    "status": "Proposto",
+    "brief": "art/creatures/bradamara/concept-v1/brief.md"
+  },
+  {
+    "id": "capibaluarte",
+    "name": "Capibaluarte",
+    "art": "art/creatures/onze-cavaleiros-v1/capibaluarte/concept-v1/concept.png",
+    "status": "Consultar decisão na fonte",
+    "brief": "art/creatures/onze-cavaleiros-v1/capibaluarte/DECISOES.md"
+  },
+  {
+    "id": "caramund",
+    "name": "Caramund (nome proposto)",
+    "art": "art/creatures/caramund/concept-v1/concept.png",
+    "status": "Proposto",
+    "brief": "art/creatures/caramund/concept-v1/brief.md"
+  },
+  {
+    "id": "chaspiral-imperial",
+    "name": "Chaspiral imperial (rótulo)",
+    "art": "art/creatures/onze-cavaleiros-v1/chaspiral-imperial/concept-v1/concept.png",
+    "status": "Aprovado visualmente",
+    "brief": "art/creatures/onze-cavaleiros-v1/chaspiral-imperial/concept-v1/brief.md"
+  },
+  {
+    "id": "cidraco",
+    "name": "Cidraco",
+    "art": "art/creatures/cidraco/concept-v1/concept.png",
+    "status": "Proposto",
+    "brief": "art/creatures/cidraco/concept-v1/brief.md"
+  },
+  {
+    "id": "dobracula",
+    "name": "Dobrácula",
+    "art": "art/creatures/onze-cavaleiros-v1/dobracula/concept-v1/concept.png",
+    "status": "Aprovado visualmente",
+    "brief": "art/creatures/onze-cavaleiros-v1/dobracula/concept-v1/brief.md"
+  },
+  {
+    "id": "vesperalia",
+    "name": "Vesperália",
+    "art": "art/creatures/onze-cavaleiros-v1/vesperalia/concept-v1/concept.png",
+    "status": "Aprovado visualmente",
+    "brief": "art/creatures/onze-cavaleiros-v1/vesperalia/concept-v1/brief.md"
+  },
+  {
+    "id": "gambalhote-adult",
+    "name": "Adulto (nome pendente)",
+    "art": "art/creatures/gambalhote/gambalhote-adult/concept-v2/concept.png",
+    "status": "Aprovado visualmente",
+    "brief": "art/creatures/gambalhote/gambalhote-adult/concept-v2/brief.md"
+  },
+  {
+    "id": "noctiluna",
+    "name": "Adulta — Noctiluna (nome proposto)",
+    "art": "art/creatures/gata-lunar-family-v1/noctiluna/concept-v1/concept.png",
+    "status": "Aprovado visualmente",
+    "brief": "art/creatures/gata-lunar-family-v1/noctiluna/concept-v1/brief.md"
+  },
+  {
+    "id": "geordraco",
+    "name": "Geordraco",
+    "art": "art/creatures/geordraco/concept-v1/concept.png",
+    "status": "Proposto",
+    "brief": "art/creatures/geordraco/concept-v1/brief.md"
+  },
+  {
+    "id": "joanacendra",
+    "name": "Joanacendra",
+    "art": "art/creatures/joanacendra/concept-v1/concept.png",
+    "status": "Proposto",
+    "brief": "art/creatures/joanacendra/concept-v1/brief.md"
+  },
+  {
+    "id": "lacustrel",
+    "name": "Lacustrel",
+    "art": "art/creatures/lacustrel/concept-v1/concept.png",
+    "status": "Proposto",
+    "brief": "art/creatures/lacustrel/concept-v1/brief.md"
+  },
+  {
+    "id": "voto-do-elo",
+    "name": "Voto do Elo",
+    "art": "art/creatures/lobo-cordeiro-family-v1/voto-do-elo/concept-v1/concept.png",
+    "status": "Proposto",
+    "brief": "art/creatures/lobo-cordeiro-family-v1/voto-do-elo/concept-v1/brief.md"
+  },
+  {
+    "id": "alvacordo",
+    "name": "Alvacordo",
+    "art": "art/creatures/alvacordo-family-v1/alvacordo/concept-v4/concept.png",
+    "status": "Aprovado visualmente",
+    "brief": "art/creatures/alvacordo-family-v1/alvacordo/concept-v4/brief.md"
+  },
+  {
+    "id": "rabbitknight",
+    "name": "Rabbitknight",
+    "art": "art/creatures/rabbito-family-v1/rabbitknight/concept-v3/concept.png",
+    "status": "Aprovado visualmente",
+    "brief": "art/creatures/rabbito-family-v1/rabbitknight/concept-v3/brief.md"
+  },
+  {
+    "id": "rabbito-conde-da-ultima-hora",
+    "name": "Conde da Última Hora (proposta)",
+    "art": "art/creatures/rabbito-family-v1/conde-da-ultima-hora/concept-v2/concept.png",
+    "status": "Aprovado visualmente",
+    "brief": "art/creatures/rabbito-family-v1/conde-da-ultima-hora/concept-v2/brief.md"
+  },
+  {
+    "id": "riscarion",
+    "name": "Riscárion",
+    "art": "art/creatures/onze-cavaleiros-v1/riscarion/concept-v1/concept.png",
+    "status": "Aprovado visualmente",
+    "brief": "art/creatures/onze-cavaleiros-v1/riscarion/concept-v1/brief.md"
+  },
+  {
+    "id": "rolandor",
+    "name": "Rolandor",
+    "art": "art/creatures/rolandor/concept-v1/concept.png",
+    "status": "Proposto",
+    "brief": "art/creatures/rolandor/concept-v1/brief.md"
+  },
+  {
+    "id": "tomoeryu",
+    "name": "Tomoeryu",
+    "art": "art/creatures/tomoeryu/concept-v1/concept.png",
+    "status": "Proposto",
+    "brief": "art/creatures/tomoeryu/concept-v1/brief.md"
+  },
+  {
+    "id": "tramadraco",
+    "name": "Tramadraco — cavaleiro (nome proposto)",
+    "art": "art/creatures/tramino-family-v1/tramadraco/concept-v3/concept.png",
+    "status": "Proposto",
+    "brief": "art/creatures/tramino-family-v1/tramadraco/concept-v3/brief.md"
+  },
+  {
+    "id": "tricordio",
+    "name": "Tricórdio",
+    "art": "art/creatures/onze-cavaleiros-v1/tricordio/concept-v4/concept.png",
+    "status": "Aprovado visualmente",
+    "brief": "art/creatures/onze-cavaleiros-v1/tricordio/concept-v4/brief.md"
+  },
+  {
+    "id": "valdrisa",
+    "name": "Valdrisa",
+    "art": "art/creatures/valdrisa/concept-v2/concept.png",
+    "status": "Proposto",
+    "brief": "art/creatures/valdrisa/concept-v2/brief.md"
+  },
+  {
+    "id": "seraf-seda",
+    "name": "Adulta — Seraf Seda (nome proposto)",
+    "art": "art/creatures/viuva-anjo-family-v1/seraf-seda/concept-v1/concept.png",
+    "status": "Aprovado visualmente",
+    "brief": "art/creatures/viuva-anjo-family-v1/seraf-seda/concept-v1/brief.md"
+  },
+  {
+    "id": "yaguarion",
+    "name": "Yaguarion",
+    "art": "art/creatures/onze-cavaleiros-v1/yaguarion/concept-v2/concept.png",
+    "status": "Aprovado visualmente",
+    "brief": "art/creatures/onze-cavaleiros-v1/yaguarion/concept-v2/brief.md"
+  }
+]
+</script>
+<script>const roster=JSON.parse(document.querySelector('#roster').textContent);document.querySelector('#gallery').innerHTML=roster.map(r=>`<article><h2>${r.name}</h2><div class="sprite"><img src="${r.id}/duas-vistas.png" alt="${r.name}: frente e costas" loading="lazy"></div><div class="links"><a href="${r.id}/duas-vistas.png">PNG</a><a href="${r.id}/${r.id}-overworld.aseprite">Aseprite</a><a href="../../../${r.art}">Concept original</a><a href="${r.id}/prompt.txt">Prompt</a></div><div class="meta">${r.id} · 80 × 80 px por vista · pivô proposto (40,66)</div></article>`).join('');const update=()=>{document.body.className=document.querySelector('#scale').value+' '+document.querySelector('#background').value};document.querySelectorAll('select').forEach(s=>s.onchange=update);update();</script></html>
+

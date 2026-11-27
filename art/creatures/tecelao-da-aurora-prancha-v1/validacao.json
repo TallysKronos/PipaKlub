@@ -1,0 +1,294 @@
+{
+  "id": "tecelao-da-aurora",
+  "cell": [
+    112,
+    112
+  ],
+  "anchor": [
+    56,
+    100
+  ],
+  "frame_count": 20,
+  "tag_ranges": {
+    "idle-sw": [
+      1,
+      4
+    ],
+    "idle-nw": [
+      5,
+      8
+    ],
+    "walk-sw": [
+      9,
+      14
+    ],
+    "walk-nw": [
+      15,
+      20
+    ]
+  },
+  "edge_cleanup_pixels": 26,
+  "isolated_opaque_pixels": 0,
+  "frames": [
+    {
+      "action": "idle",
+      "view": "sw",
+      "index": 1,
+      "bounds": [
+        15,
+        19,
+        98,
+        100
+      ],
+      "opaque_colors": 20,
+      "partial_alpha": 0
+    },
+    {
+      "action": "idle",
+      "view": "sw",
+      "index": 2,
+      "bounds": [
+        15,
+        19,
+        98,
+        100
+      ],
+      "opaque_colors": 20,
+      "partial_alpha": 0
+    },
+    {
+      "action": "idle",
+      "view": "sw",
+      "index": 3,
+      "bounds": [
+        15,
+        19,
+        98,
+        100
+      ],
+      "opaque_colors": 20,
+      "partial_alpha": 0
+    },
+    {
+      "action": "idle",
+      "view": "sw",
+      "index": 4,
+      "bounds": [
+        15,
+        19,
+        98,
+        100
+      ],
+      "opaque_colors": 20,
+      "partial_alpha": 0
+    },
+    {
+      "action": "idle",
+      "view": "nw",
+      "index": 1,
+      "bounds": [
+        17,
+        17,
+        96,
+        100
+      ],
+      "opaque_colors": 20,
+      "partial_alpha": 0
+    },
+    {
+      "action": "idle",
+      "view": "nw",
+      "index": 2,
+      "bounds": [
+        17,
+        17,
+        96,
+        100
+      ],
+      "opaque_colors": 20,
+      "partial_alpha": 0
+    },
+    {
+      "action": "idle",
+      "view": "nw",
+      "index": 3,
+      "bounds": [
+        17,
+        17,
+        96,
+        100
+      ],
+      "opaque_colors": 20,
+      "partial_alpha": 0
+    },
+    {
+      "action": "idle",
+      "view": "nw",
+      "index": 4,
+      "bounds": [
+        17,
+        17,
+        96,
+        100
+      ],
+      "opaque_colors": 20,
+      "partial_alpha": 0
+    },
+    {
+      "action": "walk",
+      "view": "sw",
+      "index": 1,
+      "bounds": [
+        13,
+        19,
+        100,
+        100
+      ],
+      "opaque_colors": 20,
+      "partial_alpha": 0
+    },
+    {
+      "action": "walk",
+      "view": "sw",
+      "index": 2,
+      "bounds": [
+        13,
+        23,
+        99,
+        100
+      ],
+      "opaque_colors": 20,
+      "partial_alpha": 0
+    },
+    {
+      "action": "walk",
+      "view": "sw",
+      "index": 3,
+      "bounds": [
+        13,
+        19,
+        99,
+        100
+      ],
+      "opaque_colors": 20,
+      "partial_alpha": 0
+    },
+    {
+      "action": "walk",
+      "view": "sw",
+      "index": 4,
+      "bounds": [
+        17,
+        19,
+        101,
+        100
+      ],
+      "opaque_colors": 20,
+      "partial_alpha": 0
+    },
+    {
+      "action": "walk",
+      "view": "sw",
+      "index": 5,
+      "bounds": [
+        15,
+        19,
+        99,
+        100
+      ],
+      "opaque_colors": 20,
+      "partial_alpha": 0
+    },
+    {
+      "action": "walk",
+      "view": "sw",
+      "index": 6,
+      "bounds": [
+        15,
+        19,
+        98,
+        100
+      ],
+      "opaque_colors": 20,
+      "partial_alpha": 0
+    },
+    {
+      "action": "walk",
+      "view": "nw",
+      "index": 1,
+      "bounds": [
+        16,
+        17,
+        97,
+        100
+      ],
+      "opaque_colors": 20,
+      "partial_alpha": 0
+    },
+    {
+      "action": "walk",
+      "view": "nw",
+      "index": 2,
+      "bounds": [
+        16,
+        23,
+        97,
+        100
+      ],
+      "opaque_colors": 20,
+      "partial_alpha": 0
+    },
+    {
+      "action": "walk",
+      "view": "nw",
+      "index": 3,
+      "bounds": [
+        16,
+        18,
+        97,
+        100
+      ],
+      "opaque_colors": 20,
+      "partial_alpha": 0
+    },
+    {
+      "action": "walk",
+      "view": "nw",
+      "index": 4,
+      "bounds": [
+        17,
+        17,
+        97,
+        100
+      ],
+      "opaque_colors": 20,
+      "partial_alpha": 0
+    },
+    {
+      "action": "walk",
+      "view": "nw",
+      "index": 5,
+      "bounds": [
+        17,
+        17,
+        96,
+        100
+      ],
+      "opaque_colors": 20,
+      "partial_alpha": 0
+    },
+    {
+      "action": "walk",
+      "view": "nw",
+      "index": 6,
+      "bounds": [
+        17,
+        17,
+        95,
+        100
+      ],
+      "opaque_colors": 20,
+      "partial_alpha": 0
+    }
+  ]
+}

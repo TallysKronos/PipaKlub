@@ -114,6 +114,7 @@ func _new_round() -> void:
 		var actor := _fighter(500 + (old.anchor - 500) * .8, old.anchor, old.stats)
 		for key in ["name", "rounds", "slot", "style", "color", "hull"]: actor[key] = old[key]
 		if old.has("level"):actor.level=old.level
+		if old.has("pipeiroDodgeScale"): actor.pipeiroDodgeScale=old.pipeiroDodgeScale
 		actor.merge({"out": actor.hull <= 0, "target": -1, "threatTime": 0.0})
 		actors[index] = actor
 	p = actors[0]

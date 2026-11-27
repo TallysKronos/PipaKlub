@@ -11,6 +11,7 @@ const STUDIO_ART={
 static func build(view)->void:
  for piece:Dictionary in view.model.data.pieces:
   var asset:=str(piece.asset)
+  if (asset.begins_with("centro-") or asset=="feira-banca") and preload("res://scripts/overworld/kronasta_blender.gd").place(view,piece):continue
   if asset.begins_with("centro-") or asset.begins_with("lajes-"):
    var spec:Array=STUDIO_ART.get(asset.get_slice("-",1),[])
    if not spec.is_empty():studio_piece(view,piece,spec)

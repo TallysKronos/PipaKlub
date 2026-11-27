@@ -1,5 +1,9 @@
 # Elenco: DNA conhecido e vagas
 
+Avelino & Pratelim (B), Baltazar & Fardim (C), Tico & Antenim (D) — silhuetas aprovadas pelo dono em 14/11/2026 para lojas distintas. Pranchas em `art/characters/avelino-e-pratelim/concept-v1/`, `art/characters/baltazar-e-fardim/concept-v1/` e `art/characters/tico-e-antenim/concept-v1/`. Nomes, especialidades e cores são propostas em revisão. Frente, costas, expressões e interação com parceiro incluídas.
+
+Seu Damião & Sacolim — proposta de vendedor de itens e parceiro formiga/sacola/pipa em `art/characters/damiao-e-sacolim/concept-v1/`, 14/11/2026. Exploração de quatro silhuetas e duas paletas. Direção A escolhida pelo agente. Nomes, idade e designs em revisão pelo dono.
+
 Fonte: `documentation/historia/BIBLIA-DA-HISTORIA.md` (seção 3 e decisões de 29/10/2026). Antes de
 desenhar alguém que já existe, procure a arte atual em `art/` (ex.: `professor-identity-v3`,
 `tyler-saber-manga-v2`, `pipa-tv-competidores-v4`, `pipa-tv-locutor-v4`, `characters/nina-overworld-v2`)

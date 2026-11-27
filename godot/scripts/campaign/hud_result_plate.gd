@@ -1,7 +1,9 @@
 extends PanelContainer
 ## Quiet cut-paper inset. Decoration remains independent of container measurements.
 const Ink=preload("res://scripts/campaign/battle_ink.gd")
+const BattleSkin=preload("res://scripts/campaign/battle_hud_skin.gd")
 var accent:Color=Ink.Hud.CYAN
+var battle_theme := false
 func _ready() -> void:
 	set_meta("recorte_decorated",true)
 	theme_type_variation="RecorteEmptyPanel"
@@ -15,6 +17,9 @@ func _ready() -> void:
 	resized.connect(queue_redraw)
 func _draw() -> void:
 	var rect:=Rect2(Vector2.ZERO,size)
+	if battle_theme:
+		BattleSkin.panel(self,rect,accent)
+		return
 	Ink.plate(self,rect,Ink.Hud.SURFACE,Ink.Hud.INK,12)
 	var edge:=Ink.shape(rect,12)
 	draw_line(edge[0]+Vector2(3,2),edge[1]-Vector2(4,-2),accent,3,true)

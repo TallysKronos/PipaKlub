@@ -1,0 +1,61 @@
+{
+  "id": "tecelao-da-aurora",
+  "cell": [
+    112,
+    112
+  ],
+  "anchor": [
+    56,
+    100
+  ],
+  "views": [
+    "sw",
+    "nw"
+  ],
+  "source": "art/creatures/soulmonsters-overworld-v2/tecelao-da-aurora/duas-vistas.png",
+  "static": "duas-vistas.png",
+  "source_sheet": "gerado-walk.png",
+  "source_correction": "gerado-correcao-e-repouso.png",
+  "editable": "tecelao-da-aurora-prancha.aseprite",
+  "method": "ImageGen canonical paired sheets, native Aseprite palette/alpha/placement and local pixel corrections",
+  "runtime_replaced": true,
+  "status": "integrado localmente; animações e percurso verificados no Godot",
+  "animations": {
+    "idle": {
+      "image": "idle.png",
+      "frames": 4,
+      "durations_ms": [
+        400,
+        150,
+        400,
+        150
+      ],
+      "loop": true,
+      "rows": [
+        "sw",
+        "nw"
+      ]
+    },
+    "walk": {
+      "image": "walk.png",
+      "frames": 6,
+      "durations_ms": [
+        140,
+        100,
+        120,
+        140,
+        100,
+        120
+      ],
+      "loop": true,
+      "rows": [
+        "sw",
+        "nw"
+      ]
+    }
+  },
+  "review_score": 7,
+  "blocking_findings": [],
+  "canonical_reference": "art/creatures/rabbito-family-v1/tecelao-da-aurora/concept-v2/concept.png",
+  "review_verdict": "C preferido ao A, 7/10, sem bloqueante residual no alvo da limpeza; revisÃ£o independente animation_pixel_critic."
+}

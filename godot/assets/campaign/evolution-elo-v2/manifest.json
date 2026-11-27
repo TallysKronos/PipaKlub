@@ -1,0 +1,95 @@
+{
+  "cell": [
+    192,
+    192
+  ],
+  "anchor": [
+    96,
+    165
+  ],
+  "stage_origin": [
+    96,
+    5
+  ],
+  "frame_ms": 100,
+  "frames": 16,
+  "layers": [
+    "plataforma",
+    "coluna",
+    "elos",
+    "ovo"
+  ],
+  "tags": {
+    "formacao": [
+      0,
+      3
+    ],
+    "ovo": [
+      4,
+      7
+    ],
+    "fissuras": [
+      8,
+      11
+    ],
+    "quebra": [
+      12,
+      15
+    ]
+  },
+  "validation": [
+    {
+      "asset": "plataforma",
+      "size": [
+        3072,
+        192
+      ],
+      "frames": 16,
+      "binary_alpha": true,
+      "sha256": "25133d796b7c49a1778ba5fc17994390c9a572aca57a71ac732998f3c1c42d25"
+    },
+    {
+      "asset": "coluna",
+      "size": [
+        3072,
+        192
+      ],
+      "frames": 16,
+      "binary_alpha": true,
+      "sha256": "127efe02abeb1481779c1a8d45ab0029ef44c818ce7990d6ca8ad26bc95a41d2"
+    },
+    {
+      "asset": "elos",
+      "size": [
+        3072,
+        192
+      ],
+      "frames": 16,
+      "binary_alpha": true,
+      "sha256": "b7c4f427ba266a2c62ba67f74b2feee388317b3a79bced658d89d2e385d40bd9"
+    },
+    {
+      "asset": "ovo",
+      "size": [
+        3072,
+        192
+      ],
+      "frames": 16,
+      "binary_alpha": true,
+      "sha256": "9bb387b0866084f2866b806d18dd574ea471e5cc4af202ea5e51094ac903c998"
+    }
+  ],
+  "source": "elo-evolucao.aseprite",
+  "source_layers": [
+    "plataforma",
+    "coluna",
+    "aura-ovo",
+    "elos",
+    "ovo"
+  ],
+  "ovo_export_layers": [
+    "aura-ovo",
+    "ovo"
+  ],
+  "egg_revision": "luminous-shell-v3"
+}

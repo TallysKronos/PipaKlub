@@ -1,7 +1,7 @@
 extends SceneTree
 ## Planícies de Kronasta e Gruta do Moinho como região jogável (11/11/2026): abre depois do
 ## Lacertubo, criaturas selvagens próprias, as missões do Seu Bento e da Iara e o guardião
-## Estratonte no Lago Subterrâneo.
+## Juramentauro no Lago Subterrâneo.
 const CP = preload("res://scripts/campaign/park_checkpoint.gd")
 const Atlas = preload("res://scripts/campaign/kronasta_atlas.gd")
 const Story = preload("res://scripts/campaign/planicie_story.gd")
@@ -53,7 +53,7 @@ func run() -> void:
 	check("vertim" in cave and "ossito" in cave, "gruta com espécies próprias " + str(cave))
 	check(Wild.table("caverna-mural-a") == Wild.data().padrao, "Caverna do Mural sem mudança")
 	var content: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://assets/campaign/content.json"))
-	for id in plains + cave + ["estratonte"]:
+	for id in plains + cave + ["juramentauro"]:
 		check(content.combat.has(id) and ResourceLoader.exists("res://assets/campaign/" + content.combat[id].image), id + ": arte de batalha")
 	check(Wild.level_band("planicie-a") == Vector2i(10, 12) and Wild.level_band("caverna-c") == Vector2i(14, 16), "níveis 10–16")
 	# Abre depois do Lacertubo (fora do modo QA).
@@ -136,14 +136,14 @@ func run() -> void:
 
 	# Guardião: só perto dele, a vitória dá a rabiola e o remove do lago.
 	var boss := event_with("caverna-c", "acao", "grutaBoss")
-	check(not boss.is_empty(), "Estratonte no lago")
+	check(not boss.is_empty(), "Juramentauro no lago")
 	go("caverna-c", CP.spawn("caverna-c"))
 	check(encounters.start_gruta_boss(CP.spawn("caverna-c")).status == "wrong_step", "longe do guardião não começa")
 	var near := beside("caverna-c", boss)
 	go("caverna-c", near)
-	check(encounters.start_gruta_boss(near).status == "ok", "duelo com o Estratonte começa")
+	check(encounters.start_gruta_boss(near).status == "ok", "duelo com o Juramentauro começa")
 	enc = session.snapshot().player.get("encounter", {})
-	check(enc.get("kind", "") == "gruta-boss" and enc.state.enemyModelId == "estratonte" and int(enc.state.enemyLevel) == Encounters.GRUTA_GUARDIAN_LEVEL, "Estratonte Nv.18")
+	check(enc.get("kind", "") == "gruta-boss" and enc.state.enemyModelId == "juramentauro" and int(enc.state.enemyLevel) == Encounters.GRUTA_GUARDIAN_LEVEL, "Juramentauro Nv.18")
 	var won := Model.new()
 	won.restore(enc.state)
 	won.outcome = "won"
@@ -152,8 +152,22 @@ func run() -> void:
 	session.checkpoint({"kind": "encounter"}, p)
 	check(encounters.settle().status == "ok", "vitória grava")
 	after = session.snapshot().player
-	check(after.flags.get("grutaEstratonteVencido", false) and int(after.inventory.get("rabiola-estratonte", 0)) == 1, "rabiola do Estratonte")
+	check(after.flags.get("grutaEstratonteVencido", false) and int(after.inventory.get("rabiola-juramentauro", 0)) == 1, "rabiola do Juramentauro")
 	check(not CP.allowed(boss, after, "caverna-c"), "guardião sai do lago")
+	check(Story.objective(after, "planicie-c").contains("Freyalince"), "círculo ainda ativo")
+	var circle := event_with("planicie-c", "acao", "planicieBoss")
+	near = beside("planicie-c", circle)
+	go("planicie-c", near)
+	check(encounters.start_guardian("planicie-boss", near).status == "ok", "duelo no círculo")
+	p = session.snapshot().player
+	won.restore(p.encounter.state)
+	check(won.enemy_model_id == "freyalince", "Freyalince no círculo")
+	won.outcome = "won"
+	p.encounter.state = won.snapshot()
+	session.checkpoint({"kind":"encounter"}, p)
+	check(encounters.settle().status == "ok", "vitória no círculo grava")
+	after = session.snapshot().player
+	check(after.inventory.get("rabiola-freyalince", 0) == 1 and not CP.allowed(circle, after, "planicie-c"), "círculo concluído")
 	check(Story.objective(after, "caverna-c").contains("paz"), "região concluída")
 	print("planicie_story_checks: ", "OK" if failures == 0 else str(failures) + " falhas")
 	quit(1 if failures else 0)

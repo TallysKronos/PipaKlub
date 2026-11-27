@@ -1,0 +1,278 @@
+{
+  "prompt": [
+    20,
+    "4124e6f9-3bb3-43c8-97d3-1f16d3858259",
+    {
+      "1": {
+        "class_type": "UNETLoader",
+        "inputs": {
+          "unet_name": "minimax_h3_ref2va_pruned_int8_convrot.safetensors",
+          "weight_dtype": "default"
+        }
+      },
+      "2": {
+        "class_type": "CLIPLoader",
+        "inputs": {
+          "clip_name": "qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors",
+          "type": "minimax",
+          "device": "default"
+        }
+      },
+      "3": {
+        "class_type": "VAELoader",
+        "inputs": {
+          "vae_name": "minimax_h3_video_vae_int8_convrot.safetensors"
+        }
+      },
+      "4": {
+        "class_type": "VAELoader",
+        "inputs": {
+          "vae_name": "minimax_h3_audio_vae_fp32.safetensors"
+        }
+      },
+      "5": {
+        "class_type": "LoadImage",
+        "inputs": {
+          "image": "retalho-masked-v1-01-chegada.png"
+        }
+      },
+      "7": {
+        "class_type": "LoadImage",
+        "inputs": {
+          "image": "retalho-masked-v1-01-chegada.png"
+        }
+      },
+      "8": {
+        "class_type": "MiniMaxH3ReferenceToVideo",
+        "inputs": {
+          "clip": [
+            "2",
+            0
+          ],
+          "vae": [
+            "3",
+            0
+          ],
+          "audio_vae": [
+            "4",
+            0
+          ],
+          "prompt": "Original Soulmonsters BASIC OLD HAND-DRAWN 2D ANIME film. Clean dark ink, solid flat colors and ONE hard cel shadow; graphic broad forest foliage and grounded characters. No texture, gradients, realistic fur, 3D, pixel art, text, captions, subtitles or HUD. Actual physical acting, not scaling a still. Daylight in the raised grassy clearing of Bosque D: dense green trees, ochre earth bank and connected dirt ramp; NO water, buildings or new ruins. Kael is the slim young boy with upswept navy hair, brown eyes, blue jacket with WHITE sleeve stripes, black shirt, gray trousers with black thigh strap, dark boots, turquoise headphones around neck. Retalho is the MASKED FIERCE HUNCHED original approved C design: head LOW ahead of high rounded shoulders, bent torso, narrow waist, TWO long claw arms and TWO flexed digitigrade legs, cream/ochre/plum folded living paper, physical angular eggplant mask over narrow fox face, AMBER eyes, two tall asymmetrical triangular bamboo sail EARS with brown knots, forearm diamond sails, sparse CORAL scar marks, full cream/plum/ochre/teal rabiola FAN tied to large brown hip knot. Keep bipedal anatomy and hunched silhouette throughout, NEVER change to upright original form. NO violet eyes, black control cords, forced evolution or magical possession scene. Retalho is wild, no leash connecting her to Kael. Do not reveal Heleana, offer adoption or finish the battle. No dialogue/music; forest wind, steps, paper rustle, tense animal growl. No extra people or creatures. <Picture 1> and <Picture 2> are the SAME opening ground-level Kael boot tracking shot, not two characters. Five seconds, continuous low tracking camera. Kael takes TWO measured natural steps on dirt toward UPPER RIGHT: each boot lifts, swings and plants separately, gray trousers and long blue coat tails move with stride. Camera tracks beside him, grass blades and dry leaf shift from his footsteps. By second 3 he hears a sharp rustle from RIGHT, abruptly stops mid-stride and plants both boots; coat tails continue then settle. A few leaves tumble from bushes ahead, sunlight shadow flickers over path. Hold briefly on stopped grounded feet to motivate HARD CUT to threat. Do not reveal monster or Kael face in this crop. Footfalls, leaf rustle and sudden twig snap, no speech.",
+          "width": 864,
+          "height": 480,
+          "length": 124,
+          "ref_image_size": "match",
+          "ref_images.ref_image_0": [
+            "5",
+            0
+          ],
+          "ref_images.ref_image_1": [
+            "7",
+            0
+          ]
+        }
+      },
+      "9": {
+        "class_type": "MiniMaxH3AddGuide",
+        "inputs": {
+          "positive": [
+            "8",
+            0
+          ],
+          "latent": [
+            "8",
+            1
+          ],
+          "vae": [
+            "3",
+            0
+          ],
+          "image": [
+            "5",
+            0
+          ],
+          "frame_idx": 0
+        }
+      },
+      "10": {
+        "class_type": "BasicGuider",
+        "inputs": {
+          "model": [
+            "1",
+            0
+          ],
+          "conditioning": [
+            "9",
+            0
+          ]
+        }
+      },
+      "11": {
+        "class_type": "RandomNoise",
+        "inputs": {
+          "noise_seed": 2112026100
+        }
+      },
+      "12": {
+        "class_type": "KSamplerSelect",
+        "inputs": {
+          "sampler_name": "res_multistep"
+        }
+      },
+      "13": {
+        "class_type": "BasicScheduler",
+        "inputs": {
+          "model": [
+            "1",
+            0
+          ],
+          "scheduler": "beta",
+          "steps": 20,
+          "denoise": 1.0
+        }
+      },
+      "14": {
+        "class_type": "SamplerCustomAdvanced",
+        "inputs": {
+          "noise": [
+            "11",
+            0
+          ],
+          "guider": [
+            "10",
+            0
+          ],
+          "sampler": [
+            "12",
+            0
+          ],
+          "sigmas": [
+            "13",
+            0
+          ],
+          "latent_image": [
+            "8",
+            1
+          ]
+        }
+      },
+      "15": {
+        "class_type": "VAEDecode",
+        "inputs": {
+          "samples": [
+            "14",
+            0
+          ],
+          "vae": [
+            "3",
+            0
+          ]
+        }
+      },
+      "16": {
+        "class_type": "VAEDecodeAudio",
+        "inputs": {
+          "samples": [
+            "14",
+            0
+          ],
+          "vae": [
+            "4",
+            0
+          ]
+        }
+      },
+      "17": {
+        "class_type": "CreateVideo",
+        "inputs": {
+          "images": [
+            "15",
+            0
+          ],
+          "audio": [
+            "16",
+            0
+          ],
+          "fps": 24.0
+        }
+      },
+      "18": {
+        "class_type": "SaveVideo",
+        "inputs": {
+          "video": [
+            "17",
+            0
+          ],
+          "filename_prefix": "SoulmonstersRetalho/01-trilha",
+          "format": "auto",
+          "format.codec": "auto",
+          "codec": "auto"
+        }
+      }
+    },
+    {
+      "client_id": "retalho-cinematic-v1",
+      "create_time": 1793670236553
+    },
+    [
+      "18"
+    ]
+  ],
+  "outputs": {
+    "18": {
+      "images": [
+        {
+          "filename": "01-trilha_00001_.mp4",
+          "subfolder": "SoulmonstersRetalho",
+          "type": "output"
+        }
+      ],
+      "animated": [
+        true
+      ]
+    }
+  },
+  "status": {
+    "status_str": "success",
+    "completed": true,
+    "messages": [
+      [
+        "execution_start",
+        {
+          "prompt_id": "4124e6f9-3bb3-43c8-97d3-1f16d3858259",
+          "timestamp": 1793670236555
+        }
+      ],
+      [
+        "execution_cached",
+        {
+          "nodes": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "12",
+            "13"
+          ],
+          "prompt_id": "4124e6f9-3bb3-43c8-97d3-1f16d3858259",
+          "timestamp": 1793670237095
+        }
+      ],
+      [
+        "execution_success",
+        {
+          "prompt_id": "4124e6f9-3bb3-43c8-97d3-1f16d3858259",
+          "timestamp": 1793670510376
+        }
+      ]
+    ]
+  },
+  "meta": {
+    "18": {
+      "node_id": "18",
+      "display_node": "18",
+      "parent_node": null,
+      "real_node_id": "18"
+    }
+  }
+}

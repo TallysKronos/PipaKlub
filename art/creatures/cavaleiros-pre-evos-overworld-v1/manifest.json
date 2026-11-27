@@ -1,0 +1,1043 @@
+{
+  "version": 1,
+  "status": "concluido",
+  "validation": {
+    "sheets": 51,
+    "views": 102,
+    "editableSources": 51,
+    "report": "validacao.json",
+    "visualReview": "revisao.md"
+  },
+  "cell": {
+    "width": 80,
+    "height": 80
+  },
+  "sheet": {
+    "width": 160,
+    "height": 80
+  },
+  "animations": [],
+  "filter": "nearest",
+  "characters": [
+    {
+      "id": "anaconda-baby",
+      "name": "Bebê",
+      "family": "anaconda-retrato",
+      "stage": "Bebê",
+      "identity": "art/creatures/anaconda-retrato-family-v1/anaconda-baby/concept-v1/concept.png",
+      "identityStatus": "Aprovado visualmente",
+      "sheet": "anaconda-baby/duas-vistas.png",
+      "source": "anaconda-baby/anaconda-baby-overworld.aseprite",
+      "views": [
+        "sw",
+        "nw"
+      ],
+      "pivot": {
+        "x": 40,
+        "y": 66
+      },
+      "reuse": false,
+      "targetHeight": 28
+    },
+    {
+      "id": "anaconda-child",
+      "name": "Criança",
+      "family": "anaconda-retrato",
+      "stage": "Criança",
+      "identity": "art/creatures/anaconda-retrato-family-v1/anaconda-child/concept-v1/concept.png",
+      "identityStatus": "Aprovado visualmente",
+      "sheet": "anaconda-child/duas-vistas.png",
+      "source": "anaconda-child/anaconda-child-overworld.aseprite",
+      "views": [
+        "sw",
+        "nw"
+      ],
+      "pivot": {
+        "x": 40,
+        "y": 66
+      },
+      "reuse": false,
+      "targetHeight": 42
+    },
+    {
+      "id": "anaconda-young",
+      "name": "Jovem",
+      "family": "anaconda-retrato",
+      "stage": "Jovem",
+      "identity": "art/creatures/anaconda-retrato-family-v1/anaconda-young/concept-v1/concept.png",
+      "identityStatus": "Aprovado visualmente",
+      "sheet": "anaconda-young/duas-vistas.png",
+      "source": "anaconda-young/anaconda-young-overworld.aseprite",
+      "views": [
+        "sw",
+        "nw"
+      ],
+      "pivot": {
+        "x": 40,
+        "y": 66
+      },
+      "reuse": false,
+      "targetHeight": 54
+    },
+    {
+      "id": "gotim",
+      "name": "Gotim",
+      "family": "capivara-boia",
+      "stage": "Bebê",
+      "identity": "art/creatures/capivara-boia-family-v1/gotim/concept-v4/concept.png",
+      "identityStatus": "Proposto",
+      "sheet": "gotim/duas-vistas.png",
+      "source": "gotim/gotim-overworld.aseprite",
+      "views": [
+        "sw",
+        "nw"
+      ],
+      "pivot": {
+        "x": 40,
+        "y": 66
+      },
+      "reuse": false,
+      "targetHeight": 28
+    },
+    {
+      "id": "capivara-boia",
+      "name": "Capiboia",
+      "family": "capivara-boia",
+      "stage": "Criança",
+      "identity": "art/creatures/capivara-boia/child-manga-v3/concept.png",
+      "identityStatus": "Proposto",
+      "sheet": "capivara-boia/duas-vistas.png",
+      "source": "capivara-boia/capivara-boia-overworld.aseprite",
+      "views": [
+        "sw",
+        "nw"
+      ],
+      "pivot": {
+        "x": 40,
+        "y": 66
+      },
+      "reuse": false,
+      "targetHeight": 42
+    },
+    {
+      "id": "remansa",
+      "name": "Remansa",
+      "family": "capivara-boia",
+      "stage": "Jovem",
+      "identity": "art/creatures/capivara-boia-family-v1/remansa/concept-v1/concept.png",
+      "identityStatus": "Proposto",
+      "sheet": "remansa/duas-vistas.png",
+      "source": "remansa/remansa-overworld.aseprite",
+      "views": [
+        "sw",
+        "nw"
+      ],
+      "pivot": {
+        "x": 40,
+        "y": 66
+      },
+      "reuse": false,
+      "targetHeight": 54
+    },
+    {
+      "id": "capiboia-contensor",
+      "name": "B — Contensor de correnteza",
+      "family": "capivara-boia",
+      "stage": "Jovem",
+      "identity": "art/creatures/capivara-boia-family-v1/teste-jovem-benchmark-v1/b-quebra-corrente/concept.png",
+      "identityStatus": "Aprovado visualmente",
+      "sheet": "capiboia-contensor/duas-vistas.png",
+      "source": "capiboia-contensor/capiboia-contensor-overworld.aseprite",
+      "views": [
+        "sw",
+        "nw"
+      ],
+      "pivot": {
+        "x": 40,
+        "y": 66
+      },
+      "reuse": false,
+      "targetHeight": 54
+    },
+    {
+      "id": "capiboia-condutor",
+      "name": "C — Condutor de canais",
+      "family": "capivara-boia",
+      "stage": "Jovem",
+      "identity": "art/creatures/capivara-boia-family-v1/teste-jovem-benchmark-v1/c-condutor/concept.png",
+      "identityStatus": "Aprovado visualmente",
+      "sheet": "capiboia-condutor/duas-vistas.png",
+      "source": "capiboia-condutor/capiboia-condutor-overworld.aseprite",
+      "views": [
+        "sw",
+        "nw"
+      ],
+      "pivot": {
+        "x": 40,
+        "y": 66
+      },
+      "reuse": false,
+      "targetHeight": 54
+    },
+    {
+      "id": "caramund-baby",
+      "name": "Bebê (nome pendente)",
+      "family": "caramund",
+      "stage": "Bebê",
+      "identity": "art/creatures/caramund/caramund-baby/concept-v1/concept.png",
+      "identityStatus": "Proposto",
+      "sheet": "caramund-baby/duas-vistas.png",
+      "source": "caramund-baby/caramund-baby-overworld.aseprite",
+      "views": [
+        "sw",
+        "nw"
+      ],
+      "pivot": {
+        "x": 40,
+        "y": 66
+      },
+      "reuse": false,
+      "targetHeight": 28
+    },
+    {
+      "id": "caramund-child",
+      "name": "Criança (nome pendente)",
+      "family": "caramund",
+      "stage": "Criança",
+      "identity": "art/creatures/caramund/caramund-child/concept-v1/concept.png",
+      "identityStatus": "Proposto",
+      "sheet": "caramund-child/duas-vistas.png",
+      "source": "caramund-child/caramund-child-overworld.aseprite",
+      "views": [
+        "sw",
+        "nw"
+      ],
+      "pivot": {
+        "x": 40,
+        "y": 66
+      },
+      "reuse": false,
+      "targetHeight": 42
+    },
+    {
+      "id": "caramund-young",
+      "name": "Jovem (nome pendente)",
+      "family": "caramund",
+      "stage": "Jovem",
+      "identity": "art/creatures/caramund/caramund-young/concept-v1/concept.png",
+      "identityStatus": "Proposto",
+      "sheet": "caramund-young/duas-vistas.png",
+      "source": "caramund-young/caramund-young-overworld.aseprite",
+      "views": [
+        "sw",
+        "nw"
+      ],
+      "pivot": {
+        "x": 40,
+        "y": 66
+      },
+      "reuse": false,
+      "targetHeight": 54
+    },
+    {
+      "id": "infusim",
+      "name": "Infusim (nome proposto)",
+      "family": "chaspiral",
+      "stage": "Bebê",
+      "identity": "art/creatures/chaspiral-family-v1/infusim/concept-v1/concept.png",
+      "identityStatus": "Proposto",
+      "sheet": "infusim/duas-vistas.png",
+      "source": "infusim/infusim-overworld.aseprite",
+      "views": [
+        "sw",
+        "nw"
+      ],
+      "pivot": {
+        "x": 40,
+        "y": 66
+      },
+      "reuse": false,
+      "targetHeight": 28
+    },
+    {
+      "id": "chaspiral",
+      "name": "Chaspiral",
+      "family": "chaspiral",
+      "stage": "Criança (posição proposta)",
+      "identity": "art/soulgen/keys/chaspiral/color-rig-v2/preview.png",
+      "identityStatus": "Aprovado visualmente",
+      "sheet": "chaspiral/duas-vistas.png",
+      "source": "chaspiral/chaspiral-overworld.aseprite",
+      "views": [
+        "sw",
+        "nw"
+      ],
+      "pivot": {
+        "x": 40,
+        "y": 66
+      },
+      "reuse": false,
+      "targetHeight": 42
+    },
+    {
+      "id": "chavalsa",
+      "name": "Chavalsa (nome proposto)",
+      "family": "chaspiral",
+      "stage": "Jovem",
+      "identity": "art/creatures/chaspiral-family-v1/chavalsa/concept-v1/concept.png",
+      "identityStatus": "Proposto",
+      "sheet": "chavalsa/duas-vistas.png",
+      "source": "chavalsa/chavalsa-overworld.aseprite",
+      "views": [
+        "frente-quase-frontal",
+        "nw"
+      ],
+      "pivot": {
+        "x": 40,
+        "y": 66
+      },
+      "reuse": false,
+      "targetHeight": 54
+    },
+    {
+      "id": "dobrinco",
+      "name": "Dobrinco",
+      "family": "doberman-c",
+      "stage": "Bebê",
+      "identity": "art/creatures/doberman-family-v1/dobrinco/concept-v1/concept.png",
+      "identityStatus": "Proposto",
+      "sheet": "dobrinco/duas-vistas.png",
+      "source": "dobrinco/dobrinco-overworld.aseprite",
+      "views": [
+        "sw",
+        "nw"
+      ],
+      "pivot": {
+        "x": 40,
+        "y": 66
+      },
+      "reuse": false,
+      "targetHeight": 28
+    },
+    {
+      "id": "dobrim",
+      "name": "Dobrim",
+      "family": "doberman-c",
+      "stage": "Criança",
+      "identity": "art/creatures/doberman-family-v1/dobrim/concept-v1/concept.png",
+      "identityStatus": "Proposto",
+      "sheet": "dobrim/duas-vistas.png",
+      "source": "dobrim/dobrim-overworld.aseprite",
+      "views": [
+        "sw",
+        "nw"
+      ],
+      "pivot": {
+        "x": 40,
+        "y": 66
+      },
+      "reuse": false,
+      "targetHeight": 42
+    },
+    {
+      "id": "doberman-c",
+      "name": "Dóber",
+      "family": "doberman-c",
+      "stage": "Jovem",
+      "identity": "art/soulgen/keys/doberman-c/refined-rig-v3/preview.png",
+      "identityStatus": "Aprovado visualmente",
+      "sheet": "doberman-c/duas-vistas.png",
+      "source": "doberman-c/doberman-c-overworld.aseprite",
+      "views": [
+        "sw",
+        "costas-obliquas-perfil"
+      ],
+      "pivot": {
+        "x": 40,
+        "y": 66
+      },
+      "reuse": false,
+      "targetHeight": 54
+    },
+    {
+      "id": "sussurim",
+      "name": "Sussurim",
+      "family": "flautrevo",
+      "stage": "Bebê",
+      "identity": "art/creatures/flautrevo-family-v1/sussurim/concept-v2/concept.png",
+      "identityStatus": "Proposto",
+      "sheet": "sussurim/duas-vistas.png",
+      "source": "sussurim/sussurim-overworld.aseprite",
+      "views": [
+        "sw",
+        "nw"
+      ],
+      "pivot": {
+        "x": 40,
+        "y": 66
+      },
+      "reuse": false,
+      "targetHeight": 28
+    },
+    {
+      "id": "flautrevo",
+      "name": "Flautrevo",
+      "family": "flautrevo",
+      "stage": "Criança existente",
+      "identity": "art/soulgen/keys/flautrevo/color-rig-v2/preview.png",
+      "identityStatus": "Aprovado visualmente",
+      "sheet": "flautrevo/duas-vistas.png",
+      "source": "flautrevo/flautrevo-overworld.aseprite",
+      "views": [
+        "sw",
+        "nw"
+      ],
+      "pivot": {
+        "x": 40,
+        "y": 66
+      },
+      "reuse": false,
+      "targetHeight": 42
+    },
+    {
+      "id": "vesperina",
+      "name": "Vesperina",
+      "family": "flautrevo",
+      "stage": "Jovem arauto",
+      "identity": "art/creatures/flautrevo-family-v1/vesperina/concept-v1/concept.png",
+      "identityStatus": "Proposto",
+      "sheet": "vesperina/duas-vistas.png",
+      "source": "vesperina/vesperina-overworld.aseprite",
+      "views": [
+        "sw",
+        "nw"
+      ],
+      "pivot": {
+        "x": 40,
+        "y": 66
+      },
+      "reuse": false,
+      "targetHeight": 54
+    },
+    {
+      "id": "gambalhote-baby",
+      "name": "Bebê (nome pendente)",
+      "family": "gambalhote",
+      "stage": "Bebê",
+      "identity": "art/creatures/gambalhote/gambalhote-baby/concept-v1/concept.png",
+      "identityStatus": "Aprovado visualmente",
+      "sheet": "gambalhote-baby/duas-vistas.png",
+      "source": "gambalhote-baby/gambalhote-baby-overworld.aseprite",
+      "views": [
+        "se",
+        "nw"
+      ],
+      "pivot": {
+        "x": 40,
+        "y": 66
+      },
+      "reuse": true,
+      "targetHeight": 28
+    },
+    {
+      "id": "gambalhote",
+      "name": "Gambalhote (nome proposto)",
+      "family": "gambalhote",
+      "stage": "Criança",
+      "identity": "art/creatures/gambalhote/concept-v1/concept.png",
+      "identityStatus": "Aprovado visualmente",
+      "sheet": "gambalhote/duas-vistas.png",
+      "source": "gambalhote/gambalhote-overworld.aseprite",
+      "views": [
+        "sw",
+        "nw"
+      ],
+      "pivot": {
+        "x": 40,
+        "y": 66
+      },
+      "reuse": true,
+      "targetHeight": 42
+    },
+    {
+      "id": "gambalhote-young",
+      "name": "Jovem (nome pendente)",
+      "family": "gambalhote",
+      "stage": "Jovem",
+      "identity": "art/creatures/gambalhote/gambalhote-young/concept-v1/concept.png",
+      "identityStatus": "Aprovado visualmente",
+      "sheet": "gambalhote-young/duas-vistas.png",
+      "source": "gambalhote-young/gambalhote-young-overworld.aseprite",
+      "views": [
+        "sw",
+        "nw"
+      ],
+      "pivot": {
+        "x": 40,
+        "y": 66
+      },
+      "reuse": true,
+      "targetHeight": 54
+    },
+    {
+      "id": "gata-lunar-baby",
+      "name": "Bebê",
+      "family": "gata-lunar",
+      "stage": "Bebê",
+      "identity": "art/creatures/gata-lunar-family-v1/gata-lunar-baby/concept-v1/concept.png",
+      "identityStatus": "Aprovado visualmente",
+      "sheet": "gata-lunar-baby/duas-vistas.png",
+      "source": "gata-lunar-baby/gata-lunar-baby-overworld.aseprite",
+      "views": [
+        "sw",
+        "nw"
+      ],
+      "pivot": {
+        "x": 40,
+        "y": 66
+      },
+      "reuse": false,
+      "targetHeight": 28
+    },
+    {
+      "id": "gata-lunar-child",
+      "name": "Criança",
+      "family": "gata-lunar",
+      "stage": "Criança",
+      "identity": "art/creatures/gata-lunar-family-v1/gata-lunar-child/concept-v1/concept.png",
+      "identityStatus": "Aprovado visualmente",
+      "sheet": "gata-lunar-child/duas-vistas.png",
+      "source": "gata-lunar-child/gata-lunar-child-overworld.aseprite",
+      "views": [
+        "sw",
+        "nw"
+      ],
+      "pivot": {
+        "x": 40,
+        "y": 66
+      },
+      "reuse": false,
+      "targetHeight": 42
+    },
+    {
+      "id": "gata-lunar-young",
+      "name": "Jovem",
+      "family": "gata-lunar",
+      "stage": "Jovem",
+      "identity": "art/creatures/gata-lunar-family-v1/gata-lunar-young/concept-v1/concept.png",
+      "identityStatus": "Aprovado visualmente",
+      "sheet": "gata-lunar-young/duas-vistas.png",
+      "source": "gata-lunar-young/gata-lunar-young-overworld.aseprite",
+      "views": [
+        "sw",
+        "nw"
+      ],
+      "pivot": {
+        "x": 40,
+        "y": 66
+      },
+      "reuse": false,
+      "targetHeight": 54
+    },
+    {
+      "id": "lanzinho",
+      "name": "Lãzinho",
+      "family": "lobo-cordeiro",
+      "stage": "Bebê",
+      "identity": "art/creatures/lobo-cordeiro-family-v1/lanzinho/concept-v1/concept.png",
+      "identityStatus": "Proposto",
+      "sheet": "lanzinho/duas-vistas.png",
+      "source": "lanzinho/lanzinho-overworld.aseprite",
+      "views": [
+        "sw",
+        "nw"
+      ],
+      "pivot": {
+        "x": 40,
+        "y": 66
+      },
+      "reuse": false,
+      "targetHeight": 28
+    },
+    {
+      "id": "lobo-cordeiro",
+      "name": "Lobo em pele de cordeiro",
+      "family": "lobo-cordeiro",
+      "stage": "Base · criança no estudo",
+      "identity": "art/soulgen/keys/lobo-cordeiro/concept-v1/lobo-cordeiro.png",
+      "identityStatus": "Aprovado visualmente",
+      "sheet": "lobo-cordeiro/duas-vistas.png",
+      "source": "lobo-cordeiro/lobo-cordeiro-overworld.aseprite",
+      "views": [
+        "se",
+        "nw"
+      ],
+      "pivot": {
+        "x": 40,
+        "y": 66
+      },
+      "reuse": false,
+      "targetHeight": 42
+    },
+    {
+      "id": "fiafalso",
+      "name": "Fiafalso",
+      "family": "lobo-cordeiro",
+      "stage": "Jovem",
+      "identity": "art/creatures/lobo-cordeiro-family-v1/fiafalso/concept-v1/concept.png",
+      "identityStatus": "Proposto",
+      "sheet": "fiafalso/duas-vistas.png",
+      "source": "fiafalso/fiafalso-overworld.aseprite",
+      "views": [
+        "sw",
+        "nw"
+      ],
+      "pivot": {
+        "x": 40,
+        "y": 66
+      },
+      "reuse": false,
+      "targetHeight": 54
+    },
+    {
+      "id": "velalvo",
+      "name": "Velalvo",
+      "family": "lobo-cordeiro",
+      "stage": "Adulto natural",
+      "identity": "art/creatures/lobo-cordeiro-family-v1/velalvo/concept-v1/concept.png",
+      "identityStatus": "Proposto",
+      "sheet": "velalvo/duas-vistas.png",
+      "source": "velalvo/velalvo-overworld.aseprite",
+      "views": [
+        "sw",
+        "nw"
+      ],
+      "pivot": {
+        "x": 40,
+        "y": 66
+      },
+      "reuse": false,
+      "targetHeight": 60
+    },
+    {
+      "id": "farpim",
+      "name": "Farpim",
+      "family": "alvacordo-family-v1",
+      "stage": "Bebê",
+      "identity": "art/creatures/alvacordo-family-v1/farpim/concept-v1/concept.png",
+      "identityStatus": "Proposto",
+      "sheet": "farpim/duas-vistas.png",
+      "source": "farpim/farpim-overworld.aseprite",
+      "views": [
+        "sw",
+        "nw"
+      ],
+      "pivot": {
+        "x": 40,
+        "y": 65
+      },
+      "reuse": true,
+      "targetHeight": 28
+    },
+    {
+      "id": "papisco",
+      "name": "Papisco",
+      "family": "alvacordo-family-v1",
+      "stage": "Criança",
+      "identity": "art/creatures/alvacordo-family-v1/papisco/concept-v1/concept.png",
+      "identityStatus": "Proposto",
+      "sheet": "papisco/duas-vistas.png",
+      "source": "papisco/papisco-overworld.aseprite",
+      "views": [
+        "sw",
+        "nw"
+      ],
+      "pivot": {
+        "x": 40,
+        "y": 65
+      },
+      "reuse": true,
+      "targetHeight": 42
+    },
+    {
+      "id": "velcao",
+      "name": "Velcão",
+      "family": "alvacordo-family-v1",
+      "stage": "Jovem",
+      "identity": "art/creatures/alvacordo-family-v1/velcao/concept-v1/concept.png",
+      "identityStatus": "Proposto",
+      "sheet": "velcao/duas-vistas.png",
+      "source": "velcao/velcao-overworld.aseprite",
+      "views": [
+        "sw",
+        "nw"
+      ],
+      "pivot": {
+        "x": 40,
+        "y": 65
+      },
+      "reuse": true,
+      "targetHeight": 54
+    },
+    {
+      "id": "rabbito",
+      "name": "Rabbito",
+      "family": "rabbito",
+      "stage": "Grau II sugerido; não é cânone de estágios.",
+      "identity": "art/soulgen/keys/rabbito/color-rig-v2/concept.png",
+      "identityStatus": "Aprovado visualmente",
+      "sheet": "rabbito/duas-vistas.png",
+      "source": "rabbito/rabbito-overworld.aseprite",
+      "views": [
+        "sw",
+        "costas-obliquas-perfil"
+      ],
+      "pivot": {
+        "x": 40,
+        "y": 66
+      },
+      "reuse": false,
+      "targetHeight": 42
+    },
+    {
+      "id": "riscotim",
+      "name": "Riscotim",
+      "family": "riscaz",
+      "stage": "Bebê",
+      "identity": "art/creatures/riscaz-family-v1/riscotim/concept-v1/concept.png",
+      "identityStatus": "Aprovado visualmente",
+      "sheet": "riscotim/duas-vistas.png",
+      "source": "riscotim/riscotim-overworld.aseprite",
+      "views": [
+        "sw",
+        "nw"
+      ],
+      "pivot": {
+        "x": 40,
+        "y": 66
+      },
+      "reuse": false,
+      "targetHeight": 28
+    },
+    {
+      "id": "riscaz",
+      "name": "Riscaz",
+      "family": "riscaz",
+      "stage": "Criança existente",
+      "identity": "art/soulgen/keys/riscaz/cutout-rig-v1/preview.png",
+      "identityStatus": "Aprovado visualmente",
+      "sheet": "riscaz/duas-vistas.png",
+      "source": "riscaz/riscaz-overworld.aseprite",
+      "views": [
+        "sw",
+        "nw"
+      ],
+      "pivot": {
+        "x": 40,
+        "y": 66
+      },
+      "reuse": false,
+      "targetHeight": 42
+    },
+    {
+      "id": "riscavela",
+      "name": "Riscavela",
+      "family": "riscaz",
+      "stage": "Jovem",
+      "identity": "art/creatures/riscaz-family-v1/riscavela/concept-v2/concept.png",
+      "identityStatus": "Aprovado visualmente",
+      "sheet": "riscavela/duas-vistas.png",
+      "source": "riscavela/riscavela-overworld.aseprite",
+      "views": [
+        "sw",
+        "nw"
+      ],
+      "pivot": {
+        "x": 40,
+        "y": 66
+      },
+      "reuse": false,
+      "targetHeight": 54
+    },
+    {
+      "id": "traminho",
+      "name": "Traminho (proposto)",
+      "family": "tramino",
+      "stage": "Bebê",
+      "identity": "art/creatures/tramino-family-v1/traminho/concept-v2/concept.png",
+      "identityStatus": "Aprovado visualmente",
+      "sheet": "traminho/duas-vistas.png",
+      "source": "traminho/traminho-overworld.aseprite",
+      "views": [
+        "sw",
+        "nw"
+      ],
+      "pivot": {
+        "x": 40,
+        "y": 66
+      },
+      "reuse": false,
+      "targetHeight": 28
+    },
+    {
+      "id": "tramino",
+      "name": "Tramino (proposto)",
+      "family": "tramino",
+      "stage": "Criança",
+      "identity": "art/creatures/tramino-family-v1/tramino/concept-v2/concept.png",
+      "identityStatus": "Aprovado visualmente",
+      "sheet": "tramino/duas-vistas.png",
+      "source": "tramino/tramino-overworld.aseprite",
+      "views": [
+        "sw",
+        "nw"
+      ],
+      "pivot": {
+        "x": 40,
+        "y": 66
+      },
+      "reuse": false,
+      "targetHeight": 42
+    },
+    {
+      "id": "tramassauro",
+      "name": "Tramassauro (proposto)",
+      "family": "tramino",
+      "stage": "Jovem",
+      "identity": "art/creatures/tramino-family-v1/tramassauro/concept-v7/concept.png",
+      "identityStatus": "Aprovado visualmente",
+      "sheet": "tramassauro/duas-vistas.png",
+      "source": "tramassauro/tramassauro-overworld.aseprite",
+      "views": [
+        "se",
+        "costas-obliquas-esquerda"
+      ],
+      "pivot": {
+        "x": 40,
+        "y": 66
+      },
+      "reuse": false,
+      "targetHeight": 54
+    },
+    {
+      "id": "braseco",
+      "name": "Braseco",
+      "family": "trinca-brasas",
+      "stage": "Bebê",
+      "identity": "art/creatures/trinca-brasas-family-v1/braseco/concept-v1/concept.png",
+      "identityStatus": "Proposto",
+      "sheet": "braseco/duas-vistas.png",
+      "source": "braseco/braseco-overworld.aseprite",
+      "views": [
+        "sw",
+        "nw"
+      ],
+      "pivot": {
+        "x": 40,
+        "y": 66
+      },
+      "reuse": false,
+      "targetHeight": 28
+    },
+    {
+      "id": "trinca-brasas",
+      "name": "Trinca-brasas",
+      "family": "trinca-brasas",
+      "stage": "Criança existente",
+      "identity": "art/soulgen/keys/trinca-brasas/color-rig-v2/preview.png",
+      "identityStatus": "Aprovado visualmente",
+      "sheet": "trinca-brasas/duas-vistas.png",
+      "source": "trinca-brasas/trinca-brasas-overworld.aseprite",
+      "views": [
+        "sw",
+        "nw"
+      ],
+      "pivot": {
+        "x": 40,
+        "y": 66
+      },
+      "reuse": false,
+      "targetHeight": 42
+    },
+    {
+      "id": "trincaguarda",
+      "name": "Trincaguarda",
+      "family": "trinca-brasas",
+      "stage": "Jovem quadrúpede",
+      "identity": "art/creatures/trinca-brasas-family-v1/trincaguarda/concept-v1/concept.png",
+      "identityStatus": "Proposto",
+      "sheet": "trincaguarda/duas-vistas.png",
+      "source": "trincaguarda/trincaguarda-overworld.aseprite",
+      "views": [
+        "sw",
+        "nw"
+      ],
+      "pivot": {
+        "x": 40,
+        "y": 66
+      },
+      "reuse": false,
+      "targetHeight": 54
+    },
+    {
+      "id": "viuva-baby",
+      "name": "Bebê",
+      "family": "viuva-anjo",
+      "stage": "Bebê",
+      "identity": "art/creatures/viuva-anjo-family-v1/viuva-baby/concept-v1/concept.png",
+      "identityStatus": "Aprovado visualmente",
+      "sheet": "viuva-baby/duas-vistas.png",
+      "source": "viuva-baby/viuva-baby-overworld.aseprite",
+      "views": [
+        "sw",
+        "nw"
+      ],
+      "pivot": {
+        "x": 40,
+        "y": 66
+      },
+      "reuse": false,
+      "targetHeight": 28
+    },
+    {
+      "id": "viuva-child",
+      "name": "Criança",
+      "family": "viuva-anjo",
+      "stage": "Criança",
+      "identity": "art/creatures/viuva-anjo-family-v1/viuva-child/concept-v1/concept.png",
+      "identityStatus": "Aprovado visualmente",
+      "sheet": "viuva-child/duas-vistas.png",
+      "source": "viuva-child/viuva-child-overworld.aseprite",
+      "views": [
+        "sw",
+        "nw"
+      ],
+      "pivot": {
+        "x": 40,
+        "y": 66
+      },
+      "reuse": false,
+      "targetHeight": 42
+    },
+    {
+      "id": "viuva-young",
+      "name": "Jovem",
+      "family": "viuva-anjo",
+      "stage": "Jovem",
+      "identity": "art/creatures/viuva-anjo-family-v1/viuva-young/concept-v1/concept.png",
+      "identityStatus": "Aprovado visualmente",
+      "sheet": "viuva-young/duas-vistas.png",
+      "source": "viuva-young/viuva-young-overworld.aseprite",
+      "views": [
+        "sw",
+        "nw"
+      ],
+      "pivot": {
+        "x": 40,
+        "y": 66
+      },
+      "reuse": false,
+      "targetHeight": 54
+    },
+    {
+      "id": "yaguim",
+      "name": "Yaguim",
+      "family": "yaguaru-memoria",
+      "stage": "Bebê",
+      "identity": "art/creatures/yaguaru-family-v1/yaguim/concept-v1/concept.png",
+      "identityStatus": "Aprovado visualmente",
+      "sheet": "yaguim/duas-vistas.png",
+      "source": "yaguim/yaguim-overworld.aseprite",
+      "views": [
+        "sw",
+        "nw"
+      ],
+      "pivot": {
+        "x": 40,
+        "y": 66
+      },
+      "reuse": false,
+      "targetHeight": 28
+    },
+    {
+      "id": "yaguaru-memoria",
+      "name": "Yaguarú",
+      "family": "yaguaru-memoria",
+      "stage": "Criança existente",
+      "identity": "art/soulgen/keys/yaguaru-memoria/color-rig-v2/preview.png",
+      "identityStatus": "Aprovado visualmente",
+      "sheet": "yaguaru-memoria/duas-vistas.png",
+      "source": "yaguaru-memoria/yaguaru-memoria-overworld.aseprite",
+      "views": [
+        "sw",
+        "nw"
+      ],
+      "pivot": {
+        "x": 40,
+        "y": 66
+      },
+      "reuse": false,
+      "targetHeight": 42
+    },
+    {
+      "id": "yaguarda",
+      "name": "Yaguarda",
+      "family": "yaguaru-memoria",
+      "stage": "Jovem",
+      "identity": "art/creatures/yaguaru-family-v1/yaguarda/concept-v1/concept.png",
+      "identityStatus": "Aprovado visualmente",
+      "sheet": "yaguarda/duas-vistas.png",
+      "source": "yaguarda/yaguarda-overworld.aseprite",
+      "views": [
+        "sw",
+        "nw"
+      ],
+      "pivot": {
+        "x": 40,
+        "y": 66
+      },
+      "reuse": false,
+      "targetHeight": 54
+    },
+    {
+      "id": "rastro-dos-ventos",
+      "name": "Rastro dos Ventos",
+      "family": "rabbito",
+      "stage": "Jovem (hipótese de chart; ramo alternativo)",
+      "identity": "art/creatures/rabbito-family-v1/rastro-dos-ventos/concept-v2/concept.png",
+      "identityStatus": "Aprovado visualmente",
+      "sheet": "rastro-dos-ventos/duas-vistas.png",
+      "source": "rastro-dos-ventos/rastro-dos-ventos-overworld.aseprite",
+      "views": [
+        "sw",
+        "nw"
+      ],
+      "pivot": {
+        "x": 40,
+        "y": 66
+      },
+      "reuse": false,
+      "targetHeight": 54
+    },
+    {
+      "id": "mestre-dos-fios",
+      "name": "Mestre dos Fios",
+      "family": "rabbito",
+      "stage": "Jovem (hipótese de chart; ramo alternativo)",
+      "identity": "art/creatures/rabbito-family-v1/mestre-dos-fios/concept-v2/concept.png",
+      "identityStatus": "Aprovado visualmente",
+      "sheet": "mestre-dos-fios/duas-vistas.png",
+      "source": "mestre-dos-fios/mestre-dos-fios-overworld.aseprite",
+      "views": [
+        "frente-3q",
+        "costas-quase-retas"
+      ],
+      "pivot": {
+        "x": 40,
+        "y": 66
+      },
+      "reuse": false,
+      "targetHeight": 54
+    }
+  ]
+}

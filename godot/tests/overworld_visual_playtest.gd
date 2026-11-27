@@ -62,6 +62,10 @@ func run() -> void:
 	for id in models:
 		player.partners.append({"id":id,"modelId":id,"personalName":id,"xp":0,"craftBonus":0})
 	for id in models:
+		var directional_retalho := str(id) == "retalho-original"
+		var expected_scale := Follow.Avatar.OVERWORLD_SCALE
+		if directional_retalho:
+			expected_scale = Follow.NpcPixels.height_for("mae", expected_scale) / 82.0
 		player.equippedPartnerId = id
 		var point := Checkpoint.make("park-veredas", Checkpoint.spawn("park-veredas")+Vector2(4,4), Checkpoint.SPACE)
 		check(front.session.checkpoint(point,player).status == "ok","save fixture " + id)
@@ -99,7 +103,7 @@ func run() -> void:
 				distance += before.distance_to(park.player)
 				max_gap = maxf(max_gap,park.player.distance_to(park.follower))
 				check(park.companion.visible and park.follower_root.visible,"follower remains visible " + id)
-				check(park.companion.scale.is_equal_approx(Vector2.ONE * Follow.Avatar.OVERWORLD_SCALE), "native scale in park " + id)
+				check(park.companion.scale.is_equal_approx(Vector2.ONE * expected_scale), "native scale in park " + id)
 				if not park.avatar.facing in facings: facings.append(park.avatar.facing)
 				for obstacle in park.occluders:
 					var art = obstacle.get_node_or_null("Art")
@@ -119,8 +123,12 @@ func run() -> void:
 			park._refresh_positions()
 			var animated: bool = not str(park.companion.get_meta("animation_state", "")).is_empty()
 			var rear: bool = facing in ["nw","ne"]
-			check(park.companion.region_rect.position.y == (112 if rear else 0) if animated else park.companion.region_rect.position.x == (112 if rear else 0),"direction " + id + facing)
-			check(park.companion.flip_h == facing.ends_with("e"),"mirror " + id + facing)
+			if directional_retalho:
+				var index := Follow.NpcPixels.DIRECTIONS.find(facing)
+				check(park.companion.region_rect.position.x == (index % 4) * 64, "direction " + id + facing)
+			else:
+				check(park.companion.region_rect.position.y == (112 if rear else 0) if animated else park.companion.region_rect.position.x == (112 if rear else 0),"direction " + id + facing)
+			check(park.companion.flip_h == (not directional_retalho and facing.ends_with("e")),"mirror " + id + facing)
 			check(park.companion.offset == Vector2(0,-44),"same pivot " + id + facing)
 		var coverage := check_upper_body_occlusion(park,id)
 		if (hybrid_only or id == "azulfazo") and DisplayServer.get_name() != "headless":
@@ -131,7 +139,7 @@ func run() -> void:
 				await process_frame
 				await RenderingServer.frame_post_draw
 				root.get_texture().get_image().get_region(Rect2i(430,180,420,280)).save_png(evidence.path_join(id + "-idle-%02d.png" % tick))
-		report.append({"id":id,"height":Follow.reviewed_sheets[id].height,"distance":distance,"max_gap":max_gap,"directions":facings,"tree_min_alpha_on_route":minimum_alpha,"frames":frame,"upper_body_occlusion":coverage})
+		report.append({"id":id,"height":82 if directional_retalho else Follow.reviewed_sheets[id].height,"distance":distance,"max_gap":max_gap,"directions":facings,"tree_min_alpha_on_route":minimum_alpha,"frames":frame,"upper_body_occlusion":coverage})
 	var result := {"checks":checks,"failures":failures,"models":report,"method":"Production walk_to and physics follower, graphical captures when available. Synthetic canopy corner checks the tall/wide footprint."}
 	var output := FileAccess.open(evidence.path_join("report.json"),FileAccess.WRITE)
 	output.store_string(JSON.stringify(result,"  "))
@@ -146,8 +154,9 @@ func check_upper_body_occlusion(park: Node2D,id: String) -> bool:
 	var rect := Rect2i(sprite.region_rect)
 	var image := sprite.texture.get_image().get_region(rect)
 	var bounds := image.get_used_rect()
-	if sprite.flip_h: bounds.position.x = 112 - bounds.end.x
-	var local := Rect2(Vector2(bounds.position)-Vector2(56,100),Vector2(bounds.size))
+	if sprite.flip_h: bounds.position.x = rect.size.x - bounds.end.x
+	var local := Rect2(Vector2(bounds.position) + sprite.offset - Vector2(rect.size) * .5, Vector2(bounds.size))
+	local = Rect2(local.position * sprite.scale, local.size * sprite.scale)
 	var raised: Vector2 = park.model.project(park.follower)
 	var ground: Vector2 = park.model.project(park.follower,false)
 	# Cover the upper body, where the previous fixed 42px proxy missed the sprite.

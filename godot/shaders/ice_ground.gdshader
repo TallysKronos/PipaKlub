@@ -1,4 +1,5 @@
 shader_type canvas_item;
+#include "res://shaders/kronasta_paint.gdshaderinc"
 uniform sampler2D masks : filter_linear;
 uniform sampler2D frozen_mask : filter_linear;
 uniform sampler2D noise_texture : repeat_enable, filter_linear;
@@ -37,5 +38,10 @@ void fragment(){
  float coast=smoothstep(.20,.44,frozen)*(1.-smoothstep(.44,.64,frozen));
  vec3 col=mix(snow,lake,interior);
  col=mix(col,vec3(.94,.98,1.),coast*.65);
+ if(painted){
+  vec3 frostbed=brush(UV,vec2(2.,1.),6.2);
+  vec3 lakebed=brush(UV,vec2(0.,2.),7.1);
+  col=mix(col,mix(frostbed,lakebed,interior),.65);
+ }
  COLOR=vec4(col*COLOR.rgb,1.);
 }

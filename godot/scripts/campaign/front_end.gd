@@ -1,11 +1,13 @@
 extends Control
 const Session = preload("res://scripts/campaign/session.gd")
 const Opening = preload("res://scripts/campaign/opening.gd")
+const BedroomOpening = preload("res://scripts/campaign/opening_bedroom.gd")
 const Room = preload("res://scripts/campaign/room_view.gd")
+const KaelInterior = preload("res://scripts/campaign/kael_house_interior.gd")
 const Journey = preload("res://scripts/campaign/journey.gd")
-const FlightView = preload("res://scripts/campaign/first_flight_view.gd")
 const WorkshopView = preload("res://scripts/campaign/workshop_view.gd")
 const ShopData=preload("res://scripts/campaign/shop_data.gd")
+const StarterLab = preload("res://scripts/campaign/starter_lab.gd")
 const TutorialStaging=preload("res://scripts/campaign/tutorial_staging.gd")
 const Morro = preload("res://scripts/campaign/morro.gd")
 const MorroView = preload("res://scripts/campaign/morro_view.gd")
@@ -42,6 +44,32 @@ var current_step := -1
 var opening_pages:Array[String]=[]
 var opening_page_index:=0
 var opening_busy:=false
+var opening_line := 0
+var opening_panel: Control
+var opening_tv_mode:="cinematic"
+
+func _opening_story() -> Dictionary:
+	var story: Dictionary = content.opening[mini(current_step,13)]
+	var entry: Dictionary=story.get("lines",[story])[opening_line].duplicate()
+	var partner_name:="Rabbito"
+	var player: Dictionary=session.snapshot().player
+	for partner: Dictionary in player.partners:
+		if partner.id==player.equippedPartnerId:partner_name=partner.personalName
+	entry.speaker=str(entry.speaker).replace("{partner}",partner_name)
+	entry.text=str(entry.text).replace("{partner}",partner_name)
+	return entry
+
+func _opening_line_show() -> void:
+	var story := _opening_story()
+	opening_panel.speaker=story.speaker
+	portrait.texture=load("res://assets/campaign/"+content.portraits[story.speaker]) if content.portraits.has(story.speaker) else null
+	portrait.visible=portrait.texture!=null
+	opening_panel.portrait_present=portrait.visible
+	opening_panel.fit()
+	opening_pages.clear()
+	opening_page_index=0
+	speech.text=story.text
+	_paginate_opening(story.text)
 var flow_busy:=false
 var opening_generation:=0
 var journey: RefCounted
@@ -130,6 +158,7 @@ func _ready() -> void:
 	_title()
 
 func _clear(route: String = "") -> void:
+	if is_instance_valid(save_status): save_status.show()
 	sound.clear_context()
 	if route == "title" or route.begins_with("menu"): sound.play_music("menu")
 	elif not route.begins_with("opening:") and route != "page:Configurações": sound.stop_music()
@@ -222,6 +251,11 @@ func _menu() -> void:
 
 func _main_menu_action(id:String) -> void:
 	match id:
+		"turn-duel":
+			_clear("turn-duel")
+			var duel := preload("res://scripts/campaign/turn_duel_view.gd").new()
+			add_child(duel)
+			duel.closed.connect(_menu)
 		"continue":_show_slots(false)
 		"new":_show_slots(true)
 		"settings":_show_settings()
@@ -287,7 +321,7 @@ func _slot_location(snapshot:Dictionary) -> Dictionary:
 		name=data.get("name","Morro do Sol")
 		if not data.get("images",[]).is_empty():texture=load("res://assets/campaign/morro/"+data.images[0].image)
 	elif scene=="professor-home":
-		texture=load("res://assets/campaign/professor-moderno-v1/preview.png") as Texture2D
+		texture=load("res://assets/campaign/professor-laboratorio-v2/interior/preview.png") as Texture2D
 	elif scene=="quintal":
 		texture=load("res://assets/campaign/"+content.rooms.street.floorImage)
 	elif scene in ["park-trail","park-clearing"]:
@@ -395,13 +429,14 @@ func _choose(slot_id: String, create: bool) -> void:
 	if result.get("recovered", false):
 		_notice(preload("res://scripts/campaign/save_messages.gd").RECOVERED)
 
-func _dialog(title: String, text: String, ok: String, cancel: String = "") -> Control:
+func _dialog(title: String, text: String, ok: String, cancel: String = "", options: Array = []) -> Control:
 	sound.play_event("dialogue.open")
 	var dialog=load("res://scripts/campaign/hud_dialogue.gd").new()
 	dialog.title=title
 	dialog.dialog_text=text
 	dialog.ok_button_text=ok
 	dialog.cancel_button_text=cancel
+	dialog.options=options
 	dialog.reduced_motion=preferences.reduced_motion
 	add_child(dialog)
 	return dialog
@@ -503,10 +538,30 @@ func _show_identity() -> void:
 	_clear("page:CARTEIRA DE PIPEIRO")
 	var card = load("res://scripts/campaign/hud_pipeiro_identity.gd").new()
 	card.saved = session.snapshot()
-	card.backdrop_texture = _slot_location(card.saved).texture
-	card.reduced_motion = preferences.reduced_motion
+	card.location_name = str(_slot_location(card.saved).name)
 	add_child(card)
 	card.closed.connect(_close_identity)
+	card.skills_requested.connect(_show_pipeiro_skills)
+	card.emblems_requested.connect(func(): _open_emblem_case())
+	card.profile_changed.connect(func(display_name: String, message: String, portrait_id: String):
+		var saved: Dictionary = session.snapshot()
+		saved.player.name=display_name
+		saved.player.profileMessage=message
+		saved.player.profilePortrait=portrait_id
+		if _result(session.checkpoint(saved.checkpoint,saved.player)): _show_identity.call_deferred())
+
+func _show_pipeiro_skills() -> void:
+	var saved: Dictionary = session.snapshot()
+	if not PipeiroIdentity.issued(saved.get("player",{})): return
+	_clear("page:HABILIDADES DO PIPEIRO")
+	var view := preload("res://scripts/campaign/hud_pipeiro_skills.gd").new()
+	view.player=saved.player
+	add_child(view)
+	view.closed.connect(_show_identity)
+	view.upgrade_requested.connect(func(id: String):
+		var latest: Dictionary = session.snapshot()
+		if not preload("res://scripts/campaign/pipeiro_skills.gd").enhance(latest.player,id): return
+		if _result(session.checkpoint(latest.checkpoint,latest.player)): view.refresh(session.snapshot().player))
 
 func _resume_first_insignia() -> void:
 	_show_world()
@@ -600,6 +655,7 @@ func _present_key_item(id: String, item_name: String) -> bool:
 	banner.item_texture = Hud.item_art(id)
 	banner.reduced_motion = preferences.reduced_motion
 	add_child(banner)
+	if id=="modulo-registro-almatico":banner.texture_filter=CanvasItem.TEXTURE_FILTER_LINEAR
 	while TutorialStaging.valid(self,generation) and is_instance_valid(banner) and not banner.done:
 		await get_tree().process_frame
 	if is_instance_valid(banner): banner.queue_free()
@@ -674,27 +730,25 @@ func _return_to_game() -> void:
 func _show_opening() -> void:
 	var saved: Dictionary=session.snapshot()
 	var step: int=int(saved.checkpoint.step)
-	var room_key := "home" if step>=12 else "bedroom"
+	var has_broadcast := step < 2
+	var room_key := "home" if step>=13 else "bedroom"
 	# Detach before clearing UI: the same room and actors survive every line.
 	var preserved: Node2D
 	if is_instance_valid(room) and room.get_meta("opening_room","")==room_key:
 		preserved=room
 		room.get_parent().remove_child(room)
 	_clear("opening:"+room_key)
-	if step >= 2: sound.play_music("opening")
+	if step >= 2 and step != 9: sound.play_music("opening")
 	else: sound.stop_music()
 	current_step=step
+	opening_line=0
 	next=null
-	OpeningDialogue.make_backdrop(self, step)
-	stage=Node2D.new()
-	add_child(stage)
-	var map: Dictionary=content.rooms[room_key]
-	var point: Array=map.layout.blocking.kaelEntry if room_key=="home" else map.layout.blocking.kaelDesk
-	if step<=3:point=map.layout.blocking.kaelTV
-	elif step in [6,7,8]:point=map.layout.blocking.kaelTalk
-	elif step==14:
-		for spot in map.hotspots:
-			if spot.id=="exit":point=[spot.x,spot.y]
+	var scene_backdrop := OpeningDialogue.make_backdrop(self, step)
+	if step in [9,10,11]:
+		scene_backdrop.modulate = Color("59698d")
+	_stage_container(true)
+	var map: Dictionary = BedroomOpening.map(step)
+	var point: Array = BedroomOpening.start(step)
 	if is_instance_valid(preserved):
 		room=preserved
 		stage.add_child(room)
@@ -706,15 +760,15 @@ func _show_opening() -> void:
 		room.interacted.connect(func(_id: String):_advance())
 	room.can_walk=false
 	room.set_story_paused(false)
-	room.target_hotspot="desk" if step==3 else "stairs" if step==11 else "exit"
-	room.mother_sprite.visible=step>=5
-	if step>=10 and not is_instance_valid(room.companion):
-		room.add_companion()
-		room.companion_point=Vector2(1145,640) if room_key=="bedroom" else room.actor+Vector2(-60,30)
-		room.companion.position=room.project(room.companion_point)
+	room.target_hotspot="desk" if step==3 else "stairs" if step==12 else "exit"
+	room.mother_sprite.visible=step>=13
+	if step == 9 and is_instance_valid(room.companion):
+		room.companion.hide()
 	if step<=1 and not is_instance_valid(room.opening_tv):
 		room.opening_tv=load("res://scripts/campaign/opening_tv.gd").new()
 		room.opening_tv.content=content
+		room.opening_tv.playback_mode=opening_tv_mode
+		room.opening_tv.reduced_motion=preferences.reduced_motion
 		room.add_child(room.opening_tv)
 		room.opening_tv.handoff_requested.connect(func():_finish_opening_film.call_deferred())
 	room.opening_pose()
@@ -725,6 +779,7 @@ func _show_opening() -> void:
 	portrait.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(portrait)
 	portrait.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+	if not has_broadcast:portrait.z_index = 208
 	var opening_portrait := portrait
 	var fit_portrait := func():
 		var safe := HudLayout.safe_rect(size)
@@ -735,6 +790,8 @@ func _show_opening() -> void:
 	portrait.tree_exiting.connect(func(): resized.disconnect(fit_portrait), CONNECT_ONE_SHOT)
 	fit_portrait.call()
 	var panel := OpeningDialogue.new()
+	opening_panel=panel
+	if not has_broadcast:panel.z_index = 209
 	add_child(panel)
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", 20)
@@ -743,7 +800,7 @@ func _show_opening() -> void:
 	page.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	page.add_theme_constant_override("separation", 12)
 	row.add_child(page)
-	var story: Dictionary = content.opening[mini(current_step, 13)]
+	var story: Dictionary = _opening_story()
 	var dialogue_tags=load("res://scripts/campaign/hud_dialogue_surface.gd").parse_tags(story.text)
 	panel.shouted=dialogue_tags.shout
 	portrait.emotion=dialogue_tags.emotion
@@ -764,12 +821,12 @@ func _show_opening() -> void:
 	var opening_speech := speech
 	speech.resized.connect(func():
 		if opening_speech == speech and not opening_busy:
-			_paginate_opening(dialogue_tags.text))
+			_paginate_opening(_opening_story().text))
 	speech.theme_type_variation = "Label"
 	status = _label("", page, 16)
 	status.theme_type_variation = "RecorteMutedText"
-	status.visible = current_step in [3, 11, 13]
-	if current_step in [3, 11, 13]:
+	status.visible = current_step in [3, 10, 12, 14]
+	if current_step in [3, 12, 14]:
 		speech.text = ""
 		speech.hide()
 		portrait.hide()
@@ -780,32 +837,24 @@ func _show_opening() -> void:
 		add_child(hint)
 	if current_step == 10:
 		name_input = LineEdit.new()
-		name_input.placeholder_text = "Nome do parceiro · Rabbito"
+		name_input.placeholder_text = "Escolha o nome do seu parceiro"
 		name_input.max_length = 24
 		page.add_child(name_input)
 		name_input.text_submitted.connect(func(_value: String): _name())
-		next = _button("Confirmar · Rabbito", page, _name)
+		next = _button("Confirmar nome", page, _name)
+		next.disabled=true
 		next.size_flags_horizontal = Control.SIZE_SHRINK_END
 		OpeningDialogue.style_button(next, "accept")
 		name_input.text_changed.connect(func(value: String):
-			next.text = "Confirmar · Rabbito" if value.strip_edges().is_empty() else "Confirmar nome")
+			next.disabled=value.strip_edges().is_empty())
 		next.focus_neighbor_top = next.get_path_to(name_input)
 		name_input.focus_neighbor_bottom = name_input.get_path_to(next)
-		Hud.focus_later(next if Controls.gamepad else name_input)
-	elif current_step < 14 and current_step not in [3, 11, 13]:
+	elif current_step < 14 and current_step not in [3, 12]:
 		next = _button("Avançar", page, _advance)
 		OpeningDialogue.style_button(next, "accept")
 		next.size_flags_horizontal = Control.SIZE_SHRINK_END
 		next.custom_minimum_size.x = 180
 		Hud.focus_later(next)
-	elif current_step == 14:
-		speech.text = ""
-		var exit_button := _button("Sair para a rua", page, func():
-			if _result(journey.enter_world("quintal", Vector2(480, 768))):
-				_show_saved())
-		exit_button.size_flags_horizontal = Control.SIZE_SHRINK_END
-		OpeningDialogue.style_button(exit_button, "accept")
-		Hud.focus_later(exit_button)
 	var menu := _button("Menu", self, _pause_game)
 	OpeningDialogue.style_button(menu, "pause")
 	var fit_menu := func():
@@ -816,37 +865,42 @@ func _show_opening() -> void:
 	menu.minimum_size_changed.connect(fit_menu.call_deferred)
 	menu.tree_exiting.connect(func(): resized.disconnect(fit_menu), CONNECT_ONE_SHOT)
 	fit_menu.call()
-	menu.z_index=110
+	menu.z_index=210 if not has_broadcast else 110
+	menu.visible=step!=9
 	opening_busy=true
 	if is_instance_valid(next):next.disabled=true
-	var hide_dialogue: bool=step in [2,4,5,7,8,9,11,12]
+	var hide_dialogue: bool=step in [2,4,5,6,7,8,9,11,12]
 	if step<=1 and is_instance_valid(room.opening_tv) and room.opening_tv.cinematic_handoff:hide_dialogue=true
 	if hide_dialogue:panel.hide();portrait.hide()
-	_present_opening.call_deferred(step,opening_generation,panel,hide_dialogue)
+	_present_opening.call_deferred(step,opening_generation,panel,hide_dialogue,menu)
 
-func _present_opening(step: int,generation: int,panel: Control,hidden_for_action: bool) -> void:
-	await preload("res://scripts/campaign/opening_staging.gd").play(room,step)
+func _present_opening(step: int,generation: int,panel: Control,hidden_for_action: bool,menu: Control) -> void:
+	await BedroomOpening.play(room,step,preferences.reduced_motion,sound.play_event.bind("workshop.birth"))
 	if generation!=opening_generation or not is_instance_valid(room) or not is_instance_valid(panel):return
+	if step==12:
+		await _opening_fade(1.0,0.0)
+		if generation!=opening_generation:return
+	menu.show()
 	if step<=1 and is_instance_valid(room.opening_tv) and room.opening_tv.cinematic_handoff:
 		opening_busy=false
 		return
-	if hidden_for_action and step not in [3,11,13,14]:
+	if hidden_for_action and step not in [3,12,14]:
 		panel.show()
 		portrait.visible=portrait.texture!=null
 	if panel.visible:
 		await get_tree().process_frame
 		await get_tree().process_frame
 		if generation!=opening_generation or not is_instance_valid(speech):return
-		var story: Dictionary=content.opening[mini(step,13)]
+		var story: Dictionary=_opening_story()
 		var text: String=load("res://scripts/campaign/hud_dialogue_surface.gd").parse_tags(story.text).text
 		_paginate_opening(text)
 	opening_busy=false
 	if is_instance_valid(next):
-		next.disabled=false
-		Hud.focus_later(next)
+		next.disabled=step==10 and name_input.text.strip_edges().is_empty()
+		Hud.focus_later(name_input if step == 10 else next)
 
 func _paginate_opening(text: String) -> void:
-	if not speech.is_visible_in_tree() or current_step in [3, 10, 11, 13, 14]:
+	if not speech.is_visible_in_tree() or current_step in [3, 10, 12, 14]:
 		return
 	opening_pages = load("res://scripts/campaign/hud_dialogue_surface.gd").text_pages(
 		text, speech.get_theme_font("font"), speech.get_theme_font_size("font_size"), maxf(1.0, speech.size.x - 4.0))
@@ -870,32 +924,81 @@ func _advance() -> void:
 		opening_page_index+=1
 		speech.text=opening_pages[opening_page_index]
 		return
+	if current_step==11 and opening_line==0 and not room.get_meta("opening_link_done",false):
+		opening_busy=true
+		next.disabled=true
+		opening_panel.hide()
+		portrait.hide()
+		var generation:=opening_generation
+		await BedroomOpening.soul_link(room)
+		if generation!=opening_generation:return
+		opening_panel.show()
+		opening_busy=false
+		next.disabled=false
+	if current_step==14:
+		if _result(journey.enter_world("quintal",Vector2(480,768))):_show_saved()
+		return
+	if current_step==13 and _opening_story().get("action","")=="receive_module" and not session.snapshot().player.flags.get("heleanaLetterReceived",false):
+		opening_busy=true
+		next.disabled=true
+		var received:Dictionary=opening.receive_module()
+		if received.status!="ok":
+			opening_busy=false
+			next.disabled=false
+			status.text=_error(received.status)
+			return
+		opening_panel.hide()
+		portrait.hide()
+		if not await _present_key_item("modulo-registro-almatico","Você recebeu: Módulo de Registro Almático"):return
+		opening_panel.show()
+		opening_busy=false
+		next.disabled=false
+	var lines: Array = content.opening[mini(current_step,13)].get("lines",[])
+	if opening_line+1<lines.size():
+		opening_line+=1
+		_opening_line_show()
+		opening_busy=true
+		next.disabled=true
+		var generation:=opening_generation
+		await BedroomOpening.beat(room,_opening_story().get("action",""))
+		if generation!=opening_generation:return
+		opening_busy=false
+		next.disabled=false
+		return
 	var previous_step := current_step
-	if previous_step in [11,13]:
+	if previous_step==12:
 		opening_busy=true
 		var generation := opening_generation
-		await preload("res://scripts/campaign/opening_staging.gd").leave(room,previous_step)
+		var exit_cell := KaelInterior.STAIR_END
+		await preload("res://scripts/campaign/opening_staging.gd").walk(room,"kael",[KaelInterior.point(exit_cell)],240)
 		if generation!=opening_generation:return
+	if previous_step==11:
+		opening_busy=true
+		next.disabled=true
+		await _opening_fade(0.0,1.0)
 	var result: Dictionary = opening.advance(current_step)
 	if result.status == "ok":
-		if previous_step==13:
-			var departure: Dictionary=journey.enter_world("quintal",Vector2(480,768))
-			if departure.status=="ok":_show_saved()
-			else:
-				_show_opening()
-				_notice(_error(departure.status))
-		else:_show_opening()
+		_show_opening()
 	else:
 		opening_busy=false
-		if is_instance_valid(room):
-			room.avatar.modulate.a=1
-			room.avatar.set_motion_action("")
-			if is_instance_valid(room.companion):room.companion.modulate.a=1
-			room.can_walk=previous_step in [3,11,13]
+		if is_instance_valid(room):room.can_walk=previous_step in [3,12,14]
 		status.text = _error(result.status)
+
+func _opening_fade(from:float,to:float)->void:
+	var cover:=ColorRect.new()
+	cover.name="ChapterFade"
+	cover.color=Color(0,0,0,from)
+	cover.z_index=300
+	cover.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	add_child(cover)
+	var tween:=create_tween()
+	tween.tween_property(cover,"color:a",to,.85)
+	await tween.finished
+	if to==0.0:cover.queue_free()
 
 func _name() -> void:
 	if opening_busy:return
+	if name_input.text.strip_edges().is_empty():return
 	var result: Dictionary = opening.name_partner(name_input.text)
 	if result.status == "ok":
 		if not session.snapshot().player.get("pendingPartners",[]).is_empty():_show_pending_rewards()
@@ -912,6 +1015,15 @@ func _layout_stage() -> void:
 		if native_room:factor = minf(factor, 1.0)
 		stage.scale = Vector2.ONE * factor
 		stage.position = Vector2((size.x - 960 * factor) / 2, (height - design_height * factor) / 2)
+		if current_step in [0,1] and is_instance_valid(room):
+			var television:=room.find_child("Painted_tv",true,false) as Sprite2D
+			if television!=null:
+				var tv_point:Vector2=stage.to_local(television.to_global(Vector2(40,32)))
+				var kael_point:Vector2=room.position+room.project(room.actor)-Vector2(0,30)
+				var focus:Vector2=tv_point.lerp(kael_point,.35)
+				factor=maxf(1.0,floorf(minf(3.0,minf(size.x/320.0,height/200.0))))
+				stage.scale=Vector2.ONE*factor
+				stage.position=Vector2(size.x*.5,height*.48)-focus*factor
 		if native_room:stage.position = stage.position.round()
 
 func _stage_container(native_room: bool = false) -> void:
@@ -934,13 +1046,16 @@ func _show_world() -> void:
 		_load_park()
 		return
 	_clear()
-	_stage_container(session.snapshot().checkpoint.get("scene","")=="kite-shop")
 	var point: Dictionary = session.snapshot().checkpoint
 	var professor: bool = point.scene == "professor-home"
 	var shop:bool=point.scene=="kite-shop"
-	var home:bool=point.scene=="kael-home"
-	var data: Dictionary = ShopData.room() if shop else (content.rooms.home if home else content.rooms.professor if professor else content.rooms.street).duplicate(true)
-	if not professor and not shop and not home and not data.hotspots.any(func(h: Dictionary): return h.id == "morro"):
+	var home:bool=point.scene==KaelInterior.LOWER
+	var bedroom:bool=point.scene==KaelInterior.UPPER
+	_stage_container(professor or shop or home or bedroom)
+	var data: Dictionary = ShopData.room() if shop else (content.rooms.professor if professor else content.rooms.street).duplicate(true)
+	if home or bedroom:
+		data=KaelInterior.room_data(bedroom)
+	if not professor and not shop and not home and not bedroom and not data.hotspots.any(func(h: Dictionary): return h.id == "morro"):
 		data.hotspots.append({"id": "morro", "name": "Morro do Sol", "x": 2592, "y": 1040})
 	if professor and preload("res://scripts/campaign/expedition_photo.gd").available(session.snapshot().player):
 		for spot:Dictionary in data.hotspots:
@@ -955,13 +1070,15 @@ func _show_world() -> void:
 	room.interacted.connect(_world_interact)
 	var overlay=load("res://scripts/campaign/hud_exploration.gd").new()
 	overlay.subject=room
-	overlay.area_name="Casa do Kael" if home else "Linha & Papel" if shop else "Ateliê do Sr. Assis" if professor else "Bairro dos Ventos"
+	overlay.area_name="Quarto do Kael" if bedroom else "Casa do Kael" if home else "Linha & Papel" if shop else "Ateliê do Sr. Assis" if professor else "Bairro dos Ventos"
 	overlay.player_data=session.snapshot().player
 	add_child(overlay)
+	if bedroom:
+		overlay.objective.text="Seu quarto · use a escada para voltar à sala."
 	if home:
 		var player:Dictionary=session.snapshot().player
 		var confession_pending:bool=preload("res://scripts/campaign/heleana_confession.gd").available(player) and not player.flags.get("heleanaReconheceuRetalho",false)
-		overlay.objective.text="Sua casa · converse com sua mãe ou saia pela porta."
+		overlay.objective.text="Sua casa · converse com sua mãe ou suba para o quarto."
 		if player.flags.get("retalhoParceiraHeleana",false):
 			overlay.objective.text="Retalho mora com Heleana."
 		elif confession_pending:
@@ -1067,7 +1184,7 @@ func _neighborhood_action(id: String) -> void:
 		"kite-shop":
 			if _result(journey.enter_world("kite-shop",ShopData.ENTRY)):_show_saved.call_deferred()
 		"kael-home":
-			if _result(session.checkpoint({"kind":"world","scene":"kael-home","position":[432,1008]},session.snapshot().player)):_show_saved.call_deferred()
+			if _result(journey.enter_world(KaelInterior.LOWER,KaelInterior.point(KaelInterior.ENTRY))):_show_saved.call_deferred()
 		"morro":
 			if session.snapshot().player.get("journey",{}).get("phase")=="complete" and _result(journey.enter_world("morro",ParkCheckpoint.spawn("morro"),ParkCheckpoint.SPACE)):_show_saved.call_deferred()
 		"park":
@@ -1129,12 +1246,21 @@ func _use_mount_item() -> void:
 	if is_instance_valid(park) and park.has_method("toggle_mount"):park.toggle_mount()
 
 func _world_interact(id: String) -> void:
-	if session.snapshot().checkpoint.get("scene")=="kael-home":
+	var scene: String = session.snapshot().checkpoint.get("scene", "")
+	if scene==KaelInterior.UPPER:
+		if id=="downstairs" and _result(journey.enter_world(KaelInterior.LOWER,KaelInterior.point(KaelInterior.STAIR_START))):
+			_show_saved.call_deferred()
+		return
+	if scene==KaelInterior.LOWER:
 		if id=="mother":_show_heleana_confession();return
 		if id=="exit":
 			if _result(journey.enter_world("quintal",preload("res://scripts/campaign/neighborhood_checkpoint.gd").HOME)):_show_saved.call_deferred()
 			return
-		if id=="seat" or id=="upstairs":_notice("Kael: Vou ficar um pouco aqui embaixo.");return
+		if id=="upstairs":
+			if _result(journey.enter_world(KaelInterior.UPPER,KaelInterior.point(KaelInterior.STAIR_END))):
+				_show_saved.call_deferred()
+			return
+		if id=="seat":_notice("Kael: Vou ficar um pouco aqui embaixo.");return
 	if flow_busy:return
 	if id=="retalho-care":
 		_show_retalho_care();return
@@ -1224,31 +1350,28 @@ func _show_item_shop() -> void:
 
 func _show_practice() -> void:
 	_clear()
-	var view := FlightView.new()
-	view.reduced_motion=preferences.reduced_motion
-	var index: int = session.snapshot().checkpoint.lesson
-	view.configure(content, index)
+	var saved: Dictionary = session.snapshot()
+	var view := EncounterView.new()
+	battle = view
+	view.reward_encounter = {"kind": "practice"}
+	view.reward_player = saved.player
+	view.reduced_motion = preferences.reduced_motion
+	view.configure(content, EncounterView.Model.professor_duel().snapshot())
 	add_child(view)
-	view.continue_lesson.connect(_continue_practice.bind(view))
-	view.leave.connect(_menu)
+	view.leave_requested.connect(_return_to_menu)
+	view.finish_requested.connect(_finish_practice.bind(view))
 
-func _continue_practice(view:Control)->void:
-	if flow_busy or not is_instance_valid(view) or not view.model.complete:return
-	flow_busy=true
-	var generation:int=opening_generation
-	var index:int=view.model.lesson
-	if not _result(journey.lesson_completed(index)):
-		flow_busy=false
+func _finish_practice(view: Control) -> void:
+	if flow_busy or not is_instance_valid(view) or view.model.outcome.is_empty(): return
+	flow_busy = true
+	if view.model.outcome != "won":
+		_show_practice.call_deferred()
 		return
-	if index<4:
-		view.prepare_lesson(index+1)
-		flow_busy=false
-	else:
-		view.suspend_actions()
-		if await TutorialStaging.talk(self,"Sr. Assis: É isso! Recolha sua linha com calma. Vamos voltar ao ateliê; tenho uma surpresa para você.","Recolher a pipa"):
-			if not TutorialStaging.valid(self,generation):return
-			await view.reel_in()
-			if TutorialStaging.valid(self,generation):TutorialStaging.after_practice(self)
+	var index: int = session.snapshot().checkpoint.lesson
+	if not _result(journey.complete_practice(index)):
+		flow_busy = false
+		return
+	TutorialStaging.after_practice.call_deferred(self)
 
 func _simple_page(title: String, illustrated:bool=false) -> void:
 	sound.play_event("ui.open")
@@ -1349,50 +1472,28 @@ func _workshop_page(title:String)->void:
 	_focus_first.call_deferred(page)
 
 func _show_starter() -> void:
-	_workshop_page("OFICINA DAS ALMAS")
 	var player: Dictionary = session.snapshot().player
-	if player.has("starter"):
-		_label("Sua rabiola: " + Journey.STARTERS[player.starter.modelId], page)
-		if player.starter.status == "damaged":
-			_button("Restaurar rabiola", page, func():
-				if _result(journey.restore_tail()): _show_saved())
-		else:
-			_button("Começar a montagem", page, func():
-				if _result(journey.start_workshop()): TutorialStaging.handoff(self,false))
+	if not player.has("starter"):
+		_clear("starter:lab")
+		var lab := StarterLab.new()
+		lab.content = content
+		lab.reduced_motion = preferences.reduced_motion
+		lab.chosen.connect(_confirm_starter)
+		add_child(lab)
+		return
+	_workshop_page("OFICINA DAS ALMAS")
+	_label("Sua rabiola: " + Journey.STARTERS[player.starter.modelId], page)
+	if player.starter.status == "damaged":
+		_button("Restaurar rabiola", page, func():
+			if _result(journey.restore_tail()): _show_saved())
 	else:
-		_label("Escolha a rabiola do seu próximo parceiro. Esta escolha é única.", page)
-		var grid := GridContainer.new()
-		grid.columns = 2
-		grid.add_theme_constant_override("h_separation",20)
-		grid.add_theme_constant_override("v_separation",16)
-		page.add_child(grid)
-		for model_id in Journey.STARTERS:
-			var chosen: String = model_id
-			var card := PanelContainer.new()
-			card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-			card.theme_type_variation = "PanelContainer"
-			grid.add_child(card)
-			var row := HBoxContainer.new()
-			card.add_child(row)
-			var portrait := TextureRect.new()
-			portrait.texture = _partner_portrait(chosen)
-			portrait.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-			portrait.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-			portrait.custom_minimum_size = Vector2(88, 96)
-			row.add_child(portrait)
-			var detail := VBoxContainer.new()
-			detail.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-			row.add_child(detail)
-			var description := {"basica": "Reforça o próximo corte.", "mata": "Reduz o dano recebido por um instante.", "azulao": "Favorece o ângulo no cruzamento.", "raio": "Rajada veloz de curta duração."}
-			_label(description[chosen] + "\nHabilidade · 25 energia", detail, 16)
-			var choose := _button(Journey.STARTERS[chosen], Hud.focus_space(detail), func(): _confirm_starter(chosen))
-			Hud.secondary_button(choose)
-
+		_button("Começar a montagem", page, func():
+			if _result(journey.start_workshop()): TutorialStaging.handoff(self,false))
 	_button("Salvar jornada", page, _show_manual_slots)
 
 func _confirm_starter(model_id: String) -> void:
 	sound.play_event("workshop.select_tail")
-	var dialog := _dialog("Escolher parceiro", "Escolher a rabiola de %s? A escolha será guardada nesta jornada." % Journey.STARTERS[model_id], "Escolher rabiola", "Continuar escolhendo")
+	var dialog := _dialog("Primeiro parceiro", "Você quer montar %s na bancada do Sr. Assis?" % Journey.STARTERS[model_id], "Escolher rabiola", "Continuar escolhendo")
 	dialog.confirmed.connect(func():
 		if flow_busy:return
 		flow_busy=true
@@ -1401,6 +1502,9 @@ func _confirm_starter(model_id: String) -> void:
 			TutorialStaging.handoff(self)
 		else:flow_busy=false;dialog.queue_free()
 	)
+	dialog.canceled.connect(func():
+		for child in get_children():
+			if child is StarterLab: child.restore_focus())
 	dialog.canceled.connect(dialog.queue_free)
 	dialog.popup_centered(Vector2i(640,240))
 
@@ -1415,6 +1519,8 @@ func _show_workshop() -> void:
 		_finish_workshop_presentation.call_deferred(_outcome))
 	workshop.leave_requested.connect(_confirm_cancel_workshop)
 	workshop.pause_requested.connect(_pause_game)
+	if job.state.get("protocol","") != "holo-v1":
+		_save_workshop(workshop.model.run.duplicate(true))
 
 func _finish_workshop_presentation(outcome:Dictionary)->void:
 	if not is_instance_valid(workshop) or flow_busy:return
@@ -1436,12 +1542,17 @@ func _finish_workshop_presentation(outcome:Dictionary)->void:
 	var birth:Control=load("res://scripts/campaign/workshop_birth_view.gd").new()
 	var art_id:String={"basica":"basic-carcara","mata":"basic-mata-verde","azulao":"basic-azulao","raio":"basic-raio-de-sol","doberman-c":"doberman-c","lacertubo":"lacertubo"}.get(job.modelId,"rabbito")
 	birth.partner_name=Journey.CATALOG.get(job.modelId,job.modelId)
+	birth.partner_model=job.modelId
 	birth.partner_texture=load("res://assets/campaign/"+content.combat[art_id].image)
 	birth.frames=content.combat[art_id].animations.idle
 	birth.outcome=outcome.duplicate(true)
 	birth.variant=job.get("variant",false)
 	birth.reduced_motion=preferences.reduced_motion
 	add_child(birth)
+	if is_instance_valid(save_status):
+		save_status.hide()
+		birth.tree_exiting.connect(func():
+			if is_instance_valid(save_status): save_status.show(),CONNECT_ONE_SHOT)
 	birth.continued.connect(func():TutorialStaging.return_after_birth(self,job.get("source","")!="inventory"),CONNECT_ONE_SHOT)
 
 func _show_workshop_quality(outcome:Dictionary) -> void:
@@ -1491,8 +1602,8 @@ func _process(_delta: float) -> void:
 			status.text=status.text.trim_prefix(Controls.prompt("interact")+" · ")
 			if room.near.is_empty():status.text=""
 		elif status.get_parent().has_meta("contextual"): status.get_parent().visible = not room.near.is_empty()
-		elif current_step in [3, 11, 13] and room.near != room.target_hotspot:
-			status.text = ("Analógico · Mover" if Controls.gamepad else "WASD / setas · Mover") + "  ·  " + {3: "Aproxime-se da mesa de desenho.", 11: "Aproxime-se da escada para descer.", 13: "Aproxime-se da porta para sair."}[current_step]
+		elif current_step in [3, 12, 14] and room.near != room.target_hotspot:
+			status.text = ("Analógico · Mover" if Controls.gamepad else "WASD / setas · Mover") + "  ·  " + {3: "Aproxime-se da mesa de desenho.", 12: "Aproxime-se da escada para descer.", 14: "Aproxime-se da porta para sair."}[current_step]
 
 func _unhandled_input(event: InputEvent) -> void:
 	if is_instance_valid(get_node_or_null("ItemShop")):
@@ -1505,6 +1616,8 @@ func _unhandled_input(event: InputEvent) -> void:
 	if is_instance_valid(scene_loading):
 		get_viewport().set_input_as_handled();return
 	if flow_busy and event.is_action_pressed("campaign_map"):
+		get_viewport().set_input_as_handled();return
+	if flow_busy and is_instance_valid(park) and is_instance_valid(park.get("mormaco")) and park.mormaco.staging and Controls.cancel(event):
 		get_viewport().set_input_as_handled();return
 	if flow_busy and last_scene_key=="workshop:birth" and Controls.cancel(event):
 		get_viewport().set_input_as_handled();return
@@ -1527,11 +1640,17 @@ func _unhandled_input(event: InputEvent) -> void:
 		if last_scene_key=="page:RECOMPENSAS RESERVADAS":_defer_pending_rewards()
 		elif last_scene_key=="page:ABRIR ESPAÇO":_show_pending_rewards()
 		elif last_scene_key=="page:CARTEIRA DE PIPEIRO": _close_identity()
+		elif last_scene_key=="page:HABILIDADES DO PIPEIRO": _show_identity()
 		elif last_scene_key=="page:DEMO CONCLUÍDA": _finish_demo("explore")
 		elif last_scene_key=="page:CUIDAR DO PARCEIRO":_leave_partner_care()
 		elif last_scene_key in ["page:Controles · Teclado","page:CONTROLES · TECLADO"]: _return_controls_settings()
 		elif session.snapshot().is_empty(): _menu()
 		else: _return_to_game()
+		get_viewport().set_input_as_handled()
+		return
+	if last_scene_key == "starter:lab" and event.is_action_pressed("ui_cancel"):
+		if is_instance_valid(pause_overlay): _resume_game()
+		else: _pause_game()
 		get_viewport().set_input_as_handled()
 		return
 	if Controls.cancel(event) and not session.snapshot().is_empty():
@@ -1553,11 +1672,6 @@ func _pause_game() -> void:
 	if is_instance_valid(workshop):
 		pause_previous.workshop=false
 		workshop._pause()
-	var practice := _practice_view()
-	if is_instance_valid(practice):
-		pause_previous.practice = practice.paused
-		practice.cinematic_paused=true
-		practice.suspend_actions()
 	if is_instance_valid(battle): battle.suspend_actions()
 	if is_instance_valid(park): park.paused = true
 	if is_instance_valid(room):
@@ -1643,6 +1757,9 @@ func _resume_game() -> void:
 	menu_origin=""
 	if last_scene_key.begins_with("opening:") and is_instance_valid(next) and next.visible:
 		Hud.focus_later(next)
+	if last_scene_key == "starter:lab":
+		for child in get_children():
+			if child is StarterLab: child.restore_focus()
 	if is_instance_valid(battle): battle.paused = pause_previous.get("battle", false)
 	if is_instance_valid(park): park.paused = pause_previous.get("park", false)
 	if is_instance_valid(room):
@@ -1651,21 +1768,12 @@ func _resume_game() -> void:
 	if is_instance_valid(workshop):
 		workshop.paused=pause_previous.get("workshop",false)
 		workshop.resume_button.visible=workshop.storage_blocked
-	var practice := _practice_view()
-	if is_instance_valid(practice):
-		practice.paused = pause_previous.get("practice", false)
-		practice.cinematic_paused=false
-
-func _practice_view() -> Control:
-	for child in get_children():
-		if child.get_script() == FlightView: return child
-	return null
 
 func _return_to_menu(discard_confirmed: bool = false) -> void:
 	if is_instance_valid(workshop) and not _result(journey.save_workshop(workshop.model.run.duplicate(true))):return
 	if is_instance_valid(battle):
 		battle.paused = true
-		if not _result(encounters.save_battle(battle.model.snapshot())): return
+		if not battle.is_practice() and not _result(encounters.save_battle(battle.model.snapshot())): return
 	if is_instance_valid(park) and not _save_park(): return
 	var saved: Dictionary = session.snapshot()
 	if not saved.is_empty() and saved.checkpoint.kind == "world" and is_instance_valid(room):
@@ -1693,7 +1801,7 @@ func _notification(what: int) -> void:
 	if what==NOTIFICATION_WM_WINDOW_FOCUS_IN and is_instance_valid(room) and not is_instance_valid(pause_overlay):
 		room.set_story_paused(false)
 	if what == NOTIFICATION_WM_CLOSE_REQUEST:
-		if is_instance_valid(battle) and not _result(encounters.save_battle(battle.model.snapshot())): return
+		if is_instance_valid(battle) and not battle.is_practice() and not _result(encounters.save_battle(battle.model.snapshot())): return
 		if is_instance_valid(park) and not _save_park(): return
 		if is_instance_valid(workshop):
 			quit_after_workshop = true
@@ -1968,29 +2076,16 @@ func _park_event(id: String) -> void:
 				_notice(told.text)
 			else:_result(told)
 			return
-		if action=="grutaBoss":
-			_confirm_park("Estratonte","No meio do lago, os ossos de papel do Estratonte se erguem da ilha. O guardião da Gruta do Moinho baixa o pescoço comprido e espera.\n\nNv. %d · guardião opcional. A primeira vitória garante a rabiola dele." % encounters.GRUTA_GUARDIAN_LEVEL,"Enfrentar",func():
-				var started:Dictionary=encounters.start_gruta_boss(park.player)
-				if started.status=="repair_needed":_notice("Seu parceiro precisa se recuperar. Use a fonte de água fresca ou um Kit de Remendo antes de enfrentar o Estratonte.")
-				elif _result(started):_show_saved.call_deferred())
-			return
-		if action=="vulcaoBoss":
-			_confirm_park("Tricórdio","Na borda da cratera, as três cabeças do Tricórdio se viram ao mesmo tempo. A armadura de brasa estala com o calor da lava.\n\nNv. %d · guardião do Vulcão. A primeira vitória garante a rabiola dele." % encounters.VULCAO_GUARDIAN_LEVEL,"Enfrentar",func():
-				var started:Dictionary=encounters.start_vulcao_boss(park.player)
-				if started.status=="repair_needed":_notice("Seu parceiro precisa se recuperar. Use o descanso da Caldeira ou um Kit de Remendo antes de enfrentar o Tricórdio.")
-				elif _result(started):_show_saved.call_deferred())
-			return
-		if action=="abismoBoss":
-			_confirm_park("Coromar","A água em volta do trono gira em quatro correntes. O Coromar, guardião das Quatro Marés, abre as nadadeiras e espera.\n\nNv. %d · chefe do Abismo de Kronasta." % encounters.ABISMO_BOSS_LEVEL,"Enfrentar",func():
-				var started:Dictionary=encounters.start_abismo_boss(park.player)
-				if started.status=="repair_needed":_notice("Seu parceiro precisa se recuperar. Use uma bolha de ar ou um Kit de Remendo antes de enfrentar o Coromar.")
-				elif _result(started):_show_saved.call_deferred())
-			return
-		if action=="geleiraBoss":
-			_confirm_park("Borealvo","O guardião da Coroa Glacial ergue o martelo de gelo. Ele não deixa ninguém chegar ao santuário sem provar a força.\n\nNv. %d · chefe da Serra Gelada." % encounters.GELEIRA_BOSS_LEVEL,"Enfrentar",func():
-				var started:Dictionary=encounters.start_geleira_boss(park.player)
-				if started.status=="repair_needed":_notice("Seu parceiro precisa se recuperar. Use o abrigo do pico ou um Kit de Remendo antes de enfrentar o Borealvo.")
-				elif _result(started):_show_saved.call_deferred())
+		for kind in encounters.GUARDIANS:
+			var guardian: Array = encounters.GUARDIANS[kind]
+			if action != guardian[1]: continue
+			var scene_info: Array = preload("res://scripts/overworld/guardian_weather.gd").REGION[guardian[2]]
+			_confirm_park(guardian[5], "%s\n\n%s · Nv. %d" % [scene_info[1], scene_info[0], guardian[3]], "Enfrentar", func():
+				var started: Dictionary = encounters.start_guardian(kind, park.player)
+				if started.status == "repair_needed":
+					_notice("Seu parceiro precisa se recuperar antes de enfrentar %s." % guardian[5])
+				elif _result(started):
+					_show_saved.call_deferred())
 			return
 		if action=="morroDuel":
 			_morro_duel(str(event.props.duel))
@@ -2235,146 +2330,66 @@ func _show_encounter() -> void:
 
 func _remember_world_position() -> bool:
 	if is_instance_valid(workshop):return _result(journey.save_workshop(workshop.model.run.duplicate(true)))
-	if is_instance_valid(battle): return _result(encounters.save_battle(battle.model.snapshot()))
+	if is_instance_valid(battle) and not battle.is_practice(): return _result(encounters.save_battle(battle.model.snapshot()))
 	if is_instance_valid(park): return _save_park()
 	if is_instance_valid(room) and session.snapshot().checkpoint.kind == "world": return _result(journey.enter_world(session.snapshot().checkpoint.scene, room.actor))
 	return true
 
 func _show_collection() -> void:
-	sound.play_event("inventory.inspect")
 	if not _remember_world_position(): return
-	var player: Dictionary = session.snapshot().player
-	_simple_page("EQUIPE",true)
-	_label("Escolha quem vai voar ao seu lado.",page,17).add_theme_color_override("font_color",Hud.MUTED)
-	if not player.get("pendingPartners",[]).is_empty():_button("Recompensas reservadas · %d"%player.pendingPartners.size(),page,_show_pending_rewards)
-	if team_load_state!="ready":
-		var state_view=load("res://scripts/campaign/hud_list_state.gd").new()
-		state_view.state=team_load_state
-		state_view.reduced_motion=preferences.reduced_motion
-		state_view.message = "A equipe não pôde ser exibida. Tente abrir a lista novamente ou volte ao jogo." if team_load_state == "error" else ""
-		page.add_child(state_view)
-		state_view.retry_requested.connect(func():team_load_state="ready";_show_collection())
-		var back := _button("Voltar ao jogo",Hud.focus_space(page),_return_to_game)
-		Hud.focus_later(state_view.retry_button if state_view.retry_button != null else back)
-		return
-	var scroll := ScrollContainer.new()
-	scroll.follow_focus = true
-	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	page.add_child(scroll)
-	var list := VBoxContainer.new()
-	list.add_theme_constant_override("separation",16)
-	list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	scroll.add_child(list)
-	# A lista rola e segue o foco: pelo menos três parceiros por página (a 720p cabia um só).
-	var team_capacity:=maxi(3,floori((size.y-300)/(260*preferences.text_scale)))
-	var team_pages:=maxi(1,ceili(float(player.partners.size())/team_capacity))
-	team_page=clampi(team_page,0,team_pages-1)
-	if team_pages > 1:
-		var pagination := HBoxContainer.new()
-		pagination.add_theme_constant_override("separation",32)
-		page.add_child(pagination)
-		page.move_child(pagination,scroll.get_index())
-		var page_number := _label("Página %d de %d" % [team_page+1,team_pages],pagination,16)
-		page_number.theme_type_variation = "RecorteMutedText"
-		page_number.autowrap_mode = TextServer.AUTOWRAP_OFF
-		page_number.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-		var previous_page := _button("Anterior",pagination,func():team_page-=1;_show_collection())
-		var next_page := _button("Próxima",pagination,func():team_page+=1;_show_collection())
-		Hud.secondary_button(previous_page)
-		Hud.secondary_button(next_page)
-		previous_page.disabled = team_page == 0
-		next_page.disabled = team_page == team_pages-1
-	for partner in player.partners.slice(team_page*team_capacity,(team_page+1)*team_capacity):
-		var card=load("res://scripts/campaign/hud_result_plate.gd").new()
-		var selected:bool=partner.id==player.get("equippedPartnerId", "")
-		card.accent=Hud.CYAN if selected else Hud.Tokens.TINTA_3
-		list.add_child(card)
-		var row := HBoxContainer.new()
-		row.add_theme_constant_override("separation", 20)
-		card.add_child(row)
-		var art_id := CompanionFollow.combat_art_id(partner.modelId)
-		var portrait := TextureRect.new()
-		if not content.combat.has(art_id):
-			portrait.texture = CompanionFollow.overworld_portrait(partner.modelId)
-			art_id = "rabbito"
-		if portrait.texture == null:
-			var art: Dictionary = content.combat[art_id]
-			portrait.texture = load("res://scripts/campaign/battle_ink.gd").portrait(load("res://assets/campaign/" + art.image), art_id)
-		portrait.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-		portrait.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-		portrait.custom_minimum_size = Vector2(144, 118)
-		row.add_child(portrait)
-		if preload("res://scripts/campaign/mount_quest.gd").capable(partner):
-			var mount_icon:=TextureRect.new()
-			mount_icon.name="MountCapability"
-			mount_icon.texture=load("res://assets/ui/mount-capability.svg")
-			mount_icon.custom_minimum_size=Vector2(30,30)
-			mount_icon.expand_mode=TextureRect.EXPAND_IGNORE_SIZE
-			mount_icon.stretch_mode=TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-			mount_icon.size_flags_vertical=Control.SIZE_SHRINK_CENTER
-			mount_icon.tooltip_text="Pode ser montado · requer 1 HP e armação intacta" if preload("res://scripts/campaign/mount_quest.gd").healthy(partner) else "Montaria derrotada · repare Linha e Armação antes de montar"
-			if not preload("res://scripts/campaign/mount_quest.gd").healthy(partner):mount_icon.modulate=Hud.Tokens.MUTED_ICON
-			row.add_child(mount_icon)
-		var details := VBoxContainer.new()
-		details.add_theme_constant_override("separation",6)
-		details.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		row.add_child(details)
-		var condition: Dictionary = partner.get("condition", {"line": 100, "structure": 100})
-		var level: int = EncounterView.Model.level_for_xp(partner.get("xp", 0))
-		if selected:
-			_label("PARCEIRO ATIVO",details,16).theme_type_variation="RecorteAccentText"
-		var partner_title:=_label("%s · Nv. %d" % [partner.get("personalName", partner.modelId), level], details,26)
-		partner_title.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
-		partner_title.tooltip_text=partner_title.text
-		for stat in [["Linha",condition.line,Hud.LINE],["Armação",condition.structure,Hud.GOLD]]:
-			var stat_row:=HBoxContainer.new()
-			details.add_child(stat_row)
-			_label("%s · %d%%"%[stat[0],stat[1]],stat_row,15).custom_minimum_size.x=140
-			var bar:=ProgressBar.new()
-			bar.value=clampf(stat[1],0,100)
-			bar.show_percentage=false
-			bar.size_flags_horizontal=Control.SIZE_EXPAND_FILL
-			bar.size_flags_vertical=Control.SIZE_SHRINK_CENTER
-			bar.custom_minimum_size.y=8
-			var fill:=StyleBoxFlat.new()
-			fill.bg_color=stat[2]
-			bar.add_theme_stylebox_override("fill",fill)
-			stat_row.add_child(bar)
-		var progress := ProgressBar.new()
-		progress.theme_type_variation="RecorteXPBar"
-		var xp: int = partner.get("xp", 0)
-		var previous: int = EncounterView.Model.xp_for_level(level)
-		var threshold: int = EncounterView.Model.xp_for_level(level+1) if level<50 else previous+1
-		progress.max_value = threshold - previous
-		progress.value = xp - previous if level<50 else progress.max_value
-		progress.show_percentage = false
-		progress.custom_minimum_size.y = 12
-		details.add_child(progress)
-		_label("Nível máximo" if level == 50 else "%d / %d XP para o próximo nível" % [xp - previous, threshold - previous], details, 16).theme_type_variation="RecorteMutedText"
-		var id: String = partner.id
-		# Evolução: disponível pelo nível; o jogador confirma e escolhe o ramo.
-		var Evo = preload("res://scripts/campaign/evolution.gd")
-		if not Evo.next_forms(partner.modelId).is_empty():
-			var evolve := _button("Evoluir",details,func():_show_evolution(id))
-			evolve.name="Evolve"
-		var care := _button("Cuidar",details,func():_show_partner_care(id))
-		Hud.secondary_button(care)
-		care.disabled = session.snapshot().checkpoint.get("kind","") != "world"
-		if not selected:
-			var action_space := Hud.focus_space(row)
-			action_space.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-			var button := _button("Escolher parceiro", action_space, func():
-				if _result(exploration.equip(id)): _show_collection())
-			button.custom_minimum_size.x = 256
-	if player.partners.is_empty():_label("Sua equipe começa com o primeiro elo. Continue sua história com o professor.",list,22)
-	var footer:=HBoxContainer.new()
-	footer.add_theme_constant_override("separation",32) # the focused button shifts right and grows its rabiola (see Hud.focus_space)
-	page.add_child(footer)
-	_button("Voltar", footer, _return_to_game).custom_minimum_size.x=180
-	var bank := _button("Banco e depósito", footer, _show_partner_bank)
-	bank.custom_minimum_size.x=250
-	Hud.secondary_button(bank)
+	sound.play_event("inventory.inspect")
+	_clear("page:EQUIPE")
+	page = VBoxContainer.new()
+	page.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	add_child(page)
+	var view := preload("res://scripts/campaign/hud_team_carretel.gd").new()
+	view.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	view.player = session.snapshot().player
+	view.content = content
+	view.page_index = team_page
+	view.load_state = team_load_state
+	view.selected_id = view.player.get("equippedPartnerId","")
+	view.care_available = session.snapshot().checkpoint.get("kind","") == "world"
+	page.add_child(view)
+	view.chosen.connect(func(action: String, id: String):
+		team_page = view.page_index
+		match action:
+			"back": _return_to_game()
+			"bank": _show_partner_bank()
+			"retry": team_load_state="ready"; _show_collection()
+			"rewards": _show_pending_rewards()
+			"dex": _show_soul_dex()
+			"evolve": _show_evolution(id)
+			"care": _show_partner_care(id)
+			"equip":
+				if _result(exploration.equip(id)): _show_collection()
+	)
+
+func _show_soul_dex() -> void:
+	if not _remember_world_position(): return
+	_clear("page:SOULMONSTER DEX")
+	page=VBoxContainer.new()
+	page.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	add_child(page)
+	var dex := preload("res://scripts/campaign/hud_soul_dex.gd").new()
+	dex.size_flags_vertical=Control.SIZE_EXPAND_FILL
+	dex.player=session.snapshot().player
+	dex.reduced_motion=preferences.reduced_motion
+	var equipped: String=CompanionFollow.equipped_model(dex.player)
+	if not equipped.is_empty():
+		dex.selected_id=preload("res://scripts/campaign/soul_dex.gd").canonical(equipped)
+		var row: Dictionary=preload("res://scripts/campaign/soul_dex.gd").entry(equipped)
+		if not row.is_empty(): dex.page_index=int(preload("res://scripts/campaign/soul_dex.gd").data().entries.find(row)/12)
+	page.add_child(dex)
+	dex.closed.connect(_show_collection)
+	dex.favorite_requested.connect(func(id: String):
+		var saved: Dictionary=session.snapshot()
+		var favorites: Array=saved.player.get("dexFavorites",[]).duplicate()
+		if id in favorites: favorites.erase(id)
+		else: favorites.append(id)
+		saved.player.dexFavorites=favorites
+		if _result(session.checkpoint(saved.checkpoint,saved.player)): dex.refresh_player(session.snapshot().player)
+	)
 
 func _show_partner_bank() -> void:
 	if is_instance_valid(battle) or is_instance_valid(workshop) or flow_busy or opening_busy:
@@ -2454,10 +2469,17 @@ func _show_evolution(partner_id: String) -> void:
 	var options: Array = Evo.next_forms(partner.modelId)
 	_label("Confira os caminhos de evolução de %s." % name, page, 20)
 	_label("Nível, experiência e condição continuam os mesmos. A nova forma ganha força nos atributos de batalha.", page, 16).theme_type_variation = "RecorteMutedText"
-	var row := HBoxContainer.new()
-	row.add_theme_constant_override("separation", 18)
-	row.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	page.add_child(row)
+	var scroll := ScrollContainer.new()
+	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	scroll.follow_focus = true
+	page.add_child(scroll)
+	var row := GridContainer.new()
+	row.columns = mini(options.size(), 3 if size.x >= 1100 else 2)
+	row.add_theme_constant_override("h_separation", 18)
+	row.add_theme_constant_override("v_separation", 18)
+	row.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	scroll.add_child(row)
 	var first: Button
 	for form_id in options:
 		var form: Dictionary = Evo.form(form_id)
@@ -2467,11 +2489,10 @@ func _show_evolution(partner_id: String) -> void:
 		var column := VBoxContainer.new()
 		column.add_theme_constant_override("separation", 8)
 		card.add_child(column)
-		var art := TextureRect.new()
-		art.texture = _partner_portrait(form_id)
-		art.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-		art.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-		art.custom_minimum_size = Vector2(150, 150) if options.size() > 3 else Vector2(220, 220)
+		var art := preload("res://scripts/campaign/evolution_pixel_sprite.gd").new()
+		art.model_id = form_id
+		art.custom_minimum_size = Vector2(112, 112)
+		art.size_flags_vertical = Control.SIZE_EXPAND_FILL
 		column.add_child(art)
 		_label(str(form.name), column, 24)
 		_label("%s · +%d%% atributos" % [str(Evo.data().stages[form.stage].name), int(form.bonus)], column, 15).theme_type_variation = "RecorteMutedText"
@@ -2490,7 +2511,7 @@ func _confirm_evolution(partner_id: String, form_id: String) -> void:
 	if partner.is_empty() or form_id not in Evo.next_forms(partner.modelId): return
 	_simple_page("EVOLUIR?", true)
 	_label("%s  →  %s" % [partner.personalName, Evo.display_name(form_id)], page, 26)
-	_evolution_pair(_partner_portrait(partner.modelId), _partner_portrait(form_id), true)
+	_evolution_pair(partner.modelId, form_id, true)
 	var eligible := true
 	for row: Dictionary in Evo.requirements(player, partner, form_id):
 		_label(("✓  " if row.met else "○  ") + row.text, page, 17)
@@ -2504,22 +2525,18 @@ func _confirm_evolution(partner_id: String, form_id: String) -> void:
 	Hud.secondary_button(cancel)
 	Hud.focus_later(confirm if eligible else cancel)
 
-func _evolution_pair(before: Texture2D, after: Texture2D, silhouette: bool = false) -> void:
+func _evolution_pair(before: String, after: String, silhouette: bool = false) -> void:
 	var row := HBoxContainer.new()
 	row.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	page.add_child(row)
 	for index in 2:
-		var art := TextureRect.new()
-		art.texture = before if index == 0 else after
-		art.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-		art.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-		art.custom_minimum_size = Vector2(140, 150)
+		var art := preload("res://scripts/campaign/evolution_pixel_sprite.gd").new()
+		art.model_id = before if index == 0 else after
+		art.ink = -1.0 if silhouette and index == 1 else 0.0
+		art.frozen = silhouette and index == 1
+		art.custom_minimum_size = Vector2(112, 112)
 		art.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		art.size_flags_vertical = Control.SIZE_EXPAND_FILL
-		if silhouette and index == 1:
-			var material := ShaderMaterial.new()
-			material.shader = preload("res://shaders/evolution_silhouette.gdshader")
-			art.material = material
 		row.add_child(art)
 
 var _evolution_running := false
@@ -2541,22 +2558,24 @@ func _execute_evolution(partner_id: String, form_id: String) -> void:
 	if preferences.reduced_motion:
 		_show_evolution_result(result)
 		return
-	_simple_page("SANTUÁRIO DA LINHA DA ALMA", true)
+	_clear("evolution:ritual")
+	page = VBoxContainer.new()
+	page.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	add_child(page)
+	if is_instance_valid(save_status): save_status.hide()
 	var ritual := preload("res://scripts/campaign/evolution_ritual.gd").new()
-	ritual.before = _partner_portrait(result.from)
-	ritual.after = _partner_portrait(result.to)
+	ritual.source_form = result.from
 	ritual.target_form = result.to
 	ritual.sound = sound
 	ritual.finished.connect(func(): _show_evolution_result(result), CONNECT_ONE_SHOT)
 	page.add_child(ritual)
-	var skip := _button("Pular animação", page, ritual.skip)
-	Hud.focus_later(skip)
 
 func _show_evolution_result(result: Dictionary) -> void:
+	if is_instance_valid(save_status): save_status.show()
 	_evolution_running = false
 	var Evo = preload("res://scripts/campaign/evolution.gd")
 	_simple_page("EVOLUÇÃO CONCLUÍDA!", true)
-	_evolution_pair(_partner_portrait(result.from), _partner_portrait(result.to))
+	_evolution_pair(result.from, result.to)
 	_label("%s  →  %s" % [Evo.display_name(result.from), Evo.display_name(result.to)], page, 25)
 	var model = preload("res://scripts/campaign/encounter_model.gd")
 	var level := int(model.level_for_xp(result.partner.xp))
@@ -2768,29 +2787,40 @@ func _show_bag() -> void:
 	if not _remember_world_position(): return
 	sound.play_event("inventory.bag")
 	var player: Dictionary = session.snapshot().player
-	_simple_page("MOCHILA",true)
-	_label("%d moedas · Materiais e lembranças da sua jornada"%player.coins,page,18).add_theme_color_override("font_color",Hud.GOLD)
-	var inventory_view = load("res://scripts/campaign/hud_inventory.gd").new()
-	inventory_view.care_available=session.snapshot().checkpoint.get("kind","")=="world"
-	inventory_view.mount_available=session.snapshot().checkpoint.get("kind","")=="world" and session.snapshot().checkpoint.get("scene","") not in ["professor-home","kite-shop","kael-home"]
-	inventory_view.care_requested.connect(func():_show_partner_care())
+	_clear("page:MOCHILA")
+	page = VBoxContainer.new()
+	page.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	add_child(page)
+	var inventory_view := preload("res://scripts/campaign/hud_bag_carretel.gd").new()
+	inventory_view.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	inventory_view.care_available = not player.partners.is_empty() and session.snapshot().checkpoint.get("kind","") == "world"
+	inventory_view.mount_available = session.snapshot().checkpoint.get("kind","") == "world" and session.snapshot().checkpoint.get("scene","") not in ["professor-home","kite-shop",KaelInterior.LOWER,KaelInterior.UPPER]
+	inventory_view.care_requested.connect(func(): _show_partner_care())
 	inventory_view.mount_requested.connect(_use_mount_item)
+	inventory_view.module_requested.connect(_read_heleana_module)
+	inventory_view.back_requested.connect(_return_to_game)
 	inventory_view.inventory = player.inventory
-	inventory_view.reduced_motion=preferences.reduced_motion
+	inventory_view.reduced_motion = preferences.reduced_motion
 	page.add_child(inventory_view)
 	inventory_view.retry_requested.connect(func():
-		var fresh:Dictionary=session.snapshot().get("player",{})
-		if not fresh.get("inventory") is Dictionary:inventory_view.set_load_state("error");return
-		inventory_view.inventory=fresh.inventory
+		var fresh: Dictionary = session.snapshot().get("player",{})
+		if not fresh.get("inventory") is Dictionary: inventory_view.set_load_state("error"); return
+		inventory_view.inventory = fresh.inventory
 		inventory_view.set_load_state("ready"))
-	var footer:=HBoxContainer.new()
-	footer.add_theme_constant_override("separation",32) # the focused button shifts right and grows its rabiola (see Hud.focus_space)
-	page.add_child(footer)
-	_button("Voltar", footer, _return_to_game).custom_minimum_size.x=180
-	var care_button:=_button("Cuidar do parceiro",footer,func():_show_partner_care())
-	care_button.disabled=player.partners.is_empty() or session.snapshot().checkpoint.get("kind","")!="world"
-	Hud.input_hint(footer,"guard","Aba anterior")
-	Hud.input_hint(footer,"line","Próxima aba")
+
+func _read_heleana_module()->void:
+	var letter=preload("res://scripts/campaign/heleana_letter.gd")
+	var result:Dictionary=letter.read_records(session)
+	if result.status=="mother_stopped":
+		_notice("Mãe: Kael! Esses registros são pessoais. Entrega o módulo para o professor, por favor.")
+		return
+	if result.status not in ["ok","already_applied"]:
+		_notice(_error(result.status))
+		return
+	var dialog:=_dialog("Módulo almático · registros de Heleana",letter.TEXT,"Fechar registros")
+	dialog.show_portraits=false
+	dialog.confirmed.connect(dialog.queue_free)
+	dialog.popup_centered()
 
 func _show_map() -> void:
 	if load("res://scripts/campaign/bosque_campaign.gd").available(session.snapshot().get("player",{})):
@@ -3269,10 +3299,6 @@ func _controller_changed(device: int, connected: bool) -> void:
 	Controls.use_keyboard()
 	if is_instance_valid(battle): _pause_game()
 	if is_instance_valid(workshop): workshop._pause()
-	for child in get_children():
-		if child.get_script() == FlightView:
-			child.paused = true
-			child.resume_button.show()
 	if not session.snapshot().is_empty(): _notice("Controle desconectado. Conecte novamente ou continue pelo teclado.")
 
 func _show_morro() -> void:
@@ -3858,7 +3884,7 @@ func _show_retalho_trust()->void:
 				var candidate:Vector2=subject+offset
 				if not park.model.clear_segment(at,candidate) or not service.near(scene,candidate):continue
 				park.player=candidate;at=candidate;park._refresh_positions();break
-	if n==7 and p.partners.size()>=service.CAPACITY:
+	if n==7 and p.partners.size()>=service.CAPACITY and service.can_recruit(p):
 		_show_retalho_bank();return
 	var entry:Dictionary=service.nodes()[n]
 	flow_busy=true
@@ -3878,9 +3904,14 @@ func _show_retalho_trust()->void:
 			tween.tween_interval(.4)
 			tween.tween_property(actor.root,"position",original+approach,.85).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 	var generation:=opening_generation
-	var dialog:=_dialog(entry.title,entry.text,"Proteger Retalho" if n==5 else "Acolher Retalho" if n==7 else "Continuar","Continuar depois")
+	var choices:Array=[]
+	var dialogue_text:String=entry.text
 	if n==7:
-		dialog.options=[{"id":"accept","text":"Acolher Retalho"},{"id":"refuse","text":"Não formar esse laço"},{"id":"later","text":"Decidir depois","safe":true}]
+		choices=[{"id":"refuse","text":"Levar Retalho de volta para minha mãe"},{"id":"later","text":"Decidir depois","safe":true}] if not service.can_recruit(p) else [{"id":"accept","text":"Acolher Retalho"},{"id":"refuse","text":"Não formar esse laço"},{"id":"later","text":"Decidir depois","safe":true}]
+		if not service.can_recruit(p):
+			dialogue_text="Kael: Retalho… eu acessei os registros do módulo. Você é a companheira que minha mãe perdeu. Ela ainda guarda sua rabiola. Quero levar você até ela."
+	var dialog:=_dialog(entry.title,dialogue_text,"Proteger Retalho" if n==5 else "Acolher Retalho" if n==7 else "Continuar","Continuar depois",choices)
+	if n==7:
 		dialog.choice_selected.connect(func(id:String):
 			if not TutorialStaging.valid(self,generation):return
 			if id=="accept":dialog.confirmed.emit()

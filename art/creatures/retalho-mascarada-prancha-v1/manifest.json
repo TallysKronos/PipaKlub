@@ -1,0 +1,51 @@
+{
+  "id": "retalho-mascarada",
+  "cell": [
+    112,
+    112
+  ],
+  "anchor": [
+    56,
+    100
+  ],
+  "views": [
+    "sw",
+    "nw"
+  ],
+  "scale": 1,
+  "source": "art/creatures/soulmonsters-overworld-v2/retalho-mascarada/duas-vistas.png",
+  "canonical_reference": "godot/assets/campaign/retalho-mascarada-v1/overworld.png",
+  "logical_height": 84,
+  "method": "ImageGen combined SW/NW animation sheet, palette/alpha/grid finalization in Aseprite",
+  "generation_count": 2,
+  "status": "integrado localmente; animações e percurso verificados no Godot",
+  "runtime_replaced": true,
+  "animations": {
+    "idle": {
+      "image": "idle.png",
+      "frames": 4,
+      "durations_ms": [
+        700,
+        260,
+        520,
+        420
+      ],
+      "loop": true
+    },
+    "walk": {
+      "image": "walk.png",
+      "frames": 6,
+      "durations_ms": [
+        140,
+        100,
+        110,
+        140,
+        100,
+        110
+      ],
+      "loop": true
+    }
+  },
+  "review_score": 7.5,
+  "blocking_findings": []
+}

@@ -1,0 +1,357 @@
+{
+  "prompt": [
+    16,
+    "25fb5296-b75d-4697-8486-6fd30798b66f",
+    {
+      "1": {
+        "class_type": "UNETLoader",
+        "inputs": {
+          "unet_name": "minimax_h3_ref2va_pruned_int8_convrot.safetensors",
+          "weight_dtype": "default"
+        }
+      },
+      "2": {
+        "class_type": "CLIPLoader",
+        "inputs": {
+          "clip_name": "qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors",
+          "type": "minimax",
+          "device": "default"
+        }
+      },
+      "3": {
+        "class_type": "VAELoader",
+        "inputs": {
+          "vae_name": "minimax_h3_video_vae_int8_convrot.safetensors"
+        }
+      },
+      "4": {
+        "class_type": "VAELoader",
+        "inputs": {
+          "vae_name": "minimax_h3_audio_vae_fp32.safetensors"
+        }
+      },
+      "5": {
+        "class_type": "LoadImage",
+        "inputs": {
+          "image": "mormaco-v1-deep-free.png"
+        }
+      },
+      "7": {
+        "class_type": "LoadImage",
+        "inputs": {
+          "image": "mormaco-v1-deep-bound.png"
+        }
+      },
+      "8": {
+        "class_type": "MiniMaxH3ReferenceToVideo",
+        "inputs": {
+          "clip": [
+            "2",
+            0
+          ],
+          "vae": [
+            "3",
+            0
+          ],
+          "audio_vae": [
+            "4",
+            0
+          ],
+          "prompt": "Original Soulmonsters SIMPLE CLASSIC HAND-DRAWN 2D ANIME CEL FILM.\nClean black ink, solid flat local colors, one hard cel shadow, graphic foliage masses and sparse water ripple arcs. No painterly textures, 3D, gradients or pixel art.\n<Picture 1> is the opening frame and exact deep swamp lake geography. <Picture 2> is the same creature AFTER possession, not a second creature. <Picture 3> is Kael's closing reaction on the same near bank. <Picture 4> is the INTERMEDIATE possession state around second 5, before Picture 2, not another creature.\nONE 12 SECOND CINEMATIC SEQUENCE, consistent screen axis: small Kael on the near LEFT dry bank looks RIGHT across opaque dark deep water at gigantic Mormaco. Mormaco faces LEFT. Never move Kael into the lake. Mormaco is mostly SUBMERGED: only his broad head and upper shell break the water; ALL legs, claws, belly and tail remain invisible underwater for the entire shot. No bottom, no island, no standing in shallows.\n0-3 seconds: begin from Picture 1. Slow ominous push forward as a large ripple reaches the near bank. Mormaco lifts his broad head only a little and blinks his amber eye; two turquoise geysers spout with simple white steam. He dwarfs Kael. Minimal restrained hand-drawn motion, water swells around neck and shell, no extra body parts emerging.\n3-8 seconds: a thin black control line sweeps in from offscreen upper right, coils over shell plates, braids itself into dark cords with sparse violet filaments and tightens a central knot between the two geysers. Around second 5 match Picture 4: still magenta head and ochre jaw, eyes shut, muzzle lifts and mouth opens in a painful short animal roar as magenta marks crawl over shell. Jets still have white steam. Then jaw closes, head lowers, the same head darkens to deep plum, jaw gray-lavender, shell blue-black, cream diamonds become magenta, eye opens violet. Two water jets become cyan-violet and WHITE steam becomes DARK indigo steam with violet edges. Match Picture 2 by second 8. This is a visible gradual change of palette, expression and bindings, not another creature popping into existence. Water reflects a few flat violet shapes. No operator or villain shown, no explosions, no legs emerging.\n8-12 seconds: camera makes one motivated fast but readable pan left along the shore and pushes to Kael's medium closeup in Picture 3, preserving his rightward eyeline. He inhales, firms his brow, grips his wooden kite spool and draws the line taut toward offscreen RIGHT, ready to protect his partner. Do not transform Kael or his clothes. End with a short living hold, subtle breath and hair motion. No dialogue, titles, subtitles, HUD, logo, montage or crossfade slideshow. Natural wet rumble, water surges, cord tightening, geyser hiss and one quiet startled breath. No speech, no music. All motion is actual 2D character and water articulation, not image zoom alone.",
+          "width": 864,
+          "height": 480,
+          "length": 288,
+          "ref_image_size": "match",
+          "ref_images.ref_image_0": [
+            "5",
+            0
+          ],
+          "ref_images.ref_image_1": [
+            "7",
+            0
+          ],
+          "ref_images.ref_image_2": [
+            "19",
+            0
+          ],
+          "ref_images.ref_image_3": [
+            "22",
+            0
+          ]
+        }
+      },
+      "9": {
+        "class_type": "MiniMaxH3AddGuide",
+        "inputs": {
+          "positive": [
+            "8",
+            0
+          ],
+          "latent": [
+            "8",
+            1
+          ],
+          "vae": [
+            "3",
+            0
+          ],
+          "image": [
+            "5",
+            0
+          ],
+          "frame_idx": 0
+        }
+      },
+      "10": {
+        "class_type": "BasicGuider",
+        "inputs": {
+          "model": [
+            "1",
+            0
+          ],
+          "conditioning": [
+            "21",
+            0
+          ]
+        }
+      },
+      "11": {
+        "class_type": "RandomNoise",
+        "inputs": {
+          "noise_seed": 2112026001
+        }
+      },
+      "12": {
+        "class_type": "KSamplerSelect",
+        "inputs": {
+          "sampler_name": "res_multistep"
+        }
+      },
+      "13": {
+        "class_type": "BasicScheduler",
+        "inputs": {
+          "model": [
+            "1",
+            0
+          ],
+          "scheduler": "beta",
+          "steps": 20,
+          "denoise": 1.0
+        }
+      },
+      "14": {
+        "class_type": "SamplerCustomAdvanced",
+        "inputs": {
+          "noise": [
+            "11",
+            0
+          ],
+          "guider": [
+            "10",
+            0
+          ],
+          "sampler": [
+            "12",
+            0
+          ],
+          "sigmas": [
+            "13",
+            0
+          ],
+          "latent_image": [
+            "8",
+            1
+          ]
+        }
+      },
+      "15": {
+        "class_type": "VAEDecode",
+        "inputs": {
+          "samples": [
+            "14",
+            0
+          ],
+          "vae": [
+            "3",
+            0
+          ]
+        }
+      },
+      "16": {
+        "class_type": "VAEDecodeAudio",
+        "inputs": {
+          "samples": [
+            "14",
+            0
+          ],
+          "vae": [
+            "4",
+            0
+          ]
+        }
+      },
+      "17": {
+        "class_type": "CreateVideo",
+        "inputs": {
+          "images": [
+            "15",
+            0
+          ],
+          "audio": [
+            "16",
+            0
+          ],
+          "fps": 24.0
+        }
+      },
+      "18": {
+        "class_type": "SaveVideo",
+        "inputs": {
+          "video": [
+            "17",
+            0
+          ],
+          "filename_prefix": "SoulmonstersMormaco/lago-profundo-v1",
+          "format": "auto",
+          "format.codec": "auto",
+          "codec": "auto"
+        }
+      },
+      "19": {
+        "class_type": "LoadImage",
+        "inputs": {
+          "image": "mormaco-v1-kael.png"
+        }
+      },
+      "22": {
+        "class_type": "LoadImage",
+        "inputs": {
+          "image": "mormaco-v1-transition.png"
+        }
+      },
+      "23": {
+        "class_type": "MiniMaxH3AddGuide",
+        "inputs": {
+          "positive": [
+            "9",
+            0
+          ],
+          "latent": [
+            "8",
+            1
+          ],
+          "vae": [
+            "3",
+            0
+          ],
+          "image": [
+            "22",
+            0
+          ],
+          "frame_idx": 120
+        }
+      },
+      "20": {
+        "class_type": "MiniMaxH3AddGuide",
+        "inputs": {
+          "positive": [
+            "23",
+            0
+          ],
+          "latent": [
+            "8",
+            1
+          ],
+          "vae": [
+            "3",
+            0
+          ],
+          "image": [
+            "7",
+            0
+          ],
+          "frame_idx": 192
+        }
+      },
+      "21": {
+        "class_type": "MiniMaxH3AddGuide",
+        "inputs": {
+          "positive": [
+            "20",
+            0
+          ],
+          "latent": [
+            "8",
+            1
+          ],
+          "vae": [
+            "3",
+            0
+          ],
+          "image": [
+            "19",
+            0
+          ],
+          "frame_idx": -1
+        }
+      }
+    },
+    {
+      "client_id": "mormaco-cinematic-v1",
+      "create_time": 1793666075181
+    },
+    [
+      "18"
+    ]
+  ],
+  "outputs": {
+    "18": {
+      "images": [
+        {
+          "filename": "lago-profundo-v1_00001_.mp4",
+          "subfolder": "SoulmonstersMormaco",
+          "type": "output"
+        }
+      ],
+      "animated": [
+        true
+      ]
+    }
+  },
+  "status": {
+    "status_str": "success",
+    "completed": true,
+    "messages": [
+      [
+        "execution_start",
+        {
+          "prompt_id": "25fb5296-b75d-4697-8486-6fd30798b66f",
+          "timestamp": 1793666075183
+        }
+      ],
+      [
+        "execution_cached",
+        {
+          "nodes": [],
+          "prompt_id": "25fb5296-b75d-4697-8486-6fd30798b66f",
+          "timestamp": 1793666076042
+        }
+      ],
+      [
+        "execution_success",
+        {
+          "prompt_id": "25fb5296-b75d-4697-8486-6fd30798b66f",
+          "timestamp": 1793667130383
+        }
+      ]
+    ]
+  },
+  "meta": {
+    "18": {
+      "node_id": "18",
+      "display_node": "18",
+      "parent_node": null,
+      "real_node_id": "18"
+    }
+  }
+}

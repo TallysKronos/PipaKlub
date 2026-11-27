@@ -19,6 +19,7 @@ static func build(view) -> void:
  details(view)
  var ambience:=preload("res://scripts/overworld/submerged_ambience.gd").new();ambience.model=view.model;view.actors.add_child(ambience)
 static func prop(view,p:Dictionary) -> void:
+ if preload("res://scripts/overworld/kronasta_blender.gd").place(view,p):return
  var kind:String=str(p.props.get("variante","rocha"))
  var path:String="res://assets/overworld/kits/cavernas-v3/props/rocha-solta.png" if kind=="rocha" else BASE+kind+".png"
  if not ResourceLoader.exists(path):return

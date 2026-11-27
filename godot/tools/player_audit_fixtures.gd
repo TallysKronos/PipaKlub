@@ -103,16 +103,13 @@ static func show(front: Control, id: String) -> void:
 	# would otherwise clear a notice the fixture posts right after.
 	elif str(saved.checkpoint.get("scene","")) in ParkCheckpoint.MAPS and saved.checkpoint.kind == "world": front._show_park()
 	else: front._show_saved()
-	if id.begins_with("lesson-"):
-		for child in front.get_children():
-			if child.get_script() == front.FlightView:
-				child.model.complete = id.ends_with("-complete")
-				child._process(0)
-				child.set_process(false)
-				if id.ends_with("-paused"):
-					child.paused = true
-					child.resume_button.show()
-					child.resume_button.grab_focus()
+	if id.begins_with("lesson-") and is_instance_valid(front.battle):
+		var duel: Control = front.battle
+		if id.ends_with("-complete"): duel.model.outcome = "won"
+		duel.paused = id.ends_with("-paused")
+		duel._physics_process(0)
+		duel.set_physics_process(false)
+		if duel.paused: duel.resume_button.grab_focus()
 	if id == "workshop-paused": front.workshop._pause()
 	if id == "workshop-cancel":
 		front.workshop._pause()

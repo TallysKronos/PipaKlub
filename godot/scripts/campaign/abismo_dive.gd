@@ -52,4 +52,4 @@ func _update(_delta: float) -> void:
 	ride.position = view.avatar.position + Vector2(0, LIFT + 4.0)
 	var size: Vector2 = view.get_viewport_rect().size / view.camera.zoom
 	depth_layer.size = size
-	depth_layer.position = -size * .5
+	depth_layer.global_position = view.camera.get_screen_center_position() - size * .5

@@ -47,6 +47,19 @@ func _physics_process(delta: float) -> void:
 		return
 	super._physics_process(delta)
 
+const ProfessorExteriorV2 = preload("res://scripts/overworld/professor_exterior_v2.gd")
+
+func resolve_step(origin:Dictionary,next:Vector2) -> Dictionary:
+	var resolved:Dictionary=super.resolve_step(origin,next)
+	if resolved.p==origin.p:return resolved
+	# Também conferir juntas internas à célula: o piso da fachada tem apoios próprios.
+	var before := ProfessorExteriorV2.added_height(origin.p)
+	var after := ProfessorExteriorV2.added_height(resolved.p)
+	if absf(after-before)>8.5:return origin
+	for offset in [Vector2(RADIUS,0),Vector2(-RADIUS,0),Vector2(0,RADIUS),Vector2(0,-RADIUS)]:
+		if absf(ProfessorExteriorV2.added_height(resolved.p+offset)-after)>9:return origin
+	return resolved
+
 func _goal() -> Dictionary:
 	var p := Vector2(6.8,-.65) if not greeted.has("assis") else Vector2(25.8,-.6) if not greeted.has("lia") else Vector2(22,18.5)
 	return {"p":p,"h":world.support(p)}

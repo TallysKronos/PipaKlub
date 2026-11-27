@@ -301,7 +301,7 @@ def area_d():
     p.rect(cu(5), 0, cu(6) + CORR - 1, 0, "grama", bands[0])
     for u, v in [(cu(3), cv(0)), (cu(8) + 1, cv(0)), (cu(3), cv(2) + 1), (cu(8) + 1, cv(2) + 1)]:
         p.prop("coral", u, v, 2, 2, "Coral da arena")
-    p.prop("espirao", cu(3) + 3, cv(1), 2, 2, "Espirão da arena")
+    p.prop("espirao", cu(5) + 1, cv(1) - 1, 2, 2, "Trono de coral")
     p.prop("espirao", cu(7) + 2, cv(1), 2, 2, "Espirão da arena")
     boss_u, boss_v = cu(5) + 3, cv(1) + 1
     p.event("npc", "Coromar", boss_u, boss_v, {"acao": "abismoBoss", "storySpritePath": "res://assets/campaign/abismo-v1/coromar.png", "ocultar_apos": "abismoCoromarVencido", "bloqueia": True})

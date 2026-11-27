@@ -1,0 +1,230 @@
+{
+  "1": {
+    "class_type": "UNETLoader",
+    "inputs": {
+      "unet_name": "minimax_h3_ref2va_pruned_int8_convrot.safetensors",
+      "weight_dtype": "default"
+    }
+  },
+  "2": {
+    "class_type": "CLIPLoader",
+    "inputs": {
+      "clip_name": "qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors",
+      "type": "minimax",
+      "device": "default"
+    }
+  },
+  "3": {
+    "class_type": "VAELoader",
+    "inputs": {
+      "vae_name": "minimax_h3_video_vae_int8_convrot.safetensors"
+    }
+  },
+  "4": {
+    "class_type": "VAELoader",
+    "inputs": {
+      "vae_name": "minimax_h3_audio_vae_fp32.safetensors"
+    }
+  },
+  "5": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "gollia-v1-02-azulao-tensao.png"
+    }
+  },
+  "7": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "gollia-v1-03-azulfazo-revelacao.png"
+    }
+  },
+  "8": {
+    "class_type": "MiniMaxH3ReferenceToVideo",
+    "inputs": {
+      "clip": [
+        "2",
+        0
+      ],
+      "vae": [
+        "3",
+        0
+      ],
+      "audio_vae": [
+        "4",
+        0
+      ],
+      "prompt": "Original Soulmonsters BASIC OLD HAND-DRAWN 2D ANIME film. Clean ink contours, solid flat local colors, ONE hard cel shadow, simple graphic background. No texture, gradients, 3D, pixel art, captions, words, HUD, logo, montage or slideshow. Real hand-drawn character articulation, not scaling a still. Daylight at the industrial warehouse: orange brick, teal corrugated roof, closed blue-green shutter, raised concrete terrace above turquoise canal with teal/gold boilers. Keep geography and costume consistent. Gollia is the large stocky TAN teenage BOY with navy hair and one curved BLUE forelock, navy polo with broad cream CLOUD stripe, blue shorts, white wrist wraps. His kite spool is CHARCOAL BLACK WOOD wound with near-black violet thread; one taut line connects axle to creature. Preserve natural fingers and grip, one spool only. No villain uniform, extra people, extra creatures or extra limbs. No dialogue or music. Paper flutter, wind and wooden spool foley, no subtitles. <Picture 1> is START, little Azulao bound by thread. <Picture 2> is END, its evolved DARK AZULFAZO ATTACK FORM, not a second creature. ONE continuous eight-second transforming shot, no cut, dissolve or instant replacement. 0-2s: little royal blue/cream DIAMOND KITE BIRD jolts against line entering LOWER LEFT; two paper wings flap irregularly, cloud pennant whips, yellow beak opens in distress, black cords tighten at bamboo wing roots. 2-5s: visible anatomical EVOLUTION: diamond body elongates down into a strong feathered chest, head projects into hooked eagle profile, two taloned legs unfold below, the two wings extend into broad paper-feather wings, two crest feathers lengthen, cloud tail becomes two long ribbons. Smooth coherent growth of the SAME creature, only TWO wings/TWO legs/ONE head. Camera pulls back and tilts upward from below to accommodate the expanding wings and show Gollia cropped from behind at lower-left. Violet energy travels along structural folds but never hides the whole body in a flash. Royal blue becomes deep indigo, cream panels lavender, blue cloud scrolls magenta, eye violet, beak/talons muted ochre. Black-violet braided cords lace wing roots and form chest knot. 5-8s: match Picture 2. Giant Azulfazo throws both wings open in one forceful downbeat, paper and dust lift, tail follows a beat late, it cries out and glares down. Gollia braces his same black spool on dry terrace, partially cropped, never shrinking as a transformation. Keep attached wing joints and taut control line. Strong rushing air, paper creak, brief bird cry, no spoken words.",
+      "width": 864,
+      "height": 480,
+      "length": 192,
+      "ref_image_size": "match",
+      "ref_images.ref_image_0": [
+        "5",
+        0
+      ],
+      "ref_images.ref_image_1": [
+        "7",
+        0
+      ]
+    }
+  },
+  "9": {
+    "class_type": "MiniMaxH3AddGuide",
+    "inputs": {
+      "positive": [
+        "8",
+        0
+      ],
+      "latent": [
+        "8",
+        1
+      ],
+      "vae": [
+        "3",
+        0
+      ],
+      "image": [
+        "5",
+        0
+      ],
+      "frame_idx": 0
+    }
+  },
+  "10": {
+    "class_type": "BasicGuider",
+    "inputs": {
+      "model": [
+        "1",
+        0
+      ],
+      "conditioning": [
+        "19",
+        0
+      ]
+    }
+  },
+  "11": {
+    "class_type": "RandomNoise",
+    "inputs": {
+      "noise_seed": 2112026101
+    }
+  },
+  "12": {
+    "class_type": "KSamplerSelect",
+    "inputs": {
+      "sampler_name": "res_multistep"
+    }
+  },
+  "13": {
+    "class_type": "BasicScheduler",
+    "inputs": {
+      "model": [
+        "1",
+        0
+      ],
+      "scheduler": "beta",
+      "steps": 20,
+      "denoise": 1
+    }
+  },
+  "14": {
+    "class_type": "SamplerCustomAdvanced",
+    "inputs": {
+      "noise": [
+        "11",
+        0
+      ],
+      "guider": [
+        "10",
+        0
+      ],
+      "sampler": [
+        "12",
+        0
+      ],
+      "sigmas": [
+        "13",
+        0
+      ],
+      "latent_image": [
+        "8",
+        1
+      ]
+    }
+  },
+  "15": {
+    "class_type": "VAEDecode",
+    "inputs": {
+      "samples": [
+        "14",
+        0
+      ],
+      "vae": [
+        "3",
+        0
+      ]
+    }
+  },
+  "16": {
+    "class_type": "VAEDecodeAudio",
+    "inputs": {
+      "samples": [
+        "14",
+        0
+      ],
+      "vae": [
+        "4",
+        0
+      ]
+    }
+  },
+  "17": {
+    "class_type": "CreateVideo",
+    "inputs": {
+      "images": [
+        "15",
+        0
+      ],
+      "audio": [
+        "16",
+        0
+      ],
+      "fps": 24
+    }
+  },
+  "18": {
+    "class_type": "SaveVideo",
+    "inputs": {
+      "video": [
+        "17",
+        0
+      ],
+      "filename_prefix": "SoulmonstersGollia/02-evolucao",
+      "format": "auto",
+      "format.codec": "auto",
+      "codec": "auto"
+    }
+  },
+  "19": {
+    "class_type": "MiniMaxH3AddGuide",
+    "inputs": {
+      "positive": [
+        "9",
+        0
+      ],
+      "latent": [
+        "8",
+        1
+      ],
+      "vae": [
+        "3",
+        0
+      ],
+      "image": [
+        "7",
+        0
+      ],
+      "frame_idx": -1
+    }
+  }
+}

@@ -139,6 +139,8 @@ func checkpoint(checkpoint_data: Dictionary, player_data: Dictionary) -> Diction
 	var next := snapshot()
 	next.checkpoint = checkpoint_data.duplicate(true)
 	next.player = player_data.duplicate(true)
+	if checkpoint_data.get("kind") == "encounter" and next.player.get("encounter", {}).has("state") and next.player.encounter.get("id") != _snapshot.player.get("encounter", {}).get("id"):
+		preload("res://scripts/campaign/pipeiro_skills.gd").apply_battle(next.player, next.player.encounter.state)
 	# Receipts may only be added through commit_operation, never removed by a scene.
 	next.player.completedOperations = _snapshot.player.completedOperations.duplicate()
 	return _persist(_with_play_time(next))

@@ -1,0 +1,370 @@
+{
+  "errors": [],
+  "actions": {
+    "idle": [
+      {
+        "action": "idle",
+        "view": "sw",
+        "pose": 0,
+        "bounds": [
+          31,
+          45,
+          82,
+          100
+        ],
+        "colors": 19,
+        "opaque": 1552,
+        "components": [
+          1552
+        ],
+        "tiny": [],
+        "sha256": "f27b7b9f9ba88b4cbf77e4ce7241b6798e9e63fe64eb10711c78b10b8a91f32c"
+      },
+      {
+        "action": "idle",
+        "view": "nw",
+        "pose": 0,
+        "bounds": [
+          29,
+          45,
+          83,
+          100
+        ],
+        "colors": 19,
+        "opaque": 1367,
+        "components": [
+          1367
+        ],
+        "tiny": [],
+        "sha256": "11796838d8ea73dcabc9a3e1482833538771900d63d38ef198e2e203065f5fe8"
+      },
+      {
+        "action": "idle",
+        "view": "sw",
+        "pose": 1,
+        "bounds": [
+          31,
+          45,
+          81,
+          100
+        ],
+        "colors": 19,
+        "opaque": 1556,
+        "components": [
+          1556
+        ],
+        "tiny": [],
+        "sha256": "47ce7d5c9aab87c79fed608675e7ed4ff158e1272e1abb6d065179efe2bc61fa"
+      },
+      {
+        "action": "idle",
+        "view": "nw",
+        "pose": 1,
+        "bounds": [
+          30,
+          44,
+          83,
+          99
+        ],
+        "colors": 19,
+        "opaque": 1405,
+        "components": [
+          1405
+        ],
+        "tiny": [],
+        "sha256": "46bf0aa24fefafcb604815744b49f7bc86fa429e13b51bb493a015559ac05cf5"
+      },
+      {
+        "action": "idle",
+        "view": "sw",
+        "pose": 2,
+        "bounds": [
+          31,
+          45,
+          82,
+          100
+        ],
+        "colors": 19,
+        "opaque": 1548,
+        "components": [
+          1548
+        ],
+        "tiny": [],
+        "sha256": "7b53f8eed3811188c85bab3340b0000d0eebcd2a3c06e06a97f4e059aa2a56ee"
+      },
+      {
+        "action": "idle",
+        "view": "nw",
+        "pose": 2,
+        "bounds": [
+          29,
+          45,
+          83,
+          99
+        ],
+        "colors": 19,
+        "opaque": 1365,
+        "components": [
+          1365
+        ],
+        "tiny": [],
+        "sha256": "4616c4ec4e24a2525211f317f19c30c97a73b96f76508a7d12e47e273fd7e4c9"
+      },
+      {
+        "action": "idle",
+        "view": "sw",
+        "pose": 3,
+        "bounds": [
+          31,
+          46,
+          82,
+          100
+        ],
+        "colors": 19,
+        "opaque": 1538,
+        "components": [
+          1538
+        ],
+        "tiny": [],
+        "sha256": "2157389f76c05faea6b569a8bcbb772364cf43306259bc074956851133aee52e"
+      },
+      {
+        "action": "idle",
+        "view": "nw",
+        "pose": 3,
+        "bounds": [
+          29,
+          46,
+          82,
+          100
+        ],
+        "colors": 19,
+        "opaque": 1337,
+        "components": [
+          1337
+        ],
+        "tiny": [],
+        "sha256": "261fbf9cd8db6d0c9a088f5655088edc1de20a9a6b9e6f45fb25bc5636a129cd"
+      }
+    ],
+    "walk": [
+      {
+        "action": "walk",
+        "view": "sw",
+        "pose": 0,
+        "bounds": [
+          32,
+          47,
+          83,
+          100
+        ],
+        "colors": 19,
+        "opaque": 1461,
+        "components": [
+          1461
+        ],
+        "tiny": [],
+        "sha256": "8d1b5775f399934ecb3f7839824bd2c9109bd21871e1b511dbd8105ffbbb58a8"
+      },
+      {
+        "action": "walk",
+        "view": "nw",
+        "pose": 0,
+        "bounds": [
+          34,
+          45,
+          87,
+          98
+        ],
+        "colors": 19,
+        "opaque": 1401,
+        "components": [
+          1401
+        ],
+        "tiny": [],
+        "sha256": "b758e40025d4cb0324c86c7008875efb849de412c74b427c9a024b2e67890477"
+      },
+      {
+        "action": "walk",
+        "view": "sw",
+        "pose": 1,
+        "bounds": [
+          30,
+          47,
+          83,
+          99
+        ],
+        "colors": 19,
+        "opaque": 1395,
+        "components": [
+          1395
+        ],
+        "tiny": [],
+        "sha256": "157ce8da42a4a0d7232702af47fb58aa9274abca7850407cc24e102280343544"
+      },
+      {
+        "action": "walk",
+        "view": "nw",
+        "pose": 1,
+        "bounds": [
+          30,
+          45,
+          82,
+          98
+        ],
+        "colors": 19,
+        "opaque": 1382,
+        "components": [
+          1382
+        ],
+        "tiny": [],
+        "sha256": "c42938eaa59ed095506cfa82e6ab90f2c21b3d44c619ff89b53cfeded3281c90"
+      },
+      {
+        "action": "walk",
+        "view": "sw",
+        "pose": 2,
+        "bounds": [
+          30,
+          45,
+          81,
+          100
+        ],
+        "colors": 19,
+        "opaque": 1418,
+        "components": [
+          1418
+        ],
+        "tiny": [],
+        "sha256": "57e7d728daeb0bf3139b8fd3503cb41bb62ca1b22580de86ccc756e050b5dd70"
+      },
+      {
+        "action": "walk",
+        "view": "nw",
+        "pose": 2,
+        "bounds": [
+          26,
+          45,
+          80,
+          98
+        ],
+        "colors": 19,
+        "opaque": 1360,
+        "components": [
+          1360
+        ],
+        "tiny": [],
+        "sha256": "98b6812f4eec64484dce9eca026c9f40796e1e7edae6bb4b02e02b33f8c6a5ed"
+      },
+      {
+        "action": "walk",
+        "view": "sw",
+        "pose": 3,
+        "bounds": [
+          31,
+          47,
+          83,
+          99
+        ],
+        "colors": 19,
+        "opaque": 1392,
+        "components": [
+          1392
+        ],
+        "tiny": [],
+        "sha256": "e515d7652d3c002a9918b44da731047a21de49fab6b6ef9088e35f3e18a8607c"
+      },
+      {
+        "action": "walk",
+        "view": "nw",
+        "pose": 3,
+        "bounds": [
+          33,
+          46,
+          87,
+          100
+        ],
+        "colors": 19,
+        "opaque": 1479,
+        "components": [
+          1479
+        ],
+        "tiny": [],
+        "sha256": "0a777f29f495445d2f2b291a8bf877dee47b3f0abc03c6cceea10cdb42aca26a"
+      },
+      {
+        "action": "walk",
+        "view": "sw",
+        "pose": 4,
+        "bounds": [
+          29,
+          47,
+          83,
+          99
+        ],
+        "colors": 19,
+        "opaque": 1421,
+        "components": [
+          1421
+        ],
+        "tiny": [],
+        "sha256": "b3f5ba81722fc1f280389d0a0b84d128f9e865b85680c169e4fe304de34f3204"
+      },
+      {
+        "action": "walk",
+        "view": "nw",
+        "pose": 4,
+        "bounds": [
+          30,
+          45,
+          84,
+          100
+        ],
+        "colors": 19,
+        "opaque": 1425,
+        "components": [
+          1425
+        ],
+        "tiny": [],
+        "sha256": "5ad76c0b5b7b586f4132521f95b1d59269519d46fb267289029397df58882272"
+      },
+      {
+        "action": "walk",
+        "view": "sw",
+        "pose": 5,
+        "bounds": [
+          30,
+          45,
+          81,
+          99
+        ],
+        "colors": 19,
+        "opaque": 1373,
+        "components": [
+          1373
+        ],
+        "tiny": [],
+        "sha256": "61d5dc73696b289d093f381df133bf5f83b13086b72b10454e1cf169654d073d"
+      },
+      {
+        "action": "walk",
+        "view": "nw",
+        "pose": 5,
+        "bounds": [
+          26,
+          45,
+          80,
+          98
+        ],
+        "colors": 18,
+        "opaque": 1383,
+        "components": [
+          1383
+        ],
+        "tiny": [],
+        "sha256": "0c49dfadb4489fa18212f89eb9ef951b0feb9c165f114622ca75e35232db122b"
+      }
+    ]
+  },
+  "limitation": "Palette/geometry checks are not art approval."
+}

@@ -49,6 +49,15 @@ static func _falls(view,key:String,texture_path:String,lip:Color,splash_color:Co
    curtain.color=tint
    node.add_child(curtain)
    # Lábio claro no alto e respingo incandescente na base.
+   if key=="waterFalls" and view.terrain.has_meta("regional_models"):
+    for k in 6:
+     var t:=float(k)/6.0
+     var lip_point:=a.lerp(b,t+.04)
+     line(node,PackedVector2Array([lip_point,lip_point+Vector2(2,1)]),1.3,lip)
+     var hit:=lip_point+Vector2(sin(float(i*6+k)*2.1)*2,drop)
+     var spread:=3.0+float(k%3)
+     line(node,PackedVector2Array([hit-Vector2(spread,1),hit-Vector2(1,2+k%2),hit+Vector2(spread,1)]),2,splash_color)
+    continue
    line(node,PackedVector2Array([a,b]),3,lip)
    var splash:=Polygon2D.new()
    var base:Vector2=(a+b)*.5+Vector2(0,drop)
@@ -204,6 +213,12 @@ static func floor_cut(model,node:Node2D,poly:Polygon2D,corners:Array,u:int,v:int
     target.material=coastal_tiles.terrace_surface if int(c.level)>1 else coastal_tiles.path_surface
     target.texture=null
     target.uv=fragment
+  var region_id := str(model.data.id)
+  if not geometry() and ((region_id=="planicie-d" and c.material=="piso") or (region_id=="vulcao-a" and c.material not in ["agua","ponte"])):
+   target.material=preload("res://scripts/overworld/kronasta_blender.gd").paving(Vector2.ONE if region_id=="vulcao-a" else Vector2(2,0))
+   preload("res://scripts/overworld/kronasta_blender.gd").use_cell_uv(target,fragment)
+  elif not geometry() and c.material=="ponte" and node.get_parent().has_meta("regional_models"):
+   preload("res://scripts/overworld/kronasta_blender.gd").paint_deck(target,fragment)
   node.add_child(target)
   if not coastal_tiles.is_empty() and str(model.data.id).begins_with("kronasta-aracati-") and points.size()==4 and (not coastal_tiles.has("path_surface") or target.material!=coastal_tiles.path_surface and target.material!=coastal_tiles.terrace_surface):
    coastal_edges(model,node,points,Vector2i(u,v),c.material)
@@ -301,6 +316,20 @@ static func build(view) -> void:
   for u in int(model.data.w):
    if f.get("swamp",false) and not geometry():continue
    if model.cell_at(Vector2i(u,v)).material!="ponte":continue
+   if view.terrain.has_meta("regional_models"):
+    var deck_top:float=float(model.cell_at(Vector2i(u,v)).level)*64
+    var corner:=Vector2(u+1,v+1)
+    for offset in [Vector2i.RIGHT,Vector2i.DOWN]:
+     if model.cell_at(Vector2i(u,v)+offset).get("material","")!="agua":continue
+     var start:=Vector2(u+offset.x,v+offset.y)
+     var a:=iso(start,deck_top);var b:=iso(corner,deck_top)
+     var beam:=Node2D.new();beam.position=iso(Vector2(u+.5,v+.5))+Vector2(0,3);view.actors.add_child(beam)
+     if view.area_id=="caverna-c" and (u+v)%3==0:
+      var foot:Vector2=(a+b)*.5+Vector2(0,3)-beam.position
+      var pile_height:=deck_top-float(model.cell_at(Vector2i(u,v)+offset).level)*64
+      line(beam,PackedVector2Array([foot,foot+Vector2(0,pile_height)]),5,Color("745945"))
+     quad(beam,PackedVector2Array([a-beam.position,b-beam.position,b-beam.position+Vector2(0,6),a-beam.position+Vector2(0,6)]),Color("71543a"))
+    continue
    var plank:=Node2D.new();plank.position=iso(Vector2(u,v))+Vector2(0,3);view.actors.add_child(plank)
    var deck_height:float=float(model.cell_at(Vector2i(u,v)).level)*64 if f.get("harbor",false) else 0.0
    for t in [0.0,.33,.66]:line(plank,PackedVector2Array([iso(Vector2(u,v+t),deck_height)-plank.position,iso(Vector2(u+1,v+t),deck_height)-plank.position]),1.4,Color("667b80") if f.get("industrial",false) else Color("735333"))
@@ -369,15 +398,30 @@ static func _stairs(view,s:Dictionary) -> void:
   var a:=Vector2(u,v+2-high*2);var b:=Vector2(u+width,v+2-high*2)
   var c:=Vector2(u+width,v+2-low*2);var d:=Vector2(u,v+2-low*2)
   var node:=Node2D.new();node.position=iso((a+c)*.5)+Vector2(0,4);view.actors.add_child(node)
-  quad(node,PackedVector2Array([iso(a,height)-node.position,iso(b,height)-node.position,iso(c,height)-node.position,iso(d,height)-node.position]),tread)
-  quad(node,PackedVector2Array([iso(d,height)-node.position,iso(c,height)-node.position,iso(c,height-8)-node.position,iso(d,height-8)-node.position]),riser)
+  var tread_face:=quad(node,PackedVector2Array([iso(a,height)-node.position,iso(b,height)-node.position,iso(c,height)-node.position,iso(d,height)-node.position]),tread)
+  if view.terrain.has_meta("regional_models"):
+   var panels := {"planicie":Vector2(2,0),"caverna":Vector2(0,1),"vulcao":Vector2.ONE,"serra-gelada":Vector2(2,1),"abismo":Vector2(2,2)}
+   var panel:Vector2=panels[view.area_id.left(-2)]
+   tread_face.material=preload("res://scripts/overworld/kronasta_blender.gd").paving(panel)
+   preload("res://scripts/overworld/kronasta_blender.gd").use_cell_uv(tread_face,PackedVector2Array([a,b,c,d]))
+   line(node,PackedVector2Array([iso(d,height)-node.position,iso(c,height)-node.position]),1.0,tread.darkened(.20))
+  var front_face:=quad(node,PackedVector2Array([iso(d,height)-node.position,iso(c,height)-node.position,iso(c,height-8)-node.position,iso(d,height-8)-node.position]),riser)
+  if tread_face.material and view.terrain.has_meta("regional_models"):
+   front_face.material=tread_face.material
+   preload("res://scripts/overworld/kronasta_blender.gd").use_cell_uv(front_face,PackedVector2Array([d,c,c+Vector2(0,.17),d+Vector2(0,.17)]))
+   front_face.modulate=Color(.68,.72,.75)
   if closed:
    # The sloped collision surface cannot seal the triangular void under each tread.
    # Close the actual stepped prism, inside its measured footprint, per depth slice.
    for edge in [[a,d],[b,c]]:
     var first:Vector2=edge[0];var last:Vector2=edge[1]
     var side:=Node2D.new();side.position=iso((first+last)*.5)+Vector2(0,4);view.actors.add_child(side)
-    quad(side,PackedVector2Array([iso(first,height)-side.position,iso(last,height)-side.position,iso(last,base)-side.position,iso(first,base)-side.position]),riser)
+    var face:=quad(side,PackedVector2Array([iso(first,height)-side.position,iso(last,height)-side.position,iso(last,base)-side.position,iso(first,base)-side.position]),riser)
+    if view.terrain.has_meta("regional_models"):
+     var panel:=Vector2(2,2) if view.area_id.begins_with("abismo-") else Vector2(0,1) if chamber else Vector2.ONE if view.model.data.forest.get("lava",false) else Vector2(2,1) if view.model.data.forest.get("ice",false) else Vector2(2,0)
+     face.material=preload("res://scripts/overworld/kronasta_blender.gd").paving(panel)
+     preload("res://scripts/overworld/kronasta_blender.gd").use_cell_uv(face,PackedVector2Array([Vector2(first.y,height/48.),Vector2(last.y,height/48.),Vector2(last.y,base/48.),Vector2(first.y,base/48.)]))
+     face.modulate=Color(.64,.68,.70)
 static func _landmark(view,p:Dictionary) -> void:
  var point:=Vector2(p.u,p.v);var pos:Vector2=view.model.project(point);var node:=Node2D.new();node.position=view.model.project(point,false);view.actors.add_child(node)
  node.z_index=1

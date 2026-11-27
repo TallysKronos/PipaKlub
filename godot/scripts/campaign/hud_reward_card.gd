@@ -1,6 +1,7 @@
 extends PanelContainer
 const Hud = preload("res://scripts/campaign/hud.gd")
 const ResultPlate=preload("res://scripts/campaign/hud_result_plate.gd")
+const BattleSkin=preload("res://scripts/campaign/battle_hud_skin.gd")
 const Model = preload("res://scripts/campaign/encounter_model.gd")
 var summary: Dictionary = {}
 var portrait_texture: AtlasTexture
@@ -24,6 +25,8 @@ func caption(text:String,parent:Node,font_size:int=18,role:String="Label") -> La
 	label.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
 	label.add_theme_font_size_override("font_size",font_size)
 	label.theme_type_variation=role
+	var tint: Color = {"RecorteGoldText":BattleSkin.GOLD,"RecorteAccentText":BattleSkin.CYAN,"RecorteMutedText":BattleSkin.MUTED}.get(role,BattleSkin.WHITE)
+	label.add_theme_color_override("font_color",tint)
 	label.add_theme_color_override("font_outline_color",Hud.INK)
 	label.add_theme_constant_override("outline_size",3)
 	parent.add_child(label)
@@ -40,7 +43,8 @@ func portrait(texture:Texture2D,parent:Node,extent:Vector2) -> void:
 
 func section_heading(text:String,parent:Node,gold:bool=false) -> void:
 	var plate:=ResultPlate.new()
-	plate.accent=Hud.GOLD if gold else Hud.CYAN
+	plate.battle_theme = true
+	plate.accent=BattleSkin.GOLD if gold else BattleSkin.CYAN
 	parent.add_child(plate)
 	caption(text,plate,18,"RecorteGoldText" if gold else "RecorteAccentText")
 
@@ -65,25 +69,20 @@ func _ready() -> void:
 	add_child(art_layer)
 	var backing:=NinePatchRect.new()
 	backing.name="IllustratedBacking"
-	backing.texture=load("res://assets/campaign/battle-ink/result-frame-v1.png")
+	backing.texture=load("res://assets/ui/battle-blue-v1/result-frame.png")
 	backing.draw_center=true
-	backing.patch_margin_left=380
-	backing.patch_margin_right=380
-	backing.patch_margin_top=180
-	backing.patch_margin_bottom=170
+	backing.patch_margin_left=244
+	backing.patch_margin_right=244
+	backing.patch_margin_top=175
+	backing.patch_margin_bottom=175
 	backing.mouse_filter=Control.MOUSE_FILTER_IGNORE
 	art_layer.add_child(backing)
-	backing.visible=summary.get("outcome","won")=="won"
-	if not backing.visible:
-		art_layer.draw.connect(func():
-			var ink=preload("res://scripts/campaign/battle_ink.gd")
-			ink.plate(art_layer,Rect2(Vector2.ZERO,size),Hud.INK,Hud.MUTED,20))
-		resized.connect(art_layer.queue_redraw)
+	if summary.get("outcome","won")!="won": backing.modulate=Color(.78,.9,1.0)
 	# Fixed illustrated corners at half source scale; only the quiet middle grows.
 	backing.scale=Vector2.ONE*.32
 	var layout_backing:=func():
-		backing.position=Vector2(-16,-45)
-		backing.size=(size+Vector2(32,90))/.32
+		backing.position=Vector2(-8,-8)
+		backing.size=(size+Vector2(16,16))/.32
 	resized.connect(layout_backing)
 	layout_backing.call_deferred()
 	var margins:=MarginContainer.new()
@@ -109,6 +108,7 @@ func _ready() -> void:
 	var start:=20*(tamer_level-1)+3*(tamer_level-1)*(tamer_level-1)
 	var next:=20*tamer_level+3*tamer_level*tamer_level
 	var nameplate:=ResultPlate.new()
+	nameplate.battle_theme = true
 	nameplate.accent=Hud.GOLD
 	tamer.add_child(nameplate)
 	var info:=VBoxContainer.new()
@@ -134,9 +134,9 @@ func _ready() -> void:
 	var participants:Array=summary.get("team",[])
 	for index in 3:
 		var panel:=ResultPlate.new()
+		panel.battle_theme = true
 		panel.accent=[Hud.CYAN,Hud.CORAL,Hud.LINE][index] if summary.get("outcome","won")=="won" else Hud.MUTED
 		panel.size_flags_horizontal=Control.SIZE_EXPAND_FILL
-		panel.rotation=[-.012,.014,-.012][index]
 		team.add_child(panel)
 		var slot:=VBoxContainer.new()
 		slot.add_theme_constant_override("separation",8)
@@ -196,6 +196,7 @@ func _ready() -> void:
 	scroll.add_child(items)
 	for item in summary.get("items",[]):
 		var card:=ResultPlate.new()
+		card.battle_theme = true
 		card.accent=Hud.GOLD if item in summary.get("new_items",[]) else Hud.MUTED
 		items.add_child(card)
 		loot_cards.append(card)

@@ -15,7 +15,7 @@ const REGIONS := {
 	"planicies": {
 		"scenes": ["planicie-a", "planicie-b", "planicie-c", "planicie-d", "caverna-a", "caverna-b", "caverna-c"],
 		"opens": "lacertubo",
-		"guardian": {"flag": "grutaEstratonteVencido", "text": "No fundo da gruta, o Estratonte guarda a ilha do Lago Subterrâneo. Nv.18."},
+		"guardian": {"flag": "grutaEstratonteVencido", "text": "No fundo da gruta, Juramentauro guarda a ilha do Lago Subterrâneo. Nv.18."},
 		"peace": "As planícies estão em paz. Explore à vontade · M para viajar por Kronasta.",
 		"quests": [
 			{"kind": "fetch", "action": "planicieMoinho", "item": "pa-do-moinho", "count": 3,
@@ -46,7 +46,7 @@ const REGIONS := {
 	"vulcao": {
 		"scenes": ["vulcao-a"],
 		"opens": "rabiolava",
-		"guardian": {"flag": "vulcaoTricordioVencido", "text": "Na boca do vulcão, o Tricórdio guarda a cratera. Nv.40."},
+		"guardian": {"flag": "vulcaoTricordioVencido", "text": "Na boca do vulcão, Trovabode guarda a cratera. Nv.40."},
 		"peace": "A Caldeira está calma. Explore à vontade · M para viajar por Kronasta.",
 		"quests": [
 			{"kind": "fetch", "action": "vulcaoBrasa", "item": "pedra-de-brasa", "count": 3,
@@ -77,7 +77,7 @@ const REGIONS := {
 	"serra-gelada": {
 		"scenes": ["serra-gelada-a", "serra-gelada-b", "serra-gelada-c"],
 		"opens": "dona-neve",
-		"guardian": {"flag": "geleiraBorealvoVencido", "text": "No topo da Coroa Glacial, o Borealvo guarda o santuário. Nv.38."},
+		"guardian": {"flag": "geleiraBorealvoVencido", "text": "No topo da Coroa Glacial, Runalce guarda o santuário. Nv.38."},
 		"peace": "A Serra Gelada está em paz. Explore à vontade · M para viajar por Kronasta.",
 		"quests": [
 			{"kind": "fetch", "action": "geleiraFlores", "item": "flor-de-gelo", "count": 3,
@@ -108,7 +108,7 @@ const REGIONS := {
 	"abismo": {
 		"scenes": ["abismo-a", "abismo-b", "abismo-c", "abismo-d"],
 		"opens": "porto",
-		"guardian": {"flag": "abismoCoromarVencido", "text": "No Trono das Marés, o Coromar guarda o fundo do Abismo. Nv.42."},
+		"guardian": {"flag": "abismoCoromarVencido", "text": "No Trono das Marés, Marenove guarda o fundo do Abismo. Nv.42."},
 		"peace": "O Abismo está em paz. Explore à vontade · M para viajar por Kronasta.",
 		"quests": [
 			{"kind": "fetch", "action": "abismoPerolas", "item": "perola-das-mares", "count": 3,
@@ -183,6 +183,8 @@ static func objective(player: Dictionary, scene: String) -> String:
 	for quest in region.quests:
 		if not f.get(quest.ask_flag, false): return quest.hint
 	if not f.get(region.guardian.flag, false): return region.guardian.text
+	if id == "planicies" and not f.get("planicieFreyalinceVencida", false):
+		return "O vento gira no círculo das Planícies. Freyalince espera entre as pedras. Nv.20."
 	return region.peace
 
 static func quest_for(action: String) -> Dictionary:

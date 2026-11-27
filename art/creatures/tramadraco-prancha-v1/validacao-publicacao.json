@@ -1,0 +1,303 @@
+{
+  "id": "tramadraco",
+  "errors": [],
+  "frames": [
+    {
+      "action": "idle",
+      "view": "sw",
+      "pose": 0,
+      "bounds": [
+        14,
+        16,
+        99,
+        100
+      ],
+      "component_sizes": [
+        4427
+      ]
+    },
+    {
+      "action": "idle",
+      "view": "sw",
+      "pose": 1,
+      "bounds": [
+        14,
+        16,
+        99,
+        100
+      ],
+      "component_sizes": [
+        4427
+      ]
+    },
+    {
+      "action": "idle",
+      "view": "sw",
+      "pose": 2,
+      "bounds": [
+        14,
+        16,
+        99,
+        100
+      ],
+      "component_sizes": [
+        4427
+      ]
+    },
+    {
+      "action": "idle",
+      "view": "sw",
+      "pose": 3,
+      "bounds": [
+        14,
+        16,
+        99,
+        100
+      ],
+      "component_sizes": [
+        4427
+      ]
+    },
+    {
+      "action": "idle",
+      "view": "nw",
+      "pose": 0,
+      "bounds": [
+        16,
+        16,
+        96,
+        100
+      ],
+      "component_sizes": [
+        4297
+      ]
+    },
+    {
+      "action": "idle",
+      "view": "nw",
+      "pose": 1,
+      "bounds": [
+        16,
+        16,
+        96,
+        100
+      ],
+      "component_sizes": [
+        4297
+      ]
+    },
+    {
+      "action": "idle",
+      "view": "nw",
+      "pose": 2,
+      "bounds": [
+        16,
+        16,
+        96,
+        100
+      ],
+      "component_sizes": [
+        4297
+      ]
+    },
+    {
+      "action": "idle",
+      "view": "nw",
+      "pose": 3,
+      "bounds": [
+        16,
+        16,
+        96,
+        100
+      ],
+      "component_sizes": [
+        4297
+      ]
+    },
+    {
+      "action": "walk",
+      "view": "sw",
+      "pose": 0,
+      "bounds": [
+        14,
+        16,
+        99,
+        100
+      ],
+      "component_sizes": [
+        4330,
+        9
+      ]
+    },
+    {
+      "action": "walk",
+      "view": "sw",
+      "pose": 1,
+      "bounds": [
+        14,
+        16,
+        99,
+        100
+      ],
+      "component_sizes": [
+        4241,
+        9
+      ]
+    },
+    {
+      "action": "walk",
+      "view": "sw",
+      "pose": 2,
+      "bounds": [
+        14,
+        16,
+        99,
+        100
+      ],
+      "component_sizes": [
+        4106,
+        9
+      ]
+    },
+    {
+      "action": "walk",
+      "view": "sw",
+      "pose": 3,
+      "bounds": [
+        14,
+        16,
+        99,
+        100
+      ],
+      "component_sizes": [
+        4157,
+        9
+      ]
+    },
+    {
+      "action": "walk",
+      "view": "sw",
+      "pose": 4,
+      "bounds": [
+        14,
+        16,
+        99,
+        100
+      ],
+      "component_sizes": [
+        4151,
+        9
+      ]
+    },
+    {
+      "action": "walk",
+      "view": "sw",
+      "pose": 5,
+      "bounds": [
+        14,
+        16,
+        99,
+        100
+      ],
+      "component_sizes": [
+        4345,
+        9
+      ]
+    },
+    {
+      "action": "walk",
+      "view": "nw",
+      "pose": 0,
+      "bounds": [
+        16,
+        16,
+        96,
+        100
+      ],
+      "component_sizes": [
+        4188,
+        44
+      ]
+    },
+    {
+      "action": "walk",
+      "view": "nw",
+      "pose": 1,
+      "bounds": [
+        16,
+        16,
+        96,
+        100
+      ],
+      "component_sizes": [
+        4079,
+        44
+      ]
+    },
+    {
+      "action": "walk",
+      "view": "nw",
+      "pose": 2,
+      "bounds": [
+        16,
+        16,
+        96,
+        100
+      ],
+      "component_sizes": [
+        3990,
+        44
+      ]
+    },
+    {
+      "action": "walk",
+      "view": "nw",
+      "pose": 3,
+      "bounds": [
+        16,
+        16,
+        96,
+        100
+      ],
+      "component_sizes": [
+        4036,
+        44
+      ]
+    },
+    {
+      "action": "walk",
+      "view": "nw",
+      "pose": 4,
+      "bounds": [
+        16,
+        16,
+        96,
+        100
+      ],
+      "component_sizes": [
+        4116,
+        44
+      ]
+    },
+    {
+      "action": "walk",
+      "view": "nw",
+      "pose": 5,
+      "bounds": [
+        16,
+        16,
+        96,
+        100
+      ],
+      "component_sizes": [
+        4140,
+        44
+      ]
+    }
+  ],
+  "hashes": {
+    "idle": "889903ae4c15245268ce18b1f9f3c7fcbc96b1e3043fd2290ecf58ed403c43f4",
+    "walk": "e1c1741ed674a70d69cbf3431732fbd17eae0771851b58d0f8e7355b6502d06f"
+  },
+  "limitation": "Geometry/palette checks do not certify anatomy, gait or visual approval."
+}

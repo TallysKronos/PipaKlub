@@ -27,5 +27,5 @@ func _sync_movement() -> void:
 func _process(_delta:float) -> void:
 	visible=is_instance_valid(subject) and subject.can_walk
 	if not visible:return
-	objective.text={"desk":"Vá até a mesa para terminar o Rabbito.","stairs":"Leve Rabbito até a escada para descer.","exit":"Vá até a porta para sair de casa."}.get(subject.target_hotspot,"Explore o ambiente.")
+	objective.text={"desk":"Vá até a bancada para montar a pipa.","stairs":"Leve seu parceiro até a escada.","exit":"Vá até a porta para sair de casa."}.get(subject.target_hotspot,"Explore o ambiente.")
 	interaction.visible=not str(subject.near).is_empty()

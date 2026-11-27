@@ -23,7 +23,25 @@ func advance(expected: int) -> Dictionary:
 		player.flags.ancientTailReceived = true
 	if expected == 8:
 		player.flags.ancientTailAttached = true
+	if expected == 11:
+		player.flags.openingNightEnded = true
+	if expected == 13 and not player.flags.get("heleanaLetterReceived",false):
+		player.flags.heleanaLetterReceived = true
+		player.inventory[preload("res://scripts/campaign/heleana_letter.gd").ID] = 1
 	return session.commit_operation("opening-step-%d" % expected, {"kind": "opening", "step": expected + 1}, player)
+
+func receive_letter() -> Dictionary:
+	# Compatibility for existing callers; the reward is now the memory module.
+	return receive_module()
+
+func receive_module() -> Dictionary:
+	var saved:Dictionary=session.snapshot()
+	if saved.is_empty() or saved.checkpoint.get("kind")!="opening" or saved.checkpoint.get("step")!=13:
+		return {"status":"wrong_step"}
+	if saved.player.flags.get("heleanaLetterReceived",false):return {"status":"already_applied"}
+	saved.player.flags.heleanaLetterReceived=true
+	saved.player.inventory[preload("res://scripts/campaign/heleana_letter.gd").ID]=1
+	return session.commit_operation("opening-letter-received-v1",saved.checkpoint,saved.player)
 
 func name_partner(value: String) -> Dictionary:
 	var saved: Dictionary = session.snapshot()

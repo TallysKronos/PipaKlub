@@ -33,6 +33,13 @@ def add(group, key, title, recipe, dur, variants=1, notes='', state='existing', 
         source=SOURCES[group], pitch=pitch))
 
 def define():
+    for key,title,duration in [
+        ('spores','Flor · sopro de esporos',.52),('burn_flower','Flor · combustão seca',.58),
+        ('melt','Gelo · fusão e gotas',.72),('fissure','Gelo · fissura',.28),
+        ('fall','Gelo · impacto e lascas',.59),
+    ]:
+        add('battle','field_'+key,title,'field_'+key,duration)
+        EVENTS[-1]['source']='godot/scripts/campaign/turn_duel_view.gd · play_effect'
     for key,title,recipe,dur in [
         ('focus','Mover foco','tick',.07),('confirm','Confirmar','confirm',.22),
         ('cancel','Voltar','cancel',.19),('open','Abrir painel','page_open',.25),
@@ -161,6 +168,23 @@ def render(event,variation):
         if key == 'wood':
             x += .08 * tone(t, rng.uniform(110, 155)) * env(t, .006, .025)
         x = signal.sosfilt(signal.butter(2, 2800, fs=SR, output='sos'), x)
+    elif key=='field_spores':
+        x=.25*mid*env(t,.003,.022)+band(rng,n,550,2400)*env(t,.065,.12)
+    elif key=='field_burn_flower':
+        x=.20*mid*env(t,.035,.16)
+        for onset in sorted(rng.uniform(.005,.42,15)):
+            place(x,hi*env(t,.001,.013)*rng.uniform(.3,.8),onset)
+    elif key=='field_melt':
+        x=.16*hi*env(t,.026,.08)
+        for onset,pitch in [(.14,880),(.30,690),(.52,545)]:
+            place(x,tone(t,pitch,pitch*3)*env(t,.003,.032),onset)
+    elif key=='field_fissure':
+        x=hi*env(t,.001,.014)+.32*tone(t,2160)*env(t,.001,.055)
+        place(x,mid*env(t,.002,.023),.082)
+    elif key=='field_fall':
+        x=tone(t,96,40)*env(t,.003,.10)+.85*lo*env(t,.002,.078)
+        for onset,pitch in [(.02,1230),(.07,1850),(.13,1520),(.22,2120)]:
+            place(x,(tone(t,pitch)+.3*hi)*env(t,.002,.047)*.5,onset)
     elif key in seq:
         spacing=min(.16,duration/(len(seq[key])+1))
         x=notes(t,[f*p for f in seq[key]],spacing,max(.055,duration/4))

@@ -1,0 +1,48 @@
+{
+  "id": "solguarda",
+  "cell": [
+    112,
+    112
+  ],
+  "anchor": [
+    56,
+    100
+  ],
+  "scale": 1,
+  "views": [
+    "sw",
+    "nw"
+  ],
+  "status": "integrado localmente; animações e percurso verificados no Godot",
+  "runtime_replaced": true,
+  "canonical_reference": "art/creatures/raio-de-sol-family-v1/solguarda/concept-v1/concept.png",
+  "source": "art/creatures/soulmonsters-overworld-v2/solguarda/duas-vistas.png",
+  "generation_count": 1,
+  "method": "Combined ImageGen walk directions; native Aseprite atlas finalization",
+  "animations": {
+    "idle": {
+      "image": "idle.png",
+      "frames": 4,
+      "durations_ms": [
+        700,
+        260,
+        520,
+        420
+      ]
+    },
+    "walk": {
+      "image": "walk.png",
+      "frames": 6,
+      "durations_ms": [
+        140,
+        100,
+        110,
+        140,
+        100,
+        110
+      ]
+    }
+  },
+  "review_score": 7.5,
+  "blocking_findings": []
+}

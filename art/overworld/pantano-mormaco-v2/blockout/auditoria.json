@@ -1,0 +1,209 @@
+[
+  {
+    "area": "a",
+    "errors": [],
+    "warnings": [],
+    "routes": [
+      {
+        "name": "Entrada do pântano",
+        "u": 24,
+        "v": 37,
+        "steps": 1
+      },
+      {
+        "name": "Seguir pelo pântano",
+        "u": 24,
+        "v": 0,
+        "steps": 56
+      },
+      {
+        "name": "Papel no aterro",
+        "u": 15,
+        "v": 30,
+        "steps": 17
+      },
+      {
+        "name": "Varetas entre raízes",
+        "u": 5,
+        "v": 15,
+        "steps": 62
+      },
+      {
+        "name": "Cola na margem alta",
+        "u": 32,
+        "v": 8,
+        "steps": 50
+      },
+      {
+        "name": "Margem tranquila",
+        "u": 21,
+        "v": 30,
+        "steps": 11
+      },
+      {
+        "name": "Embarque norte",
+        "u": 16,
+        "v": 18,
+        "steps": 48
+      },
+      {
+        "name": "Embarque sul",
+        "u": 16,
+        "v": 25,
+        "steps": 21
+      },
+      {
+        "name": "Vento parou",
+        "u": 24,
+        "v": 31,
+        "steps": 7
+      },
+      {
+        "name": "Descanso",
+        "u": 21,
+        "v": 30,
+        "steps": 11
+      }
+    ],
+    "raisedPercent": 30.3,
+    "levelCounts": {
+      "0": 1339,
+      "1": 233,
+      "2": 268,
+      "3": 80
+    },
+    "scenicRejectedForOcclusion": 0,
+    "reachableCells": 907,
+    "rampCells": 8
+  },
+  {
+    "area": "b",
+    "errors": [],
+    "warnings": [],
+    "routes": [
+      {
+        "name": "Entrada do pântano",
+        "u": 24,
+        "v": 37,
+        "steps": 1
+      },
+      {
+        "name": "Retorno pela margem",
+        "u": 24,
+        "v": 39,
+        "steps": 3
+      },
+      {
+        "name": "Seguir pelo pântano",
+        "u": 24,
+        "v": 0,
+        "steps": 56
+      },
+      {
+        "name": "Papel no aterro",
+        "u": 15,
+        "v": 30,
+        "steps": 17
+      },
+      {
+        "name": "Varetas entre raízes",
+        "u": 5,
+        "v": 15,
+        "steps": 64
+      },
+      {
+        "name": "Cola na margem alta",
+        "u": 32,
+        "v": 8,
+        "steps": 50
+      },
+      {
+        "name": "Margem tranquila",
+        "u": 21,
+        "v": 30,
+        "steps": 11
+      }
+    ],
+    "raisedPercent": 29.9,
+    "levelCounts": {
+      "0": 1345,
+      "1": 211,
+      "2": 268,
+      "3": 96
+    },
+    "scenicRejectedForOcclusion": 1,
+    "reachableCells": 910,
+    "rampCells": 8
+  },
+  {
+    "area": "c",
+    "errors": [],
+    "warnings": [],
+    "routes": [
+      {
+        "name": "Entrada do pântano",
+        "u": 24,
+        "v": 37,
+        "steps": 1
+      },
+      {
+        "name": "Retorno pela margem",
+        "u": 24,
+        "v": 39,
+        "steps": 3
+      },
+      {
+        "name": "Voltar à entrada do pântano",
+        "u": 24,
+        "v": 0,
+        "steps": 60
+      },
+      {
+        "name": "Papel na margem alta",
+        "u": 7,
+        "v": 16,
+        "steps": 39
+      },
+      {
+        "name": "Varetas entre raízes",
+        "u": 5,
+        "v": 8,
+        "steps": 49
+      },
+      {
+        "name": "Cola no terraço",
+        "u": 41,
+        "v": 18,
+        "steps": 37
+      },
+      {
+        "name": "Margem tranquila",
+        "u": 21,
+        "v": 30,
+        "steps": 11
+      },
+      {
+        "name": "Mormaço",
+        "u": 24,
+        "v": 28,
+        "steps": 10
+      },
+      {
+        "name": "Descanso",
+        "u": 21,
+        "v": 30,
+        "steps": 11
+      }
+    ],
+    "raisedPercent": 31.1,
+    "levelCounts": {
+      "0": 1322,
+      "1": 318,
+      "2": 232,
+      "3": 48
+    },
+    "scenicRejectedForOcclusion": 4,
+    "reachableCells": 901,
+    "rampCells": 8
+  }
+]

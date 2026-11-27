@@ -1,96 +1,135 @@
 extends RefCounted
-## Shared battle / lesson corner presentation. Opponent energy is never consumed here.
-const Hud=preload("res://scripts/campaign/hud.gd")
-const Ink=preload("res://scripts/campaign/battle_ink.gd")
-const T=preload("res://scripts/campaign/ui_tokens.gd")
-const PILOT=preload("res://assets/campaign/portrait-kael.png")
-const Layout=preload("res://scripts/campaign/hud_layout.gd")
-## Corners sit on the shared safe rectangle (hud_layout.gd), so the battle lines up
-## with exploration on Switch handheld, Steam Deck 16:10 and ultrawide.
-const Boss=preload("res://scripts/campaign/boss_presentation.gd")
-static func regions(size:Vector2,rivals:int=1) -> Dictionary:
-	var safe:=Layout.safe_rect(size)
-	var middle:=safe.get_center().x
-	return {"pilot":Rect2(safe.position,Vector2(300,64)),"partner":Rect2(safe.position.x,safe.end.y-112,400,112),"clock":Rect2(middle-45,safe.position.y-8,90,90),"weather":Rect2(middle-100,safe.position.y+116,200,28),"rivals":Rect2(safe.end.x-300,safe.position.y,300,104 if rivals==1 else 66*rivals)}
-static func text(c:CanvasItem,p:Vector2,value:String,font_size:int=16,color:Color=T.PAPEL) -> void:
-	c.draw_string(Hud.font(true),p,value,HORIZONTAL_ALIGNMENT_LEFT,-1,font_size,color)
-static func line_color(fraction:float) -> Color:
-	return T.RABIOLA if fraction<.25 else T.SOL if fraction<.5 else T.FOLHA
-static func rival_summary(actor:Dictionary) -> Dictionary:
+## Shared battle and lesson HUD. Rival stamina and cooldowns are private.
+const Hud = preload("res://scripts/campaign/hud.gd")
+const Ink = preload("res://scripts/campaign/battle_ink.gd")
+const T = preload("res://scripts/campaign/ui_tokens.gd")
+const BattleSkin = preload("res://scripts/campaign/battle_hud_skin.gd")
+const PILOT = preload("res://assets/campaign/portrait-kael.png")
+const Layout = preload("res://scripts/campaign/hud_layout.gd")
+const Boss = preload("res://scripts/campaign/boss_presentation.gd")
+
+static func regions(size: Vector2, rivals: int = 1) -> Dictionary:
+	var safe := Layout.safe_rect(size)
+	var middle := safe.get_center().x
+	return {
+		"pilot": Rect2(safe.position,Vector2(264,64)),
+		"partner": Rect2(safe.position.x,safe.end.y-112,362,112),
+		"clock": Rect2(middle-76,safe.position.y,152,66),
+		"weather": Rect2(middle-108,safe.position.y+73,216,28),
+		"rivals": Rect2(safe.end.x-304,safe.position.y,304,96 if rivals==1 else 66*rivals),
+	}
+
+static func text(c: CanvasItem, p: Vector2, value: String, font_size: int = 16, color: Color = BattleSkin.WHITE) -> void:
+	c.draw_string(T.label(),p,value,HORIZONTAL_ALIGNMENT_LEFT,-1,font_size,color)
+
+static func centered(c: CanvasItem, at: Vector2, value: String, font_size: int, color: Color = BattleSkin.WHITE) -> void:
+	var width := T.label().get_string_size(value,HORIZONTAL_ALIGNMENT_LEFT,-1,font_size).x
+	text(c,at-Vector2(width*.5,0),value,font_size,color)
+
+static func line_color(fraction: float) -> Color:
+	return BattleSkin.CORAL if fraction < .25 else BattleSkin.GOLD if fraction < .5 else BattleSkin.MINT
+
+static func rival_summary(actor: Dictionary) -> Dictionary:
 	return {"name":actor.get("name","Selvagem"),"hp":actor.hp,"hull":actor.hull,"stats":{"line":actor.stats.line},"rounds":actor.get("rounds",0)}
-static func bar(c:CanvasItem,rect:Rect2,fraction:float,color:Color) -> void:
-	c.draw_colored_polygon(Ink.shape(rect,3),T.TINTA_3)
-	if rect.size.x*clampf(fraction,0,1)>.5:c.draw_colored_polygon(Ink.shape(Rect2(rect.position,Vector2(rect.size.x*clampf(fraction,0,1),rect.size.y)),3),color)
-static func diamonds(c:CanvasItem,start:Vector2,won:int,total:int,color:Color) -> void:
+
+static func diamonds(c: CanvasItem, start: Vector2, won: int, total: int, color: Color) -> void:
 	for index in mini(total,5):
-		var p:=start+Vector2(index*18,0)
-		var shape:=PackedVector2Array([p+Vector2(0,-5),p+Vector2(5,0),p+Vector2(0,5),p+Vector2(-5,0)])
-		c.draw_colored_polygon(shape,color if index<won else T.TINTA_3)
-static func draw_on(c:Control,actors:Array,faces:Array,names:Array,player:Dictionary,seconds:float,round_no:int,rounds:int,wind:float,cost:int=0,lesson:int=-1,footer_top:float=-1) -> void:
-	var boxes:=regions(c.size,actors.size()-1)
-	var boss:bool=actors.size()==2 and actors[1].get("boss",false)
-	if footer_top>=0:boxes.partner.position.y=footer_top-boxes.partner.size.y-4
-	if actors[0].hp/actors[0].stats.line<.25:
-		var thickness:float=minf(c.size.x,c.size.y)*.06
-		for r in [Rect2(0,0,c.size.x,thickness),Rect2(0,c.size.y-thickness,c.size.x,thickness),Rect2(0,0,thickness,c.size.y),Rect2(c.size.x-thickness,0,thickness,c.size.y)]:c.draw_rect(r,T.alpha(T.TINTA,.3))
-	var pilot:Rect2=boxes.pilot
-	Ink.plate(c,pilot,T.TINTA,T.CEU,10)
-	c.draw_texture_rect_region(PILOT,Rect2(pilot.position+Vector2(8,4),Vector2(54,58)),Rect2(160,10,460,500))
-	text(c,pilot.position+Vector2(72,25),Ink.ellipsis(player.get("name","Kael"),Hud.font(true),20,205),20)
-	var xp:int=player.get("tamerXp",0)
-	var level:=preload("res://scripts/campaign/pipeiro_identity.gd").tamer_level(xp)
-	text(c,pilot.position+Vector2(72,48),"Tamer · Nv. %d"%level,Layout.type("micro"),T.PAPEL_2)
-	diamonds(c,pilot.position+Vector2(240,46),actors[0].get("rounds",0),rounds,T.CEU)
-	for index in range(1,actors.size()):
-		if boss:continue
-		var a:Dictionary=rival_summary(actors[index])
-		var compact:bool=actors.size()>2
-		var box:=Rect2(boxes.rivals.position+Vector2(0,(index-1)*66),Vector2(300,60 if compact else 104))
-		Ink.plate(c,box,T.TINTA,T.RABIOLA,10)
-		var title:String=a.get("name","Selvagem")
-		text(c,box.position+Vector2(14,21),Ink.ellipsis(names[index] if title.is_empty() else title+" · "+names[index],Hud.font(true),18,270),18)
-		var fraction:float=a.hp/a.stats.line
-		text(c,box.position+Vector2(14,43),"Linha",Layout.type("micro"))
-		bar(c,Rect2(box.position+Vector2(66,32),Vector2(164,10)),fraction,line_color(fraction))
-		text(c,box.position+Vector2(240,43),"%d%%"%roundi(fraction*100),Layout.type("micro"))
-		if compact:diamonds(c,box.position+Vector2(210,55),a.get("rounds",0),rounds,T.RABIOLA)
-		else:
-			text(c,box.position+Vector2(14,67),"Armação",Layout.type("micro"),T.PAPEL_2)
-			bar(c,Rect2(box.position+Vector2(88,57),Vector2(142,7)),a.hull/a.stats.line,T.PAPEL_2)
-			text(c,box.position+Vector2(240,67),"%d%%"%roundi(a.hull/a.stats.line*100),Layout.type("micro"))
-			text(c,box.position+Vector2(14,91),"Parceiro rival",Layout.type("micro"),T.PAPEL_2)
-	var p:Dictionary=actors[0]
-	var card:Rect2=boxes.partner
-	Ink.plate(c,card,T.TINTA,T.CEU,12)
-	if faces[0]!=null:c.draw_texture_rect(faces[0],Hud.fit_texture(faces[0],Rect2(card.position+Vector2(5,5),Vector2(76,98))),false)
-	text(c,card.position+Vector2(90,23),Ink.ellipsis(names[0],Hud.font(true),20,290),20)
-	var f:float=p.hp/p.stats.line
-	text(c,card.position+Vector2(90,46),"Linha",Layout.type("micro"))
-	bar(c,Rect2(card.position+Vector2(164,34),Vector2(168,14)),f,line_color(f))
-	text(c,card.position+Vector2(339,46),"%d%%"%roundi(f*100),Layout.type("micro"))
-	text(c,card.position+Vector2(90,68),"Armação",Layout.type("micro"),T.PAPEL_2)
-	bar(c,Rect2(card.position+Vector2(164,58),Vector2(168,6)),p.hull/p.stats.line,T.PAPEL_2)
-	text(c,card.position+Vector2(339,68),"%d%%"%roundi(p.hull/p.stats.line*100),Layout.type("micro"))
-	text(c,card.position+Vector2(90,92),"Energia",Layout.type("micro"))
-	for cell in 10:
-		var cell_rect:=Rect2(card.position+Vector2(164+cell*17,80),Vector2(14,10))
-		c.draw_rect(cell_rect,T.CEU if p.energy/p.stats.energy>cell/10.0 else T.TINTA_3)
-		if cell<ceili(cost/p.stats.energy*10) and cost>0:c.draw_rect(cell_rect.grow(1),T.SOL,false,1)
-	text(c,card.position+Vector2(339,92),"%d%%"%roundi(p.energy/p.stats.energy*100),Layout.type("micro"))
+		var p := start+Vector2(index*18,0)
+		var shape := PackedVector2Array([p+Vector2(0,-5),p+Vector2(5,0),p+Vector2(0,5),p+Vector2(-5,0)])
+		c.draw_colored_polygon(shape,color if index < won else BattleSkin.EDGE)
+
+static func _portrait(c: CanvasItem, face: Texture2D, box: Rect2, accent: Color) -> void:
+	BattleSkin.panel(c,box,accent,9)
+	if face != null:
+		c.draw_texture_rect(face,Hud.fit_texture(face,box.grow(-4)),false)
+
+static func _stat(c: CanvasItem, at: Vector2, label: String, fraction: float, width: float, color: Color, marks: int = 0, reserved: float = 0.0) -> void:
+	text(c,at+Vector2(0,12),label,14,BattleSkin.MUTED)
+	var track := Rect2(at+Vector2(59,3),Vector2(width,8))
+	BattleSkin.meter(c,track,fraction,color,marks)
+	if reserved > 0.0:
+		c.draw_rect(Rect2(track.position,Vector2(track.size.x*minf(reserved,1.0),track.size.y)),BattleSkin.GOLD,false,1)
+	var value := "%d%%" % roundi(fraction*100)
+	var digits := T.label().get_string_size(value,HORIZONTAL_ALIGNMENT_LEFT,-1,14).x
+	text(c,at+Vector2(59+width+37-digits,12),value,14)
+
+static func _pilot(c: CanvasItem, rect: Rect2, actor: Dictionary, player: Dictionary, rounds: int) -> void:
+	BattleSkin.panel(c,rect)
+	var portrait := Rect2(rect.position+Vector2(8,5),Vector2(53,54))
+	BattleSkin.panel(c,portrait,BattleSkin.CYAN,8)
+	c.draw_texture_rect_region(PILOT,portrait.grow(-3),Rect2(160,10,460,500))
+	var name_color := BattleSkin.WHITE
+	var level := preload("res://scripts/campaign/pipeiro_identity.gd").tamer_level(int(player.get("tamerXp",0)))
+	var name := Ink.ellipsis(str(player.get("name","Kael")),T.label(),26,170)
+	text(c,rect.position+Vector2(73,29),name,26,name_color)
+	text(c,rect.position+Vector2(74,47),"PIPEIRO   /   NV. %d" % level,13,BattleSkin.CYAN)
+	if rounds > 1:
+		diamonds(c,rect.position+Vector2(250-18*mini(rounds-1,4),45),actor.get("rounds",0),rounds,BattleSkin.CYAN)
+
+static func _partner(c: CanvasItem, rect: Rect2, actor: Dictionary, face: Texture2D, name: String, cost: int) -> void:
+	var p := rect.position
+	BattleSkin.panel(c,rect)
+	_portrait(c,face,Rect2(p+Vector2(10,10),Vector2(79,92)),BattleSkin.CYAN)
+	text(c,p+Vector2(102,29),Ink.ellipsis(name,T.label(),23,245),23)
+	var integrity: float = actor.hp/actor.stats.line
+	_stat(c,p+Vector2(103,41),"Linha",integrity,151,line_color(integrity))
+	_stat(c,p+Vector2(103,62),"Armação",actor.hull/actor.stats.line,151,BattleSkin.GOLD)
+	_stat(c,p+Vector2(103,83),"Energia",actor.energy/actor.stats.energy,151,BattleSkin.CYAN,10,cost/float(actor.stats.energy))
+
+static func _rival(c: CanvasItem, rect: Rect2, actor: Dictionary, face: Texture2D, name: String, compact: bool, rounds: int) -> void:
+	var p := rect.position
+	BattleSkin.panel(c,rect,BattleSkin.CORAL)
+	_portrait(c,face,Rect2(rect.end-Vector2(65,rect.size.y-8),Vector2(55,rect.size.y-16)),BattleSkin.CORAL)
+	var trainer := str(actor.name)
+	var title := name if trainer.is_empty() else trainer+"  /  "+name
+	var integrity: float = actor.hp/actor.stats.line
+	text(c,p+Vector2(14,25 if compact else 29),Ink.ellipsis(title,T.label(),20,216),20)
+	_stat(c,p+Vector2(14,34 if compact else 43),"Linha",integrity,116,line_color(integrity))
+	if compact:
+		if rounds > 1: diamonds(c,p+Vector2(19,53),actor.rounds,rounds,BattleSkin.CORAL)
+		return
+	_stat(c,p+Vector2(14,65),"Armação",actor.hull/actor.stats.line,116,BattleSkin.GOLD)
+	if rounds > 1:
+		diamonds(c,p+Vector2(17,87),actor.rounds,rounds,BattleSkin.CORAL)
+
+static func _center(c: CanvasItem, boxes: Dictionary, seconds: float, round_no: int, lesson: int, wind: float, tension: float, show_clock: bool) -> void:
+	if show_clock:
+		var clock: Rect2 = boxes.clock
+		var urgent := seconds <= 10.0 and lesson < 0
+		var accent := BattleSkin.CORAL if urgent else BattleSkin.CYAN
+		BattleSkin.panel(c,clock,accent,16,true)
+		var whole := maxi(0,ceili(seconds))
+		var value := "%02d:%02d" % [floori(whole/60.0),whole % 60] if lesson < 0 else "%d/5" % (lesson+1)
+		var round_label := "RODADA %02d" % round_no if lesson < 0 else "TREINO"
+		centered(c,Vector2(clock.get_center().x,clock.position.y+39),value,38,BattleSkin.CORAL if urgent else BattleSkin.WHITE)
+		centered(c,Vector2(clock.get_center().x,clock.position.y+56),round_label,13,accent)
+	var weather: Rect2 = boxes.weather
+	BattleSkin.panel(c,weather,BattleSkin.EDGE,8)
+	var direction := "•" if absf(wind) < 2.0 else "→" if wind > 0 else "←"
+	var intensity := "FORTE" if absf(wind) >= 18.0 else "LEVE"
+	if tension < 0.0:
+		centered(c,weather.get_center()+Vector2(0,5),"AR PARADO" if direction=="•" else "VENTO %s   %s" % [intensity,direction],14,BattleSkin.MUTED)
+	else:
+		var p := weather.position
+		text(c,p+Vector2(11,19),"VENTO "+direction,14,BattleSkin.MUTED)
+		text(c,p+Vector2(80,19),"TENSÃO",14,BattleSkin.MUTED)
+		var gauge := p+Vector2(131,10)
+		BattleSkin.meter(c,Rect2(gauge,Vector2(73,8)),tension,BattleSkin.CYAN)
+		c.draw_line(gauge+Vector2(47,-2),gauge+Vector2(47,10),BattleSkin.GOLD,2)
+
+static func draw_on(c: Control, actors: Array, faces: Array, names: Array, player: Dictionary, seconds: float, round_no: int, rounds: int, wind: float, cost: int = 0, lesson: int = -1, footer_top: float = -1, tension: float = -1) -> void:
+	var boxes := regions(c.size,actors.size()-1)
+	var boss: bool = actors.size()==2 and actors[1].get("boss",false)
+	if footer_top >= 0:
+		boxes.partner.position.y = footer_top-boxes.partner.size.y-4
+	_pilot(c,boxes.pilot,actors[0],player,rounds)
+	_partner(c,boxes.partner,actors[0],faces[0],names[0],cost)
 	if boss:
 		Boss.draw_meter(c,actors[1],faces[1],seconds,int(actors[1].get("level",1)))
-		Ink.plate(c,boxes.weather,T.TINTA,T.TINTA,6)
-		text(c,boxes.weather.position+Vector2(14,20),("Ar parado" if absf(wind)<.001 else "Vento %s · %s"%["leve" if absf(wind)<6 else "moderado","→" if wind>=0 else "←"]),Layout.type("micro"),T.PAPEL_2)
-		return
-	var center:Vector2=boxes.clock.get_center()
-	var diamond:=PackedVector2Array([center+Vector2(0,-45),center+Vector2(55,0),center+Vector2(0,45),center+Vector2(-55,0)])
-	c.draw_colored_polygon(diamond,T.TINTA)
-	diamond.append(diamond[0]);c.draw_polyline(diamond,T.PAPEL,3,true)
-	var color:=T.RABIOLA if seconds<=10 and lesson<0 else T.SOL
-	text(c,center+Vector2(-23,9),str(int(ceilf(seconds))) if lesson<0 else "%d/5"%(lesson+1),32,color)
-	Ink.plate(c,Rect2(center+Vector2(-60,49),Vector2(120,24)),T.TINTA,T.TINTA,4)
-	text(c,center+Vector2(-35,66),"RODADA %d"%round_no if lesson<0 else "TREINO",Layout.type("micro"))
-	Ink.plate(c,boxes.weather,T.TINTA,T.TINTA,6)
-	text(c,boxes.weather.position+Vector2(14,20),("Ar parado" if absf(wind)<.001 else "Vento %s · %s"%["leve" if absf(wind)<6 else "moderado","→" if wind>=0 else "←"]),Layout.type("micro"),T.PAPEL_2)
-	if seconds<=10 and lesson<0:
-		text(c,Vector2(c.size.x/2-57,187),"ÚLTIMOS 10 s",16,T.RABIOLA)
+		boxes.weather.position.y = Boss.meter_rect(c.size).end.y+8
+	else:
+		for index in range(1,actors.size()):
+			var compact := actors.size()>2
+			var rect := Rect2(boxes.rivals.position+Vector2(0,(index-1)*66),Vector2(boxes.rivals.size.x,60 if compact else 96))
+			_rival(c,rect,rival_summary(actors[index]),faces[index],names[index],compact,rounds)
+	_center(c,boxes,seconds,round_no,lesson,wind,tension,not boss)

@@ -1,0 +1,275 @@
+{
+  "prompt": [
+    85,
+    "f923c93b-d4d1-49a3-b920-04826977def0",
+    {
+      "1": {
+        "class_type": "UNETLoader",
+        "inputs": {
+          "unet_name": "minimax_h3_ref2va_pruned_int8_convrot.safetensors",
+          "weight_dtype": "default"
+        }
+      },
+      "2": {
+        "class_type": "CLIPLoader",
+        "inputs": {
+          "clip_name": "qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors",
+          "type": "minimax",
+          "device": "default"
+        }
+      },
+      "3": {
+        "class_type": "VAELoader",
+        "inputs": {
+          "vae_name": "minimax_h3_video_vae_int8_convrot.safetensors"
+        }
+      },
+      "4": {
+        "class_type": "VAELoader",
+        "inputs": {
+          "vae_name": "minimax_h3_audio_vae_fp32.safetensors"
+        }
+      },
+      "5": {
+        "class_type": "LoadImage",
+        "inputs": {
+          "image": "soulvideo-araruna-memoria-sw-0fd591897a.png"
+        }
+      },
+      "8": {
+        "class_type": "MiniMaxH3ReferenceToVideo",
+        "inputs": {
+          "clip": [
+            "2",
+            0
+          ],
+          "vae": [
+            "3",
+            0
+          ],
+          "audio_vae": [
+            "4",
+            0
+          ],
+          "prompt": "Animate exactly ONE Soulmonsters creature from this single reference. FRONT LEFT THREE QUARTER facing southwest toward the viewer and screen LEFT. one complete wingbeat cycle while travelling IN PLACE. Articulated wing roots, folded recovery and spread downstroke, feather or paper tips lag. Preserve both wings, body and tail; no spinning. Clean 2D manga pixel-sprite appearance, same colors and distinctive anatomy as reference. Preserve head shape, face, ears, limbs, ornaments, tail attachment and proportions throughout. Fixed slightly elevated isometric camera, constant scale and position, no rotation, no camera movement. Full body and appendages visible with margins. Complete the cycle within this short clip and return to the reference pose. Background remains one perfectly flat chroma color #00ffff; no floor, shadow or scenery. Silent. No text, speech, glow, motion blur, duplicates, new limbs, melting, costume change, gradients, 3D or photorealism. Movement must come from new articulated poses, not warping a still cutout.",
+          "width": 384,
+          "height": 384,
+          "length": 56,
+          "ref_image_size": "match",
+          "ref_images.ref_image_0": [
+            "5",
+            0
+          ]
+        }
+      },
+      "9": {
+        "class_type": "MiniMaxH3AddGuide",
+        "inputs": {
+          "positive": [
+            "8",
+            0
+          ],
+          "latent": [
+            "8",
+            1
+          ],
+          "vae": [
+            "3",
+            0
+          ],
+          "image": [
+            "5",
+            0
+          ],
+          "frame_idx": 0
+        }
+      },
+      "10": {
+        "class_type": "BasicGuider",
+        "inputs": {
+          "model": [
+            "1",
+            0
+          ],
+          "conditioning": [
+            "19",
+            0
+          ]
+        }
+      },
+      "11": {
+        "class_type": "RandomNoise",
+        "inputs": {
+          "noise_seed": 4155334368
+        }
+      },
+      "12": {
+        "class_type": "KSamplerSelect",
+        "inputs": {
+          "sampler_name": "res_multistep"
+        }
+      },
+      "13": {
+        "class_type": "BasicScheduler",
+        "inputs": {
+          "model": [
+            "1",
+            0
+          ],
+          "scheduler": "beta",
+          "steps": 12,
+          "denoise": 1
+        }
+      },
+      "14": {
+        "class_type": "SamplerCustomAdvanced",
+        "inputs": {
+          "noise": [
+            "11",
+            0
+          ],
+          "guider": [
+            "10",
+            0
+          ],
+          "sampler": [
+            "12",
+            0
+          ],
+          "sigmas": [
+            "13",
+            0
+          ],
+          "latent_image": [
+            "8",
+            1
+          ]
+        }
+      },
+      "15": {
+        "class_type": "VAEDecode",
+        "inputs": {
+          "samples": [
+            "14",
+            0
+          ],
+          "vae": [
+            "3",
+            0
+          ]
+        }
+      },
+      "17": {
+        "class_type": "CreateVideo",
+        "inputs": {
+          "images": [
+            "15",
+            0
+          ],
+          "fps": 24
+        }
+      },
+      "18": {
+        "class_type": "SaveVideo",
+        "inputs": {
+          "video": [
+            "17",
+            0
+          ],
+          "filename_prefix": "Soulmonsters/OverworldVideoV2/araruna-memoria-walk-sw",
+          "format": "auto",
+          "format.codec": "auto",
+          "codec": "auto"
+        }
+      },
+      "19": {
+        "class_type": "MiniMaxH3AddGuide",
+        "inputs": {
+          "positive": [
+            "9",
+            0
+          ],
+          "latent": [
+            "8",
+            1
+          ],
+          "vae": [
+            "3",
+            0
+          ],
+          "image": [
+            "5",
+            0
+          ],
+          "frame_idx": -1
+        }
+      }
+    },
+    {
+      "soulmonsters_job_id": "araruna-memoria/walk/sw",
+      "soulmonsters_source_sha256": "0fd591897abe8a289e5a7d79021f1e018f3ccadd09a9979469674d8063e479e0",
+      "client_id": "soulmonsters-overworld-video-v2",
+      "create_time": 1794560939442
+    },
+    [
+      "18"
+    ]
+  ],
+  "outputs": {
+    "18": {
+      "images": [
+        {
+          "filename": "araruna-memoria-walk-sw_00001_.mp4",
+          "subfolder": "Soulmonsters\\OverworldVideoV2",
+          "type": "output"
+        }
+      ],
+      "animated": [
+        true
+      ]
+    }
+  },
+  "status": {
+    "status_str": "success",
+    "completed": true,
+    "messages": [
+      [
+        "execution_start",
+        {
+          "prompt_id": "f923c93b-d4d1-49a3-b920-04826977def0",
+          "timestamp": 1794560939443
+        }
+      ],
+      [
+        "execution_cached",
+        {
+          "nodes": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "12",
+            "13"
+          ],
+          "prompt_id": "f923c93b-d4d1-49a3-b920-04826977def0",
+          "timestamp": 1794560939638
+        }
+      ],
+      [
+        "execution_success",
+        {
+          "prompt_id": "f923c93b-d4d1-49a3-b920-04826977def0",
+          "timestamp": 1794560977891
+        }
+      ]
+    ]
+  },
+  "meta": {
+    "18": {
+      "node_id": "18",
+      "display_node": "18",
+      "parent_node": null,
+      "real_node_id": "18"
+    }
+  }
+}

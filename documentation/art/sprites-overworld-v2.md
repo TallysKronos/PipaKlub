@@ -1,5 +1,13 @@
 # Sprites de overworld v2 · conversão com o xprite-pixelate
 
+## Contorno das folhas revisadas
+
+Recupere a grade de origem com o xprite-pixelate quando ela for detectável. Na célula final de 112×112, revise a silhueta em 1×. Use linha de 1 px, em tons escuros escolhidos por material. Corrija degraus duplos, halos e manchas de linha antes de exportar. Confira frente, costas e o ciclo inteiro sobre grama, chão claro e sombra no Godot.
+
+O seguidor usa o contorno desenhado na folha v2 tanto no repouso quanto em movimento. O shader de contorno fica reservado às folhas v1. No Azulão, o shader acrescentava um segundo anel escuro ao contorno da arte.
+
+## Histórico da conversão
+
 12/11/2026. As folhas v1 (80×80) perderam detalhe porque foram reduzidas por redimensionamento
 direto. O ImageGen desenha numa grade de pixels bem maior do que o sprite final:
 

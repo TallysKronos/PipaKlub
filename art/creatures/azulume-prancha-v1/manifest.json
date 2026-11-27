@@ -1,0 +1,60 @@
+{
+  "id": "azulume",
+  "cell": [
+    112,
+    112
+  ],
+  "anchor": [
+    56,
+    100
+  ],
+  "views": [
+    "sw",
+    "nw"
+  ],
+  "source": "art/creatures/soulmonsters-overworld-v2/azulume/duas-vistas.png",
+  "static": "duas-vistas.png",
+  "static_heights": [
+    70,
+    70
+  ],
+  "method": "ImageGen two directional pose trios; Aseprite opaque palette normalization and silhouette outline, with local resting highlights and stride transitions",
+  "colors": 19,
+  "animations": {
+    "idle": {
+      "image": "idle.png",
+      "frames": 4,
+      "durations_ms": [
+        620,
+        220,
+        620,
+        220
+      ],
+      "loop": true
+    },
+    "walk": {
+      "image": "walk.png",
+      "frames": 6,
+      "durations_ms": [
+        140,
+        100,
+        120,
+        140,
+        100,
+        120
+      ],
+      "loop": true
+    }
+  },
+  "hashes": {
+    "duas-vistas.png": "8bbb4872e7a40a73a20be02737f4a96e40cc4b802c6cd5a453ba0742cba3ea24",
+    "idle.png": "ace91a68a08e20610f5a14f25a14a233924583aa03235bab89c6a7cc6f4db2cb",
+    "walk.png": "ae9fb65c6a461377df86e9f044bbba66279408941b5ce7af90c2256a349fe2b7"
+  },
+  "review_score": 7.5,
+  "blocking_findings": [],
+  "runtime_replaced": true,
+  "review_source": "art/creatures/azulao-family-v1/REVISAO-OVERWORLD-QUATRO-FORMAS.md",
+  "canonical_reference": "art/creatures/azulao-family-v1/azulume/concept-pipa-v3/concept.png",
+  "status": "integrado localmente; animações e percurso verificados no Godot"
+}

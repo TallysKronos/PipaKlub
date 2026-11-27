@@ -1,0 +1,17 @@
+{
+  "version": 2,
+  "tile": [64, 32],
+  "atlas": "atlas.png",
+  "atlasSize": [512, 384],
+  "pieces": {
+    "arvore": {"file": "pecas/arvore.png", "canvas": [192, 224], "anchorPx": [96, 214], "placement": "mata fechada", "occluder": true},
+    "vegetacao": {"file": "pecas/vegetacao.png", "canvas": [128, 80], "anchorPx": [64, 55]},
+    "rochas": {"file": "pecas/rochas.png", "canvas": [112, 72], "anchorPx": [56, 66]},
+    "resgate": {"file": "pecas/resgate.png", "canvas": [80, 96], "anchorPx": [40, 90]},
+    "raizes": {"file": "pecas/raizes.png", "canvas": [48, 64], "anchorPx": [24, 0], "placement": "face do barranco"},
+    "vapor": {"file": "pecas/vapor.png", "canvas": [96, 40], "frameSize": [24, 40], "frameDurationsMs": [320, 320, 320, 320]},
+    "posto-referencia": {"file": "pecas/posto-referencia.png", "canvas": [384, 336], "placement": "fonte da textura frontal"}
+  },
+  "assembled": ["posto", "ponte", "embarques", "escadas", "barrancos", "sensor", "fragmento"],
+  "renderer": "res://scripts/overworld/mormaco_region.gd"
+}

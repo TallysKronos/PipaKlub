@@ -86,6 +86,7 @@ static func status(canvas: CanvasItem, rect: Rect2, title: String, subtitle: Str
 static func strip(paper: bool = false) -> StyleBoxFlat:
 	return Hud.make_theme().get_stylebox("panel", "RecortePaperPanel" if paper else "RecorteBattlePanel")
 static func facing_flip(id:String, x:float, target_x:float) -> bool:
+	if preload("res://scripts/overworld/guardian_weather.gd").REGION.has(id):return x<target_x
 	if id=="veskoro":return x>target_x
 	# These sheets are authored facing right. Keep HUD portraits stable; arena faces its target.
 	if id.begins_with("mormaco-"):return x<target_x
@@ -93,7 +94,11 @@ static func facing_flip(id:String, x:float, target_x:float) -> bool:
 	if id in ["pipa-dragao-desatada","eremor"]:return x<target_x
 	return id in ["rabbito","nozinho","lacertubo","doberman-c","platyx-draft","retalho-original","trovareta"] and x>target_x
 
-static func live_sprite(canvas: CanvasItem, texture: Texture2D, id: String, frame: Dictionary, center: Vector2, extent: float, tint: Color = Tokens.UNTINTED, projection: Vector2 = Vector2.ONE, flip_horizontal:bool=false) -> void:
+static var _outline_paths: Dictionary = {}
+static var _outline_atlas: Texture2D
+static var _outline_image: Image
+
+static func live_sprite(canvas: CanvasItem, texture: Texture2D, id: String, frame: Dictionary, center: Vector2, extent: float, tint: Color = Tokens.UNTINTED, projection: Vector2 = Vector2.ONE, flip_horizontal:bool=false, outline: bool = false) -> void:
 	if sprite_bounds.is_empty(): sprite_bounds = JSON.parse_string(FileAccess.get_file_as_string(ROOT + "sprite-bounds.json"))
 	var bounds: Array = sprite_bounds.get(id,[0,0,frame.w,frame.h])
 	var width: float = bounds[2]
@@ -101,6 +106,27 @@ static func live_sprite(canvas: CanvasItem, texture: Texture2D, id: String, fram
 	var factor := extent / maxf(width, height)
 	var extent_on_canvas := Vector2(width * projection.y / projection.x, height) * factor
 	var target := Rect2(center - extent_on_canvas / 2, extent_on_canvas)
+	var region := Rect2(frame.x+bounds[0],frame.y+bounds[1],width,height)
+	if outline:
+		var source := Rect2i(region)
+		if _outline_atlas != texture:
+			_outline_atlas = texture
+			_outline_image = texture.get_image()
+			_outline_paths.clear()
+		if not _outline_paths.has(source):
+			var tile := _outline_image.get_region(source)
+			var mask := BitMap.new()
+			mask.create_from_image_alpha(tile,.45)
+			_outline_paths[source] = mask.opaque_to_polygons(Rect2i(Vector2i.ZERO,tile.get_size()),2.0)
+		for polygon: PackedVector2Array in _outline_paths[source]:
+			var path := PackedVector2Array()
+			for vertex in polygon:
+				var relative := vertex/region.size
+				if flip_horizontal: relative.x = 1.0-relative.x
+				path.append(target.position+relative*target.size)
+			path.append(path[0])
+			canvas.draw_polyline(path,Tokens.NANQUIM,7,true)
+			canvas.draw_polyline(path,Color("c9f7ff"),4,true)
 	if flip_horizontal:
 		target.size.x=-target.size.x
-	canvas.draw_texture_rect_region(texture, target, Rect2(frame.x + bounds[0], frame.y + bounds[1], width, height), tint)
+	canvas.draw_texture_rect_region(texture,target,region,tint)

@@ -1,0 +1,239 @@
+{
+  "id": "azulineo",
+  "static": [
+    {
+      "bounds": [
+        19,
+        30,
+        94,
+        100
+      ],
+      "height": 70,
+      "digest": "f786738808f8924f9cb7065f7a302ecc4f6ad9c466d4c36f0fdbff26cfb5d59e"
+    },
+    {
+      "bounds": [
+        20,
+        30,
+        93,
+        100
+      ],
+      "height": 70,
+      "digest": "3835830c17fc4af5d8ea56fde1559eacc0e5eff8fa8b1fd46779d176892b2204"
+    }
+  ],
+  "animations": {
+    "idle": [
+      [
+        {
+          "bounds": [
+            19,
+            30,
+            94,
+            100
+          ],
+          "height": 70,
+          "digest": "f786738808f8924f9cb7065f7a302ecc4f6ad9c466d4c36f0fdbff26cfb5d59e"
+        },
+        {
+          "bounds": [
+            19,
+            30,
+            94,
+            100
+          ],
+          "height": 70,
+          "digest": "1e1d99354f1c8d45a2db12c48cedca1c822bee748a0b63603ee866cca39b8cf5"
+        },
+        {
+          "bounds": [
+            19,
+            30,
+            94,
+            100
+          ],
+          "height": 70,
+          "digest": "1e1d99354f1c8d45a2db12c48cedca1c822bee748a0b63603ee866cca39b8cf5"
+        },
+        {
+          "bounds": [
+            19,
+            30,
+            94,
+            100
+          ],
+          "height": 70,
+          "digest": "f786738808f8924f9cb7065f7a302ecc4f6ad9c466d4c36f0fdbff26cfb5d59e"
+        }
+      ],
+      [
+        {
+          "bounds": [
+            20,
+            30,
+            93,
+            100
+          ],
+          "height": 70,
+          "digest": "3835830c17fc4af5d8ea56fde1559eacc0e5eff8fa8b1fd46779d176892b2204"
+        },
+        {
+          "bounds": [
+            20,
+            30,
+            93,
+            100
+          ],
+          "height": 70,
+          "digest": "943dd7cf25ea21ced03b66e6b6280d14aea210787f2c8bea0117284e74cc9163"
+        },
+        {
+          "bounds": [
+            20,
+            30,
+            93,
+            100
+          ],
+          "height": 70,
+          "digest": "943dd7cf25ea21ced03b66e6b6280d14aea210787f2c8bea0117284e74cc9163"
+        },
+        {
+          "bounds": [
+            20,
+            30,
+            93,
+            100
+          ],
+          "height": 70,
+          "digest": "3835830c17fc4af5d8ea56fde1559eacc0e5eff8fa8b1fd46779d176892b2204"
+        }
+      ]
+    ],
+    "walk": [
+      [
+        {
+          "bounds": [
+            18,
+            30,
+            95,
+            100
+          ],
+          "height": 70,
+          "digest": "eeee739bbe5219ab5b5974ed8aa47af63221d809397ad87d1707bad5599d8bf8"
+        },
+        {
+          "bounds": [
+            18,
+            30,
+            95,
+            100
+          ],
+          "height": 70,
+          "digest": "828b91e56ba8c2966c405287ad97607c59ff7667d5818ed1287a47ddac619037"
+        },
+        {
+          "bounds": [
+            19,
+            30,
+            94,
+            100
+          ],
+          "height": 70,
+          "digest": "f786738808f8924f9cb7065f7a302ecc4f6ad9c466d4c36f0fdbff26cfb5d59e"
+        },
+        {
+          "bounds": [
+            16,
+            30,
+            97,
+            100
+          ],
+          "height": 70,
+          "digest": "a4c81535eb500bc0897837688b9108161695948a56b90e2dc7c4b71efd8432e9"
+        },
+        {
+          "bounds": [
+            16,
+            30,
+            97,
+            100
+          ],
+          "height": 70,
+          "digest": "9e510db161c3a79da99099486eb7d48f4cb6132bbbd12af72a36e6144826a627"
+        },
+        {
+          "bounds": [
+            19,
+            30,
+            94,
+            100
+          ],
+          "height": 70,
+          "digest": "f786738808f8924f9cb7065f7a302ecc4f6ad9c466d4c36f0fdbff26cfb5d59e"
+        }
+      ],
+      [
+        {
+          "bounds": [
+            18,
+            30,
+            94,
+            100
+          ],
+          "height": 70,
+          "digest": "4d2ee6ad431c44e351ceb8d76af32f2474676f57d28e97d38bf1730eaaf61309"
+        },
+        {
+          "bounds": [
+            20,
+            30,
+            94,
+            100
+          ],
+          "height": 70,
+          "digest": "0712e14bb19caf368744782409b2da76f5c20dd8b54124d89bb9e764aefc3033"
+        },
+        {
+          "bounds": [
+            20,
+            30,
+            93,
+            100
+          ],
+          "height": 70,
+          "digest": "3835830c17fc4af5d8ea56fde1559eacc0e5eff8fa8b1fd46779d176892b2204"
+        },
+        {
+          "bounds": [
+            18,
+            30,
+            94,
+            100
+          ],
+          "height": 70,
+          "digest": "72f5e51cd717f3363f82d2f092cf48835682bf5ae95b5aa31d1f58be6a77466f"
+        },
+        {
+          "bounds": [
+            20,
+            30,
+            94,
+            100
+          ],
+          "height": 70,
+          "digest": "b157d93dbaa72bb8f5fc61b1ac6ef8866e4eb2f927c1b7d7c5768bbfe6c1585f"
+        },
+        {
+          "bounds": [
+            20,
+            30,
+            93,
+            100
+          ],
+          "height": 70,
+          "digest": "3835830c17fc4af5d8ea56fde1559eacc0e5eff8fa8b1fd46779d176892b2204"
+        }
+      ]
+    ]
+  }
+}

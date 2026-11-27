@@ -37,6 +37,7 @@ static func build(view) -> void:
     S.line(node,PackedVector2Array([c+Vector2(-22,-6),c+Vector2(25,-6)]),1,Color("744c3c"))
     S.line(node,PackedVector2Array([c+Vector2(1,-17),c+Vector2(1,6),c+Vector2(9,10),c+Vector2(3,16)]),1.5,Color("496d87"))
   elif piece.asset=="bambuzal-casa":
+   if preload("res://scripts/overworld/kronasta_blender.gd").place(view,piece):continue
    var node:=Node2D.new();var p:=Vector2(piece.u+4,piece.v+4)
    node.position=model.project(p,false);node.set_meta("scenery",true);view.actors.add_child(node)
    var height:float=model.height_at(Vector2(piece.u+2,piece.v+2))*64

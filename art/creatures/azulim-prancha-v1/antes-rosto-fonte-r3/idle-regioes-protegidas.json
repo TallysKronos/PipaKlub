@@ -1,0 +1,17 @@
+{
+  "id": "azulim",
+  "revision": 2,
+  "basis": "R1 backup before native SW wing articulation",
+  "sw_core_exact": true,
+  "sw_wing_silhouette_intentionally_varies": true,
+  "nw_byte_exact": true,
+  "body_head_tail_translation": [
+    0,
+    0
+  ],
+  "proof": [
+    "asas-sw-protected.json",
+    "asas-sw-nativas-audit.json"
+  ],
+  "previous_source_silhouette_audit": "antes-asa-sw-nativa-r2/idle-regioes-protegidas.json"
+}

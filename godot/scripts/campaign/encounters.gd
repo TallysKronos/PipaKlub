@@ -33,10 +33,11 @@ const GRUTA_GUARDIAN_LEVEL := 18
 const VULCAO_GUARDIAN_LEVEL := 40
 ## kind → [cena, ação do evento, modelId, nível, flag da vitória, nome, rabiola]
 const GUARDIANS := {
-	"abismo-boss": ["abismo-d", "abismoBoss", "coromar", ABISMO_BOSS_LEVEL, "abismoCoromarVencido", "Coromar", "rabiola-coromar"],
-	"geleira-boss": ["serra-gelada-c", "geleiraBoss", "borealvo", GELEIRA_BOSS_LEVEL, "geleiraBorealvoVencido", "Borealvo", "rabiola-borealvo"],
-	"gruta-boss": ["caverna-c", "grutaBoss", "estratonte", GRUTA_GUARDIAN_LEVEL, "grutaEstratonteVencido", "Estratonte", "rabiola-estratonte"],
-	"vulcao-boss": ["vulcao-a", "vulcaoBoss", "tricordio", VULCAO_GUARDIAN_LEVEL, "vulcaoTricordioVencido", "Tricórdio", "rabiola-tricordio"],
+	"planicie-boss": ["planicie-c", "planicieBoss", "freyalince", 20, "planicieFreyalinceVencida", "Freyalince", "rabiola-freyalince"],
+	"abismo-boss": ["abismo-d", "abismoBoss", "marenove", ABISMO_BOSS_LEVEL, "abismoCoromarVencido", "Marenove", "rabiola-marenove"],
+	"geleira-boss": ["serra-gelada-c", "geleiraBoss", "runalce", GELEIRA_BOSS_LEVEL, "geleiraBorealvoVencido", "Runalce", "rabiola-runalce"],
+	"gruta-boss": ["caverna-c", "grutaBoss", "juramentauro", GRUTA_GUARDIAN_LEVEL, "grutaEstratonteVencido", "Juramentauro", "rabiola-juramentauro"],
+	"vulcao-boss": ["vulcao-a", "vulcaoBoss", "trovabode", VULCAO_GUARDIAN_LEVEL, "vulcaoTricordioVencido", "Trovabode", "rabiola-trovabode"],
 }
 func start_abismo_boss(point: Vector2) -> Dictionary: return start_guardian("abismo-boss", point)
 func start_geleira_boss(point: Vector2) -> Dictionary: return start_guardian("geleira-boss", point)
@@ -172,13 +173,14 @@ func settle() -> Dictionary:
 	if state.outcome == "won" and GUARDIANS.has(battle.kind):
 		var g: Array = GUARDIANS[battle.kind]
 		player.flags[g[4]] = true
-		player.inventory[g[6]] = player.inventory.get(g[6], 0) + 1
+		var tail := "rabiola-" + str(state.enemyModelId)
+		player.inventory[tail] = player.inventory.get(tail, 0) + 1
 	elif state.outcome == "won" and boss:
 		player.flags.guardianDefeated = true
 		player.inventory["rabiola-lacertubo"] = player.inventory.get("rabiola-lacertubo", 0) + 1
 	elif state.outcome == "won" and not training:
 		var drop: Dictionary = player.get("wildDrop", {"intro": false, "misses": 0})
-		if not drop.intro or drop.misses >= 7 or battle.dropRoll < .25:
+		if preload("res://scripts/campaign/pipeiro_skills.gd").wild_drop(player, drop, battle.dropRoll):
 			var item: String = "rabiola-" + state.enemyModelId
 			player.inventory[item] = player.inventory.get(item, 0) + 1
 			drop.intro = true

@@ -15,6 +15,30 @@ func shot(name:String) -> void:
 	await process_frame;await RenderingServer.frame_post_draw
 	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(output))
 	root.get_texture().get_image().save_png(ProjectSettings.globalize_path(output.path_join(name+".png")))
+
+func check_running_turn(view: Node2D) -> void:
+	var gap := 1.6
+	for id in view.model.graph.get_point_ids():
+		var center: Vector2 = view.model.graph.get_point_position(id)
+		var start := center - Vector2.RIGHT * gap
+		var end := center + Vector2.RIGHT * gap
+		var side := center + Vector2.UP * gap
+		if not (view.model.clear_segment(start, end) and view.model.clear_segment(center, side) and view.model.clear_segment(side, start)):
+			continue
+		view.player = start
+		view.follower = center
+		view.follower_gap = gap
+		view.follower_trail.assign([start])
+		view.passing_point = Vector2.INF
+		view.path = PackedVector2Array([end])
+		var nearest := gap
+		for tick in 48:
+			view._physics_process(1.0/60)
+			nearest = minf(nearest, view.player.distance_to(view.follower))
+		check(view.player.is_equal_approx(end), "Kael runs past the companion")
+		check(nearest > gap * 0.5, "running reversal leaves room for both actors")
+		return
+	check(false, "running reversal has an open test lane")
 func run() -> void:
 	Controls.install(Controls.DEFAULTS);Controls.use_keyboard();Motion.toggled=true
 	var sprite:=Sprite2D.new()
@@ -50,9 +74,11 @@ func run() -> void:
 				max_gap=maxf(max_gap,view.player.distance_to(view.follower))
 				check(view.model.clear_segment(before,view.follower),"supported companion steps "+id)
 				check(view.follower_trail.size()<40,"trail stays bounded "+id)
+				if before.distance_squared_to(view.follower) > .000001:
+					var movement:Vector2=view.model.project(view.follower,false)-view.model.project(before,false)
+					check(view.companion.get_meta("facing")==view.avatar.facing_for(movement),"real map heading "+id)
 				tick+=1
 			check(tick<12000 and max_gap<1.1,"continuous sprint keeps companion close "+id)
-			check(view.companion.get_meta("facing")==view.avatar.facing,"real map heading "+id)
 		view._refresh_positions();view.camera.reset_smoothing()
 		var old_follower:Vector2=view.follower
 		view.follower=goal
@@ -67,6 +93,7 @@ func run() -> void:
 		check(is_equal_approx(art.modulate.a,.45),"occluder reveals follower without covering Kael "+id)
 		view.occluders.erase(blocker);blocker.free();view.follower=old_follower;view._refresh_positions()
 		await shot(id)
+		check_running_turn(view)
 		view.queue_free();await process_frame
 	var content:Dictionary=JSON.parse_string(FileAccess.get_file_as_string("res://assets/campaign/content.json"))
 	var room:Node2D=load("res://scripts/campaign/room_view.gd").new()

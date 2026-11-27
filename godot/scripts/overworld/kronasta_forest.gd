@@ -15,6 +15,9 @@ static func _hash(u:int,v:int,salt:int=0) -> float:
 	return float(h%10000)/10000.0
 
 static func build(view) -> void:
+	if bool(view.model.data.get("forest",{}).get("mormacoV2",false)):
+		preload("res://scripts/overworld/mormaco_region.gd").build(view)
+		return
 	var model = view.model
 	var w:int=int(model.data.w)
 	var h:int=int(model.data.h)
@@ -54,6 +57,7 @@ static func build(view) -> void:
 		material.set_shader_parameter("frozen_mask",preload("res://scripts/overworld/ice_structures.gd").mask(model))
 	if submerged:
 		material.shader=preload("res://shaders/submerged_ground.gdshader")
+		if view.area_id=="abismo-d":material.set_shader_parameter("throne_center",Vector2(30.5,7.5))
 		material.set_shader_parameter("masks",_masks(model))
 		material.set_shader_parameter("map_size",Vector2(w,h))
 		material.set_shader_parameter("noise_texture",load(KITS+"cavernas-v3/surfaces/rocha-cinza.png"))
@@ -115,6 +119,10 @@ static func build(view) -> void:
 	if aracati and not Structures.geometry():
 		for pair in [["agua","agua"],["piso","arenito"],["terra","grama"],["ponte","tablado"]]:
 			coastal_tiles[pair[0]] = load(KITS+"aracati-v1/"+pair[1]+".png")
+	if view.terrain.has_meta("regional_models") and (submerged or (mine and bool(model.data.forest.get("mural",false)))):
+		material.set_shader_parameter("regional_finish",true)
+	if view.terrain.has_meta("regional_models"):
+		preload("res://scripts/overworld/kronasta_blender.gd").paint_ground(material)
 	var exits:=_exit_columns(model)
 	for v in range(-RING,h+RING):
 		for u in range(-RING,w+RING):
@@ -299,15 +307,28 @@ static func _walls(view,model,node:Node2D,u:int,v:int,texture:Texture2D) -> void
 		var top_b:=_corner_height(model,u,v,b)
 		var low_a:float=-18 if neighbour.is_empty() else _corner_height(model,n.x,n.y,a)
 		var low_b:float=-18 if neighbour.is_empty() else _corner_height(model,n.x,n.y,b)
+		if view.area_id=="caverna-c" and model.cell_at(Vector2i(u,v)).get("material")=="ponte" and neighbour.get("material")=="agua":
+			# Under the deck the stream continues at the neighbouring water level.
+			var aperture:=PackedVector2Array([_screen(a,top_a),_screen(b,top_b),_screen(b,low_b),_screen(a,low_a)])
+			var bed:=PackedVector2Array()
+			var tile_uv:=PackedVector2Array()
+			for screen in aperture:
+				bed.append(screen-node.position)
+				tile_uv.append(screen*.7)
+			var water:Polygon2D=Structures.quad(node,bed,Color("487d90"),load(KITS+"aguas-v1/surfaces/rio-claro.png"))
+			water.texture_repeat=CanvasItem.TEXTURE_REPEAT_ENABLED
+			water.uv=tile_uv
+			continue
 		if mountain and (neighbour.is_empty() or float(neighbour.get("level",0))<0):low_a=-18;low_b=-18
 		if ice and neighbour.is_empty():low_a=-2;low_b=-2
 		if seal_boundary and neighbour.is_empty():low_a=0;low_b=0
 		if top_a<=low_a+.001 and top_b<=low_b+.001:continue
 		low_a=minf(low_a,top_a);low_b=minf(low_b,top_b)
-		var wall:=Polygon2D.new()
 		var foot_a:Vector2=a
 		var foot_b:Vector2=b
 		var pts:=[_screen(a,top_a),_screen(b,top_b),_screen(foot_b,low_b),_screen(foot_a,low_a)]
+		if preload("res://scripts/overworld/kronasta_blender.gd").cliff(view,node,u,v,side,pts):continue
+		var wall:=Polygon2D.new()
 		wall.polygon=PackedVector2Array(pts.map(func(p):return p-node.position))
 		wall.texture=texture if OS.get_environment("KRONASTA_GEOMETRIA")!="1" else null
 		wall.texture_repeat=CanvasItem.TEXTURE_REPEAT_ENABLED
@@ -403,6 +424,23 @@ static func _tree(view,model,point:Vector2,level:int,variant:String,r:float,occl
 	art.name="Art"
 	art.texture=load(KITS+TREES.get(variant,TREES.a))
 	art.centered=false
+	if view.terrain.has_meta("regional_models") and view.area_id.begins_with("planicie-"):
+		var regional = preload("res://scripts/overworld/kronasta_blender.gd")
+		var cache:Dictionary=view.terrain.get_meta("regional_views")
+		var key:="tree:copa"
+		if regional.forms.has(key):
+			if not cache.has(key):cache[key]=regional.render_form(view.terrain,regional.forms[key],key)
+			var frame:Dictionary=cache[key]
+			var crown_scale:float=(.94+r*.36)*shrink
+			art.centered=false
+			art.texture=frame.texture
+			art.scale=Vector2.ONE*crown_scale
+			art.position=Vector2(frame.origin)*crown_scale-Vector2(0,level*64)
+			art.modulate=Color(.80,.86,.86)
+			root.add_child(art)
+			view.actors.add_child(root)
+			if occluder:view.occluders.append(root)
+			return
 	var size:=(.86+r*.30)*shrink
 	art.scale=Vector2(size*(-1.0 if r>.5 else 1.0),size)
 	art.position=Vector2(96*size*(1.0 if r>.5 else -1.0),-272*size-level*64)
@@ -450,6 +488,7 @@ static func _sprite(view,model,point:Vector2,level:int,file:String,anchor:Vector
 	return root
 
 static func _piece(view,model,piece:Dictionary) -> void:
+	if preload("res://scripts/overworld/kronasta_blender.gd").place(view,piece):return
 	if OS.get_environment("KRONASTA_GEOMETRIA")=="1":return
 	if piece.interact!=null:view.interaction_events.append({"id":"piece-"+str(piece.id),"type":"piece","name":piece.name,"asset":piece.asset,"piece_id":piece.id,"u":piece.u,"v":piece.v,"props":piece.props})
 	var cell:Dictionary=model.cell_at(Vector2i(piece.u,piece.v))
@@ -487,7 +526,10 @@ static func _tufts(view,model) -> void:
 			for d in [Vector2i(1,0),Vector2i(-1,0),Vector2i(0,1),Vector2i(0,-1)]:
 				var n:Dictionary=model.cell_at(Vector2i(u,v)+d)
 				if not n.is_empty() and n.material in ["bosque","terra","mato"]:edge=true
-			if _hash(u,v,31)>(.55 if edge else .07):continue
+			var density:=.55 if edge else .07
+			if view.area_id.begins_with("planicie-"):
+				density*=.24+.76*_hash(u/3,v/3,47)
+			if _hash(u,v,31)>density:continue
 			var at:=Vector2(u+.2+_hash(u,v,32)*.6,v+.2+_hash(u,v,33)*.6)
 			if bool(model.data.get("forest",{}).get("swamp",false)):
 				if _hash(u,v,31)>(.30 if edge else .02):continue

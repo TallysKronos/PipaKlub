@@ -1,5 +1,6 @@
 extends RefCounted
 ## Presentation only. Receipts, checkpoints and rewards stay in Journey.
+const Lab = preload("res://scripts/campaign/professor_interior_v2.gd")
 const Walk=preload("res://scripts/campaign/opening_staging.gd")
 
 static func valid(front:Control,generation:int)->bool:
@@ -93,6 +94,15 @@ static func meet_professor(front:Control)->void:
 		return
 	if not valid(front,generation):return
 	room.face_actor(room.mother_point)
+	var letter=preload("res://scripts/campaign/heleana_letter.gd")
+	if front.session.snapshot().player.inventory.get(letter.ID,0)>0:
+		if not await talk(front,"Kael: Minha mãe mandou este módulo. Estava guardado com a rabiola.\n\nSr. Assis: Recebi a mensagem dela. Vou comparar os registros com seu companheiro. Primeiro, vamos conhecer vocês dois.","Entregar módulo"):
+			if valid(front,generation):room.can_walk=true;front.flow_busy=false
+			return
+		if not valid(front,generation):return
+		if not front._result(letter.deliver(front.session)):
+			room.can_walk=true;front.flow_busy=false
+			return
 	var complete:bool=front.session.snapshot().player.get("journey",{}).get("phase")=="complete"
 	if complete:
 		if front._result(front.exploration.repair()):
@@ -105,7 +115,7 @@ static func meet_professor(front:Control)->void:
 				if front._result(front.journey.practice()):front._show_saved()
 				else:front.flow_busy=false;room.can_walk=true
 		return
-	if not await talk(front,"Kael: Professor, o Rabbito ganhou vida! Quero aprender a voar com ele.\n\nSr. Assis: Então vamos começar juntos. Lá fora, Nozinho vai ajudar você a sentir o vento. Primeiro, movimento; depois, os encontros de linha.","Vamos ao treino"):return
+	if not await talk(front,"Kael: Professor, minha pipa ganhou vida! Quero aprender a cuidar dele.\n\nSr. Assis: Vamos duelar com Nozinho. Cruze os fios para cortar e fique de olho na sua energia.","Vamos ao treino"):return
 	if not valid(front,generation):return
 	if not await approach(room,Vector2(1056,1240)):
 		if valid(front,generation):room.can_walk=true;front.flow_busy=false
@@ -116,7 +126,7 @@ static func meet_professor(front:Control)->void:
 
 static func professor_stage(front:Control,position:Vector2)->Node2D:
 	front._clear("world:professor-home")
-	front._stage_container()
+	front._stage_container(true)
 	var room:Node2D=preload("res://scripts/campaign/room_view.gd").new()
 	front.stage.add_child(room)
 	room.configure(front.content.rooms.professor,[position.x,position.y],false,"",true,true)
@@ -133,7 +143,7 @@ static func after_practice(front:Control)->void:
 		return
 	if not valid(front,generation):return
 	room.face_actor(room.mother_point)
-	if not await talk(front,"Sr. Assis: Muito bem, Kael. Você aprendeu a guiar, cruzar linhas e proteger seu parceiro.\n\nSr. Assis: Tenho duas coisas para você levar nessa jornada.","Avançar"):return
+	if not await talk(front,"Sr. Assis: Belo voo, Kael! Você e o Rabbito venceram seu primeiro duelo.\n\nSr. Assis: Tenho duas coisas para você levar nessa jornada.","Avançar"):return
 	if not valid(front,generation):return
 	await present_documents(front)
 
@@ -147,7 +157,7 @@ static func present_documents(front:Control)->void:
 	if not await front._present_key_item("carteira-pipeiro","Carteira de Pipeiro"):return
 	if not await front._present_key_item("porta-emblemas","Porta-emblemas"):return
 	if not valid(front,generation):return
-	if not await talk(front,"Sr. Assis: Sua carteira guarda seu registro de pipeiro. O porta-emblemas tem doze espaços: um emblema por chefe de bairro vencido.\n\nSr. Assis: Para consultar os dois, abra o menu de pausa e escolha Carteira de Pipeiro. Lá você também encontra sua equipe, a mochila e o mapa.\n\nSr. Assis: Agora escolha uma rabiola. Vamos montar sua pipa na oficina.","Ir à oficina"):return
+	if not await talk(front,"Sr. Assis: Sua carteira guarda seu registro de pipeiro. O porta-emblemas tem doze espaços: um emblema por chefe de bairro vencido.\n\nSr. Assis: Para consultar os dois, abra o menu de pausa e escolha Carteira de Pipeiro. Lá você também encontra sua equipe, a mochila e o mapa.\n\nSr. Assis: No laboratório eu posso projetar os quatro parceiros. Escolha uma rabiola e depois montamos a pipa na bancada.","Ver os parceiros"):return
 	if not valid(front,generation):return
 	front._complete_document_delivery()
 
@@ -158,13 +168,13 @@ static func handoff(front:Control,starter:bool=true)->void:
 	if starter:
 		await Walk.pass_tail(room,room.mother_point,room.actor)
 		if not valid(front,generation):return
-		if not await talk(front,"Sr. Assis: Cuide desta rabiola. A alma já tem um caminho; falta você construir a pipa.\n\nSr. Assis: Leve-a à bancada. Vamos começar pela armação.","Ir à bancada"):return
+		if not await talk(front,"Sr. Assis: Na bancada, o Carretel projeta o molde. Encaixe as varetas, aplique o papel e firme a linha.\n\nSr. Assis: Depois conectamos a alma desta rabiola à sua pipa!","Ir à bancada"):return
 	if not valid(front,generation):return
-	if not await approach(room,Vector2(1440,672)):
+	if not await approach(room,Lab.WORKBENCH):
 		if valid(front,generation):front._show_saved()
 		return
 	if not valid(front,generation):return
-	room.face_actor(Vector2(1440,480))
+	room.face_actor(Lab.WORKBENCH_FACE)
 	await Walk.wait(room,.25)
 	if valid(front,generation):front._show_saved()
 
@@ -190,11 +200,11 @@ static func open_workbench(front:Control)->void:
 	front.flow_busy=true
 	var generation:int=front.opening_generation
 	var room:Node2D=front.room
-	if not await approach(room,Vector2(1440,672)):
+	if not await approach(room,Lab.WORKBENCH):
 		if valid(front,generation):front.flow_busy=false;room.can_walk=true
 		return
 	if not valid(front,generation):return
-	room.face_actor(Vector2(1440,480))
+	room.face_actor(Lab.WORKBENCH_FACE)
 	var player:Dictionary=front.session.snapshot().player
 	if player.get("journey",{}).get("lesson",0)<5:
 		await talk(front,"Sr. Assis: Antes da bancada, vamos sentir o vento com Nozinho. Venha conversar comigo para começar o treino.")

@@ -1,0 +1,74 @@
+# Como construir sprites de batalha vivos em Soulmonsters
+
+Estudo de Pokémon Black e White para a equipe de arte e de batalha. A primeira aplicação proposta é o Azulão. Rabbito e Nozinho são as referências de acabamento do nosso jogo.
+
+## Do desenho à imagem na tela do DS
+
+**O que os artistas contaram.** Ken Sugimori descreve desenhar a criatura de vários ângulos antes da pixel art. Isso resolve perguntas que uma ilustração frontal deixa abertas, como onde termina a cauda ou como a cabeça se prende ao corpo. Takao Unno descreve a decisão de como cada espécie se comportaria em combate e até como apareceria dormindo. Esses depoimentos explicam decisões de produção. As fontes consultadas não identificam o editor usado para cada sprite nem quantos desenhos um artista fazia por espécie. [Entrevista de Iwata com Sugimori](https://iwataasks.nintendo.com/interviews/ds/pokemon-black-white/0/1/) · [Depoimentos de Unno e Sugimori à Famitsu, em tradução](https://pocketmonsters.net/content/Interview_How_Pokemon_Get_Made)
+
+**O que o formato permite demonstrar.** Há gráficos de partes, paletas, definições de células, sequências dessas células e composições de várias sequências. O decodificador NANR lê o identificador da célula e a duração do quadro. Dependendo do tipo, também lê deslocamento, escala nos dois eixos e rotação. Portanto, uma peça pode trocar de desenho, mudar de posição ou combinar as duas coisas. O reconstrutor distingue o repouso, a interrupção expressiva do repouso e a sequência composta. O guia comunitário de White 2 corrobora a separação entre frente, costas e paletas na geração. [Reconstrução de BW e B2W2](https://github.com/KillDaWill/AnimaEngine) · [Leitura dos registros de animação](https://github.com/KillDaWill/AnimaEngine/blob/main/source/nanr.c) · [Documentação complementar de White 2](https://github.com/ds-pokemon-hacking/White2Upgrade/wiki/Contribution-Guide)
+
+| Camada | Responsabilidade no material estudado | Equivalente útil no nosso jogo |
+|---|---|---|
+| NCGR e NCLR | Pixels das peças e paleta | Desenhos por material e paleta compartilhada entre vistas |
+| NCER | Composição de uma célula gráfica | Desenho de uma peça, como asa aberta ou dobrada |
+| NANR | Qual célula usar, por quanto tempo e com qual transformação | Exposições e poses da asa no Aseprite |
+| NMCR | Arranjo de várias animações de células | Asa distante atrás do tronco, asa próxima à frente |
+| NMAR | Sequência das composições | Alternância entre repouso e gesto ocasional |
+
+O atlas PNG que o Godot já usa pode continuar sendo o produto final. A vantagem está na autoria em partes e na liberdade de tempo. Um GIF publicado é uma reprodução da composição e sua contagem de quadros não revela quantos desenhos manuais foram feitos. [Formatos e exportações do reconstrutor](https://github.com/KillDaWill/AnimaEngine)
+
+## Cinco espécies examinadas em duas vistas
+
+Usei a pasta específica de Geração V do acervo PokéAPI. Para cada GIF, decodifiquei os quadros compostos, examinei oito fases distribuídas pela sequência e medi a caixa dos pixels visíveis e as cores RGB opacas do **primeiro quadro**. O tempo abaixo soma os atrasos gravados na **sequência GIF inteira**. O recorte da imagem, quadros repetidos e a conversão para GIF influenciam esses números. Eles servem para comparar os exemplos, não para inferir o FPS do DS ou fixar um limite de paleta. [Acervo e organização das vistas](https://github.com/PokeAPI/sprites/blob/master/README.md)
+
+| Espécie | Corpo visível, frente / costas, em px | Cores, frente / costas | Quadros do GIF, frente / costas | Duração, frente / costas |
+|---|---:|---:|---:|---:|
+| Snivy | 40×37 / 40×38 | 13 / 13 | 114 / 81 | 8,28 / 8,90 s |
+| Gigalith | 80×76 / 75×76 | 13 / 11 | 150 / 99 | 9,18 / 9,90 s |
+| Scraggy | 32×40 / 30×40 | 14 / 14 | 143 / 71 | 9,80 / 7,10 s |
+| Sigilyph | 74×93 / 81×89 | 14 / 13 | 271 / 162 | 27,10 / 16,20 s |
+| Emolga | 55×42 / 55×41 | 14 / 11 | 99 / 97 | 7,92 / 9,70 s |
+
+**Snivy ensina onde economizar.** O focinho aponta para um lado e a folha da cauda abre o outro extremo da silhueta. O olho, a gola clara e a linha do ventre bastam para orientar a pose frontal. Nas costas, a cabeça em perfil e a cauda assumem esse trabalho. Para Mata Verde, reservar espaço livre entre a ponta do caule e o corpo antes de desenhar as nervuras. [Frente](https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-v/black-white/animated/495.gif) · [Costas](https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-v/black-white/animated/back/495.gif)
+
+**Gigalith ensina peso.** Nas fases examinadas, os pés largos ocupam posições muito próximas enquanto a parte superior muda de altura e as pontas vermelhas mudam o contorno. Os cristais são legíveis sobre uma massa escura contínua. Para Trinca-Brasas, fixar os apoios no repouso e deixar o peito e as três chamas comunicarem esforço. Se toda a carapaça subir, a sombra sugere que ele flutua. [Frente](https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-v/black-white/animated/526.gif) · [Costas](https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-v/black-white/animated/back/526.gif)
+
+**Scraggy ensina atuação.** O gesto de puxar a pele larga do corpo é reconhecível mesmo sem movimento de câmera ou efeito. A vista frontal do GIF mistura exposições de 50 até 650 ms. Para Nozinho, um equivalente autoral seria apertar uma alça, sustentar a tensão e deixar um pendente escapar. A pausa faz parte do gesto. [Frente](https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-v/black-white/animated/559.gif) · [Costas](https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-v/black-white/animated/back/559.gif)
+
+**Sigilyph é a melhor referência estrutural para Azulão.** Ambos precisam comunicar voo com um corpo geométrico. Observe a área vazia entre as asas e o eixo central nas asas altas e nas asas abertas. O corpo continua identificável durante a mudança de envergadura. As marcas continuam presas às penas. Para Azulão, a nuvem deve acompanhar a dobra do papel e estreitar quando a asa vira de perfil. [Frente](https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-v/black-white/animated/561.gif) · [Costas](https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-v/black-white/animated/back/561.gif)
+
+**Emolga ensina outra maneira de voar.** O corpo compacto e a cauda longa continuam identificáveis enquanto o conjunto se desloca. A vista traseira concentra grandes massas escuras e usa pequenas áreas claras para indicar direção. Para Azulão, testar quanto da atitude de planar pode vir da inclinação do tronco e da rabiola antes de ampliar a batida. [Frente](https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-v/black-white/animated/587.gif) · [Costas](https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-v/black-white/animated/back/587.gif)
+
+## Como traduzir o acabamento para papel, vareta, corda e brasa
+
+Estas são decisões propostas para Soulmonsters, derivadas da comparação visual.
+
+| Decisão do artista | Aplicação em pixels | Como verificar |
+|---|---|---|
+| Definir atitude | Desenhar o eixo cabeça–tronco, a direção do olhar e onde o peso repousa. No aliado de costas, usar nuca, ombro ou amarra para indicar a direção do rival. | Apagar o interior da silhueta. Ainda dá para distinguir salto, voo, guarda e repouso? |
+| Escolher volumes dominantes | Fazer uma miniatura com luz, cor local e sombra. Associar as mudanças de valor a uma dobra, um volume ou uma sobreposição. | Em cinza, o corpo continua legível sobre a clareira e sobre a gruta? |
+| Controlar a linha | Na junção, a peça próxima mantém a borda e interrompe a linha da peça coberta. Uma linha interna pode usar a cor da sombra local. Preservar o escuro onde a sobreposição depende dele. | Ampliar com vizinho mais próximo, depois voltar a 1×. Se a borda chamar mais atenção que o gesto, revisar aquele trecho. |
+| Distinguir materiais | Papel muda de plano em facetas largas. A vareta continua reta. A corda admite torção e atraso. Na brasa, o foco luminoso fica nas fissuras que abrem. | Ocultar a cor principal. Ainda se distingue asa de papel de alça de corda? |
+| Distribuir detalhe | Reservar os menores agrupamentos de pixels para olho, nó, costura ou outra informação indispensável. Dar às áreas vizinhas espaço para respirar. | Durante a animação, procurar pontos que piscam sozinhos, aberturas que fecham por um quadro e marcas que deslizam. |
+| Tratar profundidade | Projetar duas poses. Na vista de costas, variar encurtamento, encaixes e ordem de desenho das extremidades. | Virar a imagem frontal no espelho e confrontar com a traseira. Onde estão os detalhes anatômicos que só o dorso revela? |
+
+## Auditoria da batalha atual
+
+- **A quantidade de cores não explica a diferença.** Contei 18 cores opacas no primeiro quadro de cada vista de Rabbito e de Nozinho, e 16 em cada vista de Azulão. Os dois pilotos aprovados usam mais cores que o Azulão. O próximo passe deve priorizar pose, distribuição de valores e material. A limpeza do xprite fica no fim, acompanhada de comparação das bordas. [Folhas usadas pelo jogo](../../godot/assets/campaign/turn-battlers/)
+- **A grade de produção e a grade percebida são diferentes.** A célula é de 192×192. Na resolução lógica da batalha, a caixa normal do aliado ocupa 450×450 e a do rival 232×232, fatores aproximados de 2,34× e 1,21×. Com filtro nearest, uma diagonal pode alternar degraus de larguras diferentes. Testar o mesmo quadro a 2× inteiro e na escala real, sem confundir esse artefato com um defeito do desenho. A sombra usa uma altura de contato comum; para voadores, verificar se distância e largura sugerem a altura desejada. [Composição da arena](../../godot/scripts/campaign/turn_duel_view.gd) · [Renderizador do combatente](../../godot/scripts/campaign/turn_battler.gd)
+- **A batalha impõe um metrônomo ao elenco.** O repouso dura 840 ms e ataque e impacto duram 480 ms. O número de colunas divide o tempo em partes iguais. Um ataque de oito quadros dá 60 ms a cada desenho. A capacidade de sustentar o ponto de tensão ou alongar a acomodação precisa chegar ao reprodutor. [Reprodução das poses](../../godot/scripts/campaign/turn_battler.gd)
+- **Abrir comandos afeta a continuidade.** A troca de aba chama a reconstrução da tela. Os nós dos combatentes são recriados e sua animação volta ao início. Preservar o nó ou a fase por combatente faria o parceiro continuar respirando enquanto o jogador lê os ataques. [Construção da HUD e comandos](../../godot/scripts/campaign/turn_duel_view.gd)
+- **O impacto tem dois relógios.** A pose começa no atacante e a apresentação acrescenta deslocamento por tween. Em seguida vêm emissão de FX, espera e reação do alvo. Na assinatura comum, 260 + 160 ms de antecipação e mais 250 ms até a alteração de PV dão cerca de 670 ms. A pose de ataque termina aos 480 ms. Para um projétil, o intervalo pode representar viagem; para contato corporal, pode separar visualmente o gesto e o dano. Definir onde ocorre emissão ou contato por família de técnica. [Sequência de apresentação](../../godot/scripts/campaign/turn_duel_view.gd)
+- **O Azulão já tem um bom ponto de partida.** A fonte traseira separa rabiola, asa distante, corpo e asa próxima. No repouso, a amarra permanece identificável. Na batida, a asa ainda conserva quase toda a forma quando gira. Um segundo desenho de asa em perspectiva, com a ponta parcialmente escondida, acrescentaria profundidade. A frente também precisa dessa mesma construção de papel. [Fonte animada em camadas](../../art/creatures/duelo-reservas/azulao-estudo/azulao-costas-animado.aseprite) · [Duelo gravado](../../art/creatures/duelo-reservas/azulao-estudo/azulao-em-combate.mp4)
+
+## Piloto proposto para o Rasante de Anil
+
+1. **Model sheet.** Abrir o concept original, o quadro aprovado de costas e a frente atual. Marcar as duas amarras, a costura, o nascimento da rabiola e o lado da espiral creme. Desenhar uma frente em três quartos que explique as mesmas peças. Ver a frente no lado distante antes de detalhar o olho.
+2. **Desenhos substituíveis.** Fazer três desenhos da asa próxima no Aseprite: aberta, de perfil e recolhida. Desenhar a parte que fica escondida atrás da amarra para a articulação não abrir fresta. A asa distante merece sua própria vista encurtada. Usar rotação para ajustes pequenos e trocar o desenho quando mudar o plano visível do papel.
+3. **Repouso e gesto ocasional.** O repouso é a pipa sustentada pelo vento, com uma ponta que cede e a rabiola que demora a se alinhar. Testar uma correção de rumo ocasional, deixando vários ciclos tranquilos entre ocorrências. Para Nozinho, usar um gesto de corda; para Rabbito, uma orelha que procura um som. Cada espécie pede uma parte diferente do corpo para chamar atenção.
+4. **Ataque em oito exposições.** Experimentar **80, 90, 60, 35, 45, 65, 90 e 115 ms**, total de 580 ms. São valores de ensaio nossos. Nas três primeiras, fechar o ângulo da asa e carregar o corpo. Na quarta, disparar. Na quinta, atingir extensão máxima. Nas três últimas, frear o tronco, ultrapassar com a ponta da rabiola e estabilizar. Posicionar o evento de contato no primeiro instante em que a trajetória visual alcança o alvo. Rever o tempo com FX e áudio ligados.
+5. **Reprodução no Godot.** Como primeiro experimento, manter o atlas e adicionar metadados opcionais de duração e eventos por espécie, vista e pose. Usar os tempos atuais como padrão para folhas legadas. Os quadros avançam por tempo acumulado. O controlador aguarda o evento visual apropriado para emitir o golpe e aplicar a reação já resolvida pelo modelo. Preservar a fase do repouso durante navegação na HUD.
+6. **Prova de aceitação.** Gravar vinte segundos de espera e um ataque de cada lado na clareira e na gruta. Abrir e fechar Atacar três vezes. Ver em 1×, escala final, câmera próxima e distante. Reproduzir uma vez sem FX e outra com FX. Procurar vara que entorta, peça solta, pé que desliza, face que some atrás da asa, pausa que parece travamento e dano que chega fora do contato. Comparar com Rabbito e Nozinho no mesmo fundo antes de levar o método a outra família.
+
+Para uma revisão de câmera, o material de batalha publicado pelo próprio Pokémon é mais informativo que um GIF isolado. Observar quem ocupa o primeiro plano, como a distância altera o tamanho aparente do pixel e quando o foco muda de atacante para alvo. Fazer a comparação com a HUD de Soulmonsters aberta, que é como o jogador passa boa parte do turno. [Demonstração oficial de batalhas](https://www.youtube.com/watch?v=XF4cPGjhO34)
