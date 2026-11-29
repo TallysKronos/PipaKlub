@@ -117,9 +117,9 @@ func run() -> void:
 				await process_frame
 		Motion.toggled = false
 		check(distance > 5,"walk and sprint distance " + id)
-		check(max_gap < 1.1,"sprint follows within gap " + id)
+		check(max_gap < park.follower_gap + 0.35,"sprint follows within gap " + id)
 		for facing in ["sw","nw","ne","se"]:
-			park.avatar.facing = facing
+			Follow.orient(park.companion, facing)
 			park._refresh_positions()
 			var animated: bool = not str(park.companion.get_meta("animation_state", "")).is_empty()
 			var rear: bool = facing in ["nw","ne"]

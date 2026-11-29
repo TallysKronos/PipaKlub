@@ -1,0 +1,466 @@
+{
+  "habitat": {
+    "bacia": [
+      "samambaia",
+      "brotim",
+      "folhante",
+      "caravento"
+    ],
+    "campina": [
+      "capim-dourado",
+      "brotim",
+      "folhante",
+      "caravento"
+    ],
+    "serra": [
+      "saxifraga",
+      "alvaneve",
+      "caravento",
+      "alvaneve"
+    ],
+    "ferro": [
+      "broto-escoria",
+      "dirum",
+      "braseco",
+      "dirum"
+    ],
+    "veredas": [
+      "junco-florido",
+      "folhante",
+      "brotim",
+      "folhante"
+    ],
+    "matriz": [
+      "canteiro-ipe",
+      "caravento",
+      "folhante",
+      "brotim"
+    ],
+    "costa": [
+      "salsa-praia",
+      "caravento",
+      "brotim",
+      "caravento"
+    ]
+  },
+  "missions": {
+    "bacia": {
+      "title": "Caderno do Primeiro Vento",
+      "giver": "Estação do Primeiro Vento",
+      "brief": "A água muda antes de chegar ao lago. Registre o que vive perto da corrente e confira o sensor a jusante.",
+      "reward": "Perto da nascente, raízes largas diminuem a erosão e mantêm o rio limpo.",
+      "steps": [
+        [
+          "bacia",
+          "flora",
+          "Samambaia da nascente",
+          12,
+          14
+        ],
+        [
+          "bacia",
+          "sinal",
+          "Sensor do rio",
+          12,
+          7
+        ]
+      ]
+    },
+    "campina-a": {
+      "title": "As sementes do moinho",
+      "giver": "",
+      "brief": "Orven quer replantar o talude depois da colheita. Compare as espigas de dois pontos antes que o vento mude.",
+      "reward": "O capim-dourado segura os taludes onde o trigo não pega.",
+      "steps": [
+        [
+          "campina-a",
+          "flora",
+          "Espigas do talude",
+          13,
+          14
+        ],
+        [
+          "campina-a",
+          "flora",
+          "Espigas da colina",
+          30,
+          10
+        ]
+      ]
+    },
+    "campina-b": {
+      "title": "Da balança à feira",
+      "giver": "",
+      "brief": "Zulmira precisa fechar a remessa antes da abertura da feira. Confira o peso no pátio e o lacre em Vila Campina.",
+      "reward": "A cooperativa reaproveita as primeiras sacas da safra como reserva de sementes.",
+      "steps": [
+        [
+          "campina-b",
+          "sinal",
+          "Balança dos grãos",
+          30,
+          24
+        ],
+        [
+          "campina-c",
+          "sinal",
+          "Lacre da remessa",
+          14,
+          23
+        ]
+      ]
+    },
+    "campina-c": {
+      "title": "Quem plantou o largo?",
+      "giver": "",
+      "brief": "Lalau vai renovar os canteiros da feira. Procure a flor que atrai Brotins e observe um deles longe das barracas.",
+      "reward": "Brotins visitam os canteiros antes de os toldos abrirem.",
+      "steps": [
+        [
+          "campina-c",
+          "flora",
+          "Flor do largo",
+          18,
+          24
+        ],
+        [
+          "campina-c",
+          "fauna",
+          "Brotim",
+          32,
+          24
+        ]
+      ]
+    },
+    "serra-a": {
+      "title": "A rota das flâmulas",
+      "giver": "",
+      "brief": "Oren perdeu duas referências durante a ventania. Calibre a baliza do abrigo e compare com a da curva alta.",
+      "reward": "As flâmulas do passo indicam a rajada lateral antes que ela alcance as cristas.",
+      "steps": [
+        [
+          "serra-a",
+          "sinal",
+          "Baliza do abrigo",
+          17,
+          25
+        ],
+        [
+          "serra-a",
+          "sinal",
+          "Baliza da curva",
+          33,
+          10
+        ]
+      ]
+    },
+    "serra-b": {
+      "title": "O fio do degelo",
+      "giver": "",
+      "brief": "Dona Neve quer saber se a cheia do Veredas vem da serra. Anote o degelo e confira a régua na várzea.",
+      "reward": "A régua da várzea reage à água do degelo mesmo quando o céu local está limpo.",
+      "steps": [
+        [
+          "serra-b",
+          "sinal",
+          "Régua do degelo",
+          29,
+          14
+        ],
+        [
+          "veredas-a",
+          "sinal",
+          "Régua da comporta",
+          15,
+          11
+        ]
+      ]
+    },
+    "serra-c": {
+      "title": "Uma sombra sob a cúpula",
+      "giver": "",
+      "brief": "Kaiva viu um Alvaneve se abrigar perto das lentes. Registre o animal e anote onde cresce a saxífraga.",
+      "reward": "Alvaneves se escondem nos blocos de sombra ao pé da crista durante as rajadas.",
+      "steps": [
+        [
+          "serra-c",
+          "fauna",
+          "Alvaneve",
+          32,
+          11
+        ],
+        [
+          "serra-c",
+          "flora",
+          "Saxífraga da crista",
+          13,
+          22
+        ]
+      ]
+    },
+    "ferro-a": {
+      "title": "O cabo que canta",
+      "giver": "",
+      "brief": "Odrik ouviu o cabo vibrar fora do ritmo. Compare o tensor da oficina com o contrapeso nas escarpas.",
+      "reward": "A vibração do contrapeso avisa quando o cesto ainda está vazio.",
+      "steps": [
+        [
+          "ferro-a",
+          "sinal",
+          "Tensor da oficina",
+          16,
+          20
+        ],
+        [
+          "ferro-a",
+          "sinal",
+          "Contrapeso da escarpa",
+          32,
+          24
+        ]
+      ]
+    },
+    "ferro-b": {
+      "title": "Verde entre as cinzas",
+      "giver": "",
+      "brief": "Bruno precisa escolher onde plantar junto à central. Fotografe a planta que resistiu à cinza e veja onde o Braseco se aquece.",
+      "reward": "O broto-de-escória se estabelece na pedra fria, fora do alcance das chaminés.",
+      "steps": [
+        [
+          "ferro-b",
+          "flora",
+          "Broto-de-escória",
+          32,
+          23
+        ],
+        [
+          "ferro-b",
+          "fauna",
+          "Braseco",
+          13,
+          11
+        ]
+      ]
+    },
+    "ferro-c": {
+      "title": "Rota do último vagão",
+      "giver": "",
+      "brief": "Rivka ficou com dois registros para um mesmo carregamento. Compare a etiqueta da doca e o leitor no terminal da capital.",
+      "reward": "As peças do Ferro seguem por terra depois do último trilho.",
+      "steps": [
+        [
+          "ferro-c",
+          "sinal",
+          "Etiqueta da doca",
+          13,
+          25
+        ],
+        [
+          "matriz-a",
+          "sinal",
+          "Leitor do terminal",
+          23,
+          22
+        ]
+      ]
+    },
+    "veredas-a": {
+      "title": "No risco da água",
+      "giver": "",
+      "brief": "Caio está comparando a marca antiga de cheia com as plantas da beira. Examine o junco e observe um Folhante nas imediações.",
+      "reward": "Folhantes procuram abrigo nos tufos que ficam acima da água mais alta.",
+      "steps": [
+        [
+          "veredas-a",
+          "flora",
+          "Junco da cheia",
+          22,
+          15
+        ],
+        [
+          "veredas-a",
+          "fauna",
+          "Folhante",
+          31,
+          24
+        ]
+      ]
+    },
+    "veredas-b": {
+      "title": "O sinal dos canoeiros",
+      "giver": "",
+      "brief": "Kessai quer que a feira receba barcos mesmo com a água alta. Confira um sinal em cada trecho do canal.",
+      "reward": "Os dois sinais do canal orientam a mesma passagem em sentidos diferentes.",
+      "steps": [
+        [
+          "veredas-b",
+          "sinal",
+          "Sinal do mercado",
+          18,
+          11
+        ],
+        [
+          "veredas-b",
+          "sinal",
+          "Sinal da curva",
+          32,
+          24
+        ]
+      ]
+    },
+    "veredas-c": {
+      "title": "O jardim suspenso",
+      "giver": "",
+      "brief": "Oruvo cultiva mudas para firmar as margens. Veja o que cresce perto da água e o que pega no chão mais seco.",
+      "reward": "Nas palafitas, jardineiros usam o próprio junco para abrigar as mudas do sol.",
+      "steps": [
+        [
+          "veredas-c",
+          "flora",
+          "Junco da margem",
+          26,
+          18
+        ],
+        [
+          "veredas-c",
+          "flora",
+          "Muda do estaleiro",
+          11,
+          22
+        ]
+      ]
+    },
+    "matriz-a": {
+      "title": "Um corredor para os Brotins",
+      "giver": "",
+      "brief": "Léo quer ligar os canteiros do terminal. Examine um canteiro e confira onde um Brotim cruza sem entrar na fila de carga.",
+      "reward": "Pequenos jardins conectados ajudam Brotins a evitar as vias de carga.",
+      "steps": [
+        [
+          "matriz-a",
+          "flora",
+          "Canteiro do terminal",
+          18,
+          22
+        ],
+        [
+          "matriz-a",
+          "fauna",
+          "Brotim",
+          28,
+          14
+        ]
+      ]
+    },
+    "matriz-b": {
+      "title": "A hora dos elos",
+      "giver": "",
+      "brief": "Oriel suspeita que o vento adiante os relógios menores. Leia o mostrador de rua e confira o relógio da praça.",
+      "reward": "Os antigos mostradores eram acertados pela sombra. A torre hoje distribui a hora por rádio.",
+      "steps": [
+        [
+          "matriz-b",
+          "sinal",
+          "Mostrador da rua",
+          17,
+          23
+        ],
+        [
+          "matriz-b",
+          "sinal",
+          "Repetidor da torre",
+          29,
+          25
+        ]
+      ]
+    },
+    "matriz-c": {
+      "title": "Carta sem margem",
+      "giver": "",
+      "brief": "Vitra precisa corrigir a linha da costa na próxima edição. Leia a baliza dos ateliês e confronte-a com a medição no Porto Novo.",
+      "reward": "As cartas do cais guardam duas linhas de água, uma para cada altura da maré.",
+      "steps": [
+        [
+          "matriz-c",
+          "sinal",
+          "Baliza cartográfica",
+          21,
+          25
+        ],
+        [
+          "costa-c",
+          "sinal",
+          "Marco da maré",
+          25,
+          29
+        ]
+      ]
+    },
+    "costa-a": {
+      "title": "Raízes que seguram a duna",
+      "giver": "",
+      "brief": "Elune quer saber onde colocar a próxima passarela. Registre a vegetação rasteira e marque a posição da biruta.",
+      "reward": "A salsa-da-praia enraíza a cada trecho em que um ramo toca areia úmida.",
+      "steps": [
+        [
+          "costa-a",
+          "flora",
+          "Salsa-da-praia",
+          22,
+          27
+        ],
+        [
+          "costa-a",
+          "sinal",
+          "Biruta da duna",
+          30,
+          10
+        ]
+      ]
+    },
+    "costa-b": {
+      "title": "Vento de regata",
+      "giver": "",
+      "brief": "Neris vai adiar a prova se a rajada cruzar a enseada. Confira a baliza da beira e observe como o Caravento se orienta.",
+      "reward": "Caraventos se voltam para a corrente de ar, mesmo quando os mastros parecem imóveis.",
+      "steps": [
+        [
+          "costa-b",
+          "sinal",
+          "Baliza da enseada",
+          24,
+          21
+        ],
+        [
+          "costa-b",
+          "fauna",
+          "Caravento",
+          12,
+          10
+        ]
+      ]
+    },
+    "costa-c": {
+      "title": "O cais depois do último barco",
+      "giver": "",
+      "brief": "Jurandir viu um barco trazer terra junto às amarras. Compare a planta da borda e o registro de atracação.",
+      "reward": "A vegetação rasteira do cais cresce nas juntas que o sal e as cordas desgastam.",
+      "steps": [
+        [
+          "costa-c",
+          "flora",
+          "Salsa junto ao cais",
+          18,
+          26
+        ],
+        [
+          "costa-c",
+          "sinal",
+          "Leitor de atracação",
+          23,
+          26
+        ]
+      ]
+    }
+  }
+}

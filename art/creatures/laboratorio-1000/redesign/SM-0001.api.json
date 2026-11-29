@@ -1,0 +1,99 @@
+{
+  "1": {
+    "class_type": "UNETLoader",
+    "inputs": {
+      "unet_name": "qwen_image_2.1_int8_convrot.safetensors",
+      "weight_dtype": "default"
+    }
+  },
+  "2": {
+    "class_type": "CLIPLoader",
+    "inputs": {
+      "clip_name": "qwen3vl_8b_int8_convrot.safetensors",
+      "type": "qwen_image",
+      "device": "default"
+    }
+  },
+  "3": {
+    "class_type": "VAELoader",
+    "inputs": {
+      "vae_name": "qwen_image_2.1_vae_bf16.safetensors"
+    }
+  },
+  "4": {
+    "class_type": "TextEncodeQwenImage21",
+    "inputs": {
+      "clip": [
+        "2",
+        0
+      ],
+      "prompt": "Design a completely different species in the same creature collection as the supplied illustration. Use its ink line, bold material breaks and folded tension surfaces only. Replace its entire anatomy, face, colors and silhouette. Estrondorso: an adult thunderclap beast. Imagine a living sprung thunder jaw. Its body silhouette is a huge tilted zigzag: massive crouching hind haunches, two short hooked grounding foreclaws, very small low wedge-shaped reptile head tucked into a great forward-facing crescent collar. Two rows of swept-back lightning-blade plates interlock like jaws along its spine. They slam shut to produce thunder; show them parted around ONE luminous cyan arc. Copper tension tendons connect the blades into the living indigo back; ivory beak and bold ivory cheek stripe. Show the beast skidding around a corner as it unleashes the clap. Wide asymmetric angular silhouette. Full body solitary original monster, powerful expressive face, strong organic weight, few flat cel shadows, bamboo ribs embedded in anatomy, subtle stepped outer ink. White background, no typography, no ornaments from the example.",
+      "negative_prompt": "",
+      "resolution": 1024,
+      "images.image_1": [
+        "9",
+        0
+      ],
+      "vae": [
+        "3",
+        0
+      ]
+    }
+  },
+  "5": {
+    "class_type": "KSampler",
+    "inputs": {
+      "model": [
+        "1",
+        0
+      ],
+      "positive": [
+        "4",
+        0
+      ],
+      "negative": [
+        "4",
+        1
+      ],
+      "latent_image": [
+        "4",
+        2
+      ],
+      "seed": 1323711692,
+      "steps": 25,
+      "cfg": 1,
+      "sampler_name": "euler",
+      "scheduler": "simple",
+      "denoise": 1
+    }
+  },
+  "6": {
+    "class_type": "VAEDecode",
+    "inputs": {
+      "samples": [
+        "5",
+        0
+      ],
+      "vae": [
+        "3",
+        0
+      ]
+    }
+  },
+  "7": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "images": [
+        "6",
+        0
+      ],
+      "filename_prefix": "soulmonsters-lab/redesign/SM-0001"
+    }
+  },
+  "9": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "hiponilo-estilo.png"
+    }
+  }
+}

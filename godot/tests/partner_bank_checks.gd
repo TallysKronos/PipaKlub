@@ -153,7 +153,7 @@ func run() -> void:
 	front._show_collection()
 	await settle()
 	var retry := root.gui_get_focus_owner() as Button
-	if retry != null and retry.text == "Tentar de novo":
+	if retry != null and retry.name == "RetryTeam":
 		await capture("team-error")
 		retry.pressed.emit()
 		await settle()

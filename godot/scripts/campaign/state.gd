@@ -104,6 +104,9 @@ static func inspect(value: Variant, slot_id: String) -> String:
 	for key in player.flags:
 		if not (key is String or key is StringName) or not player.flags[key] is bool:
 			return "invalid"
+	if player.has("soulRealm"):
+		if not preload("res://scripts/campaign/soul_realm.gd").valid(player.soulRealm):return "invalid"
+		if player.soulRealm.inside and (kind!="world" or checkpoint.scene!="professor-home"):return "invalid"
 	if player.has("blueExam") and not load("res://scripts/campaign/blue_exam.gd").valid(player.blueExam):return "invalid"
 	if player.has("cityPosition"):
 		var city: Variant=player.cityPosition

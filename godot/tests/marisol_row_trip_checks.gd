@@ -68,13 +68,23 @@ func run()->void:
  for tick in 101:motion.tick(.05,true)
  check(service.finish(token,motion).status=="wrong_step","old token cannot land")
  await world();await shot("01-margem")
- for goal:Vector2 in [a+Vector2(1,0),a]:
-  check(app.park.walk_to(goal),"walking path to bank")
+ var diagonal:=a+Vector2.ONE
+ for goal:Vector2 in [a+Vector2(1,0),diagonal]:
+  check(app.park.walk_to(goal),"walking path around bank")
   for tick in 1200:
-   if app.park.player.distance_to(goal)<.08:break
+   if app.park.player.distance_to(goal)<.01:break
    app.park._physics_process(.016)
-  check(app.park.player.distance_to(goal)<.08,"controller arrives at bank")
- app._request_marisol_row(entry.id);await frames()
+  check(app.park.player.distance_to(goal)<.01,"controller reaches "+str(goal))
+ check(not Row.can_board_from(app.park.model,app.park.player,a),"blocked diagonal cannot board directly")
+ app.park._physics_process(0.)
+ check(app.park.nearby.get("props",{}).get("rowLink")==entry.id,"boarding is offered from diagonal")
+ app.park.interact()
+ check(app.park.approach_link==entry.id and not app.session.snapshot().player.has("marisolRowTrip"),"interaction starts walking before committing")
+ for tick in 180:
+  if app.park.approach_link.is_empty():break
+  app.park._physics_process(.016)
+ check(app.park.player.distance_to(a)<.07 and not app.session.snapshot().player.has("marisolRowTrip"),"controller reaches arrow before confirmation")
+ await frames()
  for dialog in app.get_children():
   if dialog.has_method("get_ok_button"):
    while dialog.page_index<dialog.pages.size()-1:dialog.next_page()

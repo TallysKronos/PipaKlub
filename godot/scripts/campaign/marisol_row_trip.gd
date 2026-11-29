@@ -3,6 +3,7 @@ const CP=preload("res://scripts/campaign/park_checkpoint.gd")
 const State=preload("res://scripts/campaign/state.gd")
 const Lesson=preload("res://scripts/campaign/marisol_row.gd")
 const Motion=preload("res://scripts/campaign/row_motion.gd")
+const BOARDING_REACH := 1.8
 var session:Node
 func _init(active:Node)->void:session=active
 static func data()->Dictionary:return JSON.parse_string(FileAccess.get_file_as_string("res://assets/campaign/marisol-row-v1/links.json"))
@@ -32,6 +33,8 @@ static func events()->Array:
   var entry:Dictionary=data().links[i]
   out.append({"id":19200+i,"type":"interacao","name":"Remar com a capivara de Marisol","u":int(entry.from[0]),"v":int(entry.from[1]),"props":{"acao":"marisolRow","rowLink":entry.id}})
  return out
+static func can_board_from(model, at: Vector2, origin: Vector2) -> bool:
+ return at.is_finite() and at.distance_to(origin)<=BOARDING_REACH and model.clear_segment(at,origin)
 static func valid_record(value:Variant)->bool:
  return value is Dictionary and value.size()==4 and value.get("version")==1 and value.get("id") is String and not value.id.is_empty() and value.id.length()<=64 and value.get("link") is String and not link(value.link).is_empty() and value.get("scene")==data().scene
 func begin(id:String,at:Vector2)->Dictionary:
@@ -39,8 +42,7 @@ func begin(id:String,at:Vector2)->Dictionary:
  if cp.get("kind")!="world" or cp.get("scene")!=data().scene or cp.get("space")!=CP.SPACE or not allowed(saved.player) or not valid_link(entry) or not at.is_finite():return {"status":"wrong_step"}
  if saved.player.has("marisolRowTrip") or saved.player.has("ninaGlideFlight"):return {"status":"wrong_step"}
  var origin:=point(entry.from)
- # Same reach as the interact prompt (1.8), like Planar: the trip starts from the bank anyway.
- if at.distance_to(origin)>1.8 or not CP.model_for(cp.scene).clear_segment(at,origin):return {"status":"wrong_step"}
+ if not can_board_from(CP.model_for(cp.scene),at,origin):return {"status":"wrong_step"}
  saved.player.marisolRowTrip={"version":1,"id":State.new_id(),"link":id,"scene":data().scene}
  return session.checkpoint(CP.make(cp.scene,origin,CP.SPACE),saved.player)
 func finish(token:String,motion:RefCounted)->Dictionary:

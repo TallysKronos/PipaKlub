@@ -18,7 +18,7 @@ const REGIONS := {
 		"guardian": {"flag": "grutaEstratonteVencido", "text": "No fundo da gruta, Juramentauro guarda a ilha do Lago Subterrâneo. Nv.18."},
 		"peace": "As planícies estão em paz. Explore à vontade · M para viajar por Kronasta.",
 		"quests": [
-			{"kind": "fetch", "action": "planicieMoinho", "item": "pa-do-moinho", "count": 3,
+			{"title": "As pás de Seu Bento", "kind": "fetch", "action": "planicieMoinho", "item": "pa-do-moinho", "count": 3,
 			 "ask_flag": "planicieMoinhoPedido", "done_flag": "planicieMoinhoConsertado",
 			 "ask_receipt": "planicie-moinho-pedido-v1", "done_receipt": "planicie-moinho-v1",
 			 "reward": {"coins": 60, "items": {"linha-encerada": 2, "kit-remendo": 1}},
@@ -29,7 +29,7 @@ const REGIONS := {
 			 "progress": "Seu Bento: Já são %d de %d. Elas brilham um pouco no sol, é madeira envernizada.",
 			 "done": "Seu Bento encaixa as três pás e solta o freio. O moinho range, hesita e gira.\n\nSeu Bento: Aí está! Leve 60 moedas, duas linhas enceradas e um Kit de Remendo.",
 			 "after": "Seu Bento: Ouve só o moinho girando! Volte quando quiser, a farinha da semana é sua."},
-			{"kind": "find", "action": "grutaIara", "target": "grutaTito",
+			{"title": "Tito nas galerias", "kind": "find", "action": "grutaIara", "target": "grutaTito",
 			 "ask_flag": "grutaTitoPedido", "found_flag": "grutaTitoAchado", "reward_flag": "grutaTitoRecompensa",
 			 "ask_receipt": "gruta-tito-pedido-v1", "found_receipt": "gruta-tito-achado-v1", "done_receipt": "gruta-tito-v1",
 			 "reward": {"coins": 50, "items": {"kit-remendo": 2}},
@@ -49,7 +49,7 @@ const REGIONS := {
 		"guardian": {"flag": "vulcaoTricordioVencido", "text": "Na boca do vulcão, Trovabode guarda a cratera. Nv.40."},
 		"peace": "A Caldeira está calma. Explore à vontade · M para viajar por Kronasta.",
 		"quests": [
-			{"kind": "fetch", "action": "vulcaoBrasa", "item": "pedra-de-brasa", "count": 3,
+			{"title": "Pedras de brasa", "kind": "fetch", "action": "vulcaoBrasa", "item": "pedra-de-brasa", "count": 3,
 			 "ask_flag": "vulcaoBrasaPedido", "done_flag": "vulcaoBrasaEntregue",
 			 "ask_receipt": "vulcao-brasa-pedido-v1", "done_receipt": "vulcao-brasa-v1",
 			 "reward": {"coins": 120, "items": {"linha-encerada": 3, "kit-remendo": 2}},
@@ -60,7 +60,7 @@ const REGIONS := {
 			 "progress": "Mestre Brasa: Já são %d de %d. A pedra de brasa fica morna na mão, mesmo de noite.",
 			 "done": "Mestre Brasa mergulha as pedras na forja. A brasa sobe vermelha e estala.\n\nMestre Brasa: Pronto! Leve 120 moedas, três linhas enceradas e dois Kits de Remendo.",
 			 "after": "Mestre Brasa: Essas linhas vão voar por cima da lava sem chamuscar."},
-			{"kind": "find", "action": "vulcaoCinza", "target": "vulcaoCaco",
+			{"title": "O paradeiro de Caco", "kind": "find", "action": "vulcaoCinza", "target": "vulcaoCaco",
 			 "ask_flag": "vulcaoCacoPedido", "found_flag": "vulcaoCacoAchado", "reward_flag": "vulcaoCacoRecompensa",
 			 "ask_receipt": "vulcao-caco-pedido-v1", "found_receipt": "vulcao-caco-achado-v1", "done_receipt": "vulcao-caco-v1",
 			 "reward": {"coins": 90, "items": {"kit-remendo": 2}},
@@ -80,7 +80,7 @@ const REGIONS := {
 		"guardian": {"flag": "geleiraBorealvoVencido", "text": "No topo da Coroa Glacial, Runalce guarda o santuário. Nv.38."},
 		"peace": "A Serra Gelada está em paz. Explore à vontade · M para viajar por Kronasta.",
 		"quests": [
-			{"kind": "fetch", "action": "geleiraFlores", "item": "flor-de-gelo", "count": 3,
+			{"title": "Flores de gelo", "kind": "fetch", "action": "geleiraFlores", "item": "flor-de-gelo", "count": 3,
 			 "ask_flag": "geleiraFloresPedido", "done_flag": "geleiraFloresEntregues",
 			 "ask_receipt": "geleira-flores-pedido-v1", "done_receipt": "geleira-flores-v1",
 			 "reward": {"coins": 110, "items": {"papel-seda": 3, "kit-remendo": 2}},
@@ -91,7 +91,7 @@ const REGIONS := {
 			 "progress": "Seu Tomé: Já são %d de %d. Ela brilha azul no meio da neve.",
 			 "done": "Seu Tomé põe as flores na chaleira. O abrigo inteiro fica cheirando a hortelã.\n\nSeu Tomé: Obrigado! Leve 110 moedas, três folhas de papel de seda e dois Kits de Remendo.",
 			 "after": "Seu Tomé: Ninguém mais sobe a serra com frio. Volte para um chá."},
-			{"kind": "find", "action": "geleiraBia", "target": "geleiraCaio",
+			{"title": "Caio na serra", "kind": "find", "action": "geleiraBia", "target": "geleiraCaio",
 			 "ask_flag": "geleiraCaioPedido", "found_flag": "geleiraCaioAchado", "reward_flag": "geleiraCaioRecompensa",
 			 "ask_receipt": "geleira-caio-pedido-v1", "found_receipt": "geleira-caio-achado-v1", "done_receipt": "geleira-caio-v1",
 			 "reward": {"coins": 90, "items": {"linha-encerada": 2}},
@@ -111,7 +111,7 @@ const REGIONS := {
 		"guardian": {"flag": "abismoCoromarVencido", "text": "No Trono das Marés, Marenove guarda o fundo do Abismo. Nv.42."},
 		"peace": "O Abismo está em paz. Explore à vontade · M para viajar por Kronasta.",
 		"quests": [
-			{"kind": "fetch", "action": "abismoPerolas", "item": "perola-das-mares", "count": 3,
+			{"title": "Pérolas das marés", "kind": "fetch", "action": "abismoPerolas", "item": "perola-das-mares", "count": 3,
 			 "ask_flag": "abismoPerolasPedido", "done_flag": "abismoPerolasEntregues",
 			 "ask_receipt": "abismo-perolas-pedido-v1", "done_receipt": "abismo-perolas-v1",
 			 "reward": {"coins": 150, "items": {"linha-encerada": 3, "kit-remendo": 2}},
@@ -122,7 +122,7 @@ const REGIONS := {
 			 "progress": "Seu Jacinto: Já são %d de %d. Elas brilham como lua no escuro.",
 			 "done": "Seu Jacinto passa as pérolas no fio e fecha o colar.\n\nSeu Jacinto: Era da minha mãe. Leve 150 moedas, três linhas enceradas e dois Kits de Remendo.",
 			 "after": "Seu Jacinto: O mar sempre devolve o que é nosso, com um pouco de ajuda."},
-			{"kind": "find", "action": "abismoCelina", "target": "abismoLia",
+			{"title": "Lia nas profundezas", "kind": "find", "action": "abismoCelina", "target": "abismoLia",
 			 "ask_flag": "abismoLiaPedido", "found_flag": "abismoLiaAchada", "reward_flag": "abismoLiaRecompensa",
 			 "ask_receipt": "abismo-lia-pedido-v1", "found_receipt": "abismo-lia-achada-v1", "done_receipt": "abismo-lia-v1",
 			 "reward": {"coins": 120, "items": {"kit-remendo": 2}},
@@ -175,17 +175,34 @@ static func objective(player: Dictionary, scene: String) -> String:
 	var f: Dictionary = player.get("flags", {})
 	for quest in region.quests:
 		if not f.get(quest.ask_flag, false): continue
-		if quest.kind == "fetch" and not f.get(quest.done_flag, false):
-			var have := int(player.get("inventory", {}).get(quest.item, 0))
-			return quest.ready if have >= int(quest.count) else quest.seek % [have, int(quest.count)]
-		if quest.kind == "find" and not f.get(quest.found_flag, false): return quest.seek
-		if quest.kind == "find" and not f.get(quest.reward_flag, false): return quest.back
+		var entry := journal_entry(player, quest)
+		if not entry.done: return entry.text
 	for quest in region.quests:
 		if not f.get(quest.ask_flag, false): return quest.hint
 	if not f.get(region.guardian.flag, false): return region.guardian.text
 	if id == "planicies" and not f.get("planicieFreyalinceVencida", false):
 		return "O vento gira no círculo das Planícies. Freyalince espera entre as pedras. Nv.20."
 	return region.peace
+
+static func journal_entry(player: Dictionary, quest: Dictionary) -> Dictionary:
+	var f: Dictionary = player.get("flags", {})
+	var done := bool(f.get(quest.get("done_flag", quest.get("reward_flag", "")), false))
+	var text: String = quest.after
+	if not done:
+		if quest.kind == "fetch":
+			var have := int(player.get("inventory", {}).get(quest.item, 0))
+			text = quest.ready if have >= int(quest.count) else quest.seek % [have, int(quest.count)]
+		else:
+			text = quest.back if f.get(quest.found_flag, false) else quest.seek
+	return {"title": quest.title, "done": done, "text": text}
+
+static func journal(player: Dictionary) -> Array:
+	var entries := []
+	for region: Dictionary in REGIONS.values():
+		for quest: Dictionary in region.quests:
+			if player.get("flags", {}).get(quest.ask_flag, false):
+				entries.append(journal_entry(player, quest))
+	return entries
 
 static func quest_for(action: String) -> Dictionary:
 	for id in REGIONS:

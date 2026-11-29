@@ -1,0 +1,762 @@
+[
+  {
+    "family": "Adulto — Lince de Cerco",
+    "key": "lince-de-cerco",
+    "name": "Surdilince",
+    "stage": 3,
+    "brief": "Lince de infiltração. Postura baixa e barbatanas de papel nas patas abafam a passada; a rabiola vira contrapeso.",
+    "page": 7,
+    "group": 0,
+    "slot": 0
+  },
+  {
+    "family": "Algodauro",
+    "key": "algodauro",
+    "name": "Algodossel",
+    "stage": 3,
+    "brief": "Carranca de feira, com chifres de açúcar fiado que estendem um toldo entre dois mastros vivos. Funciona como abrigo móvel.",
+    "page": 8,
+    "group": 0,
+    "slot": 1
+  },
+  {
+    "family": "Alvorraia",
+    "key": "alvorraia",
+    "name": "Rasamaré",
+    "stage": 3,
+    "brief": "Batedora de maré baixa, com corpo fino e velas retráteis sob o peito. Sonda água rasa e recolhe as asas para passar sob piers.",
+    "page": 9,
+    "group": 0,
+    "slot": 2
+  },
+  {
+    "family": "Anaconda do retrato",
+    "key": "anaconda-retrato",
+    "name": "Moldáspide",
+    "stage": 3,
+    "brief": "Guardião do acervo, adulto serpentídeo que enrola o corpo em molduras de varetas. Conserva imagens nos escudos das escamas e salva o cavaleiro para a rota do retrato.",
+    "page": 10,
+    "group": 0,
+    "slot": 3
+  },
+  {
+    "family": "Avelince",
+    "key": "avelince",
+    "name": "Copalince",
+    "stage": 3,
+    "brief": "Perseguidor das copas, corpo longo e lemes nas orelhas que corrigem saltos entre galhos. A cauda bifurcada freia a aterrissagem.",
+    "page": 12,
+    "group": 1,
+    "slot": 0
+  },
+  {
+    "family": "Boto-cor-de-rosa / Botolume",
+    "key": "botolume",
+    "name": "Remansoto",
+    "stage": 2,
+    "brief": "Os adultos existentes já cobrem festa e vazante. Um jovem de travessia pode estender duas velas curvas para transportar outros pelo remanso.",
+    "page": 13,
+    "group": 1,
+    "slot": 1
+  },
+  {
+    "family": "Cacau e preguiça — dois ramos",
+    "key": "cacaurama",
+    "name": "Semeagarras",
+    "stage": 2,
+    "brief": "Os dois caminhos já partem do mesmo bebê. Um terceiro jovem pode cruzar o braço do cacau maduro com a suspensão pelas garras, espalhando sementes entre copas.",
+    "page": 15,
+    "group": 1,
+    "slot": 2
+  },
+  {
+    "family": "Canticripta",
+    "key": "canticripta",
+    "name": "Mudosino",
+    "stage": 3,
+    "brief": "Sentinela do silêncio com garganta em câmara de papel sanfonado. Fecha corredores acústicos e devolve o som só quando abre a mandíbula.",
+    "page": 16,
+    "group": 1,
+    "slot": 3
+  },
+  {
+    "family": "Caracol + pneu",
+    "key": "caracol-pneu",
+    "name": "Guincheiral",
+    "stage": 3,
+    "brief": "Caracol guincho, com casco largo de sulcos assimétricos e cordão de reboque no pé. Recupera aliados da lama e perde velocidade em terreno seco.",
+    "page": 17,
+    "group": 2,
+    "slot": 0
+  },
+  {
+    "family": "Caramastro",
+    "key": "caramastro",
+    "name": "Tracionte",
+    "stage": 3,
+    "brief": "Ramo do bisão de caramelo com casco tracionado por aros de açúcar escuro. Desatola veículos leves usando o próprio corpo como sapata.",
+    "page": 18,
+    "group": 2,
+    "slot": 1
+  },
+  {
+    "family": "Caramelo / Caramund",
+    "key": "caramund",
+    "name": "Voltabeco",
+    "stage": 3,
+    "brief": "Vira-lata de resgate, quadrúpede adulto de dorso largo e orelhas de contravento. A rabiola sinaliza o retorno em vielas.",
+    "page": 19,
+    "group": 2,
+    "slot": 2
+  },
+  {
+    "family": "Cascoronte",
+    "key": "cascoronte",
+    "name": "Balsarisco",
+    "stage": 3,
+    "brief": "Versão de travessia com casco que abre lateralmente e dois pisos tensionados. O transportador conhecido recebe um rival de função para água rasa.",
+    "page": 20,
+    "group": 2,
+    "slot": 3
+  },
+  {
+    "family": "Cavalo-marinho + abóbora",
+    "key": "hipolanterna-family-v1",
+    "name": "Sementilha",
+    "stage": 3,
+    "brief": "Ramo de sementes. Lanterna madura torna-se útero de bóias vegetais que planta no fundo; o corpo ganha proporção de peixe-lança.",
+    "page": 21,
+    "group": 3,
+    "slot": 0
+  },
+  {
+    "family": "Cernebravio",
+    "key": "cernebravio",
+    "name": "Clareirante",
+    "stage": 3,
+    "brief": "Espírito de regeneração. Troca a massa de raízes por pernas altas e uma sela de sementes que se abre nas clareiras.",
+    "page": 22,
+    "group": 3,
+    "slot": 1
+  },
+  {
+    "family": "Cervo / Cervarco",
+    "key": "cervarco-family-v1",
+    "name": "Galhoval",
+    "stage": 3,
+    "brief": "Cervo de ronda, com galhadas que se fecham em armação oval quando corre. Especialista em clareiras estreitas, com corpo mais baixo.",
+    "page": 23,
+    "group": 3,
+    "slot": 2
+  },
+  {
+    "family": "Cervoráculo",
+    "key": "cervoraculo",
+    "name": "Veloráculo",
+    "stage": 3,
+    "brief": "Oráculo errante. Os olhos das galhadas olham em direções independentes e fecham quando a criatura escolhe seguir uma única visão.",
+    "page": 24,
+    "group": 3,
+    "slot": 3
+  },
+  {
+    "family": "Chaspiral / chapeleira",
+    "key": "chaspiral",
+    "name": "Chapitenda",
+    "stage": 3,
+    "brief": "Mestra de cerimônia itinerante. O chapéu abre como cúpula de pipa e as abas guiam visitantes; adulto esguio com tecidos sob tensão.",
+    "page": 25,
+    "group": 4,
+    "slot": 0
+  },
+  {
+    "family": "Coroabissal",
+    "key": "coroabissal",
+    "name": "Fendaluze",
+    "stage": 3,
+    "brief": "Vigia de fenda com coroa retrátil. Move filamentos emissores para iluminar as costas de outro mon e atravessar água opaca.",
+    "page": 26,
+    "group": 4,
+    "slot": 1
+  },
+  {
+    "family": "Coruja da balança",
+    "key": "coruja-balanca",
+    "name": "Pêndulasa",
+    "stage": 3,
+    "brief": "Árbitra aérea, adulta com duas velas pendulares sob as asas. Redistribui o peso entre aliados, com silhueta larga em voo e estreita no pouso.",
+    "page": 27,
+    "group": 4,
+    "slot": 2
+  },
+  {
+    "family": "Corvotengu",
+    "key": "corvotengu",
+    "name": "Quilhacorvo",
+    "stage": 3,
+    "brief": "Mensageiro de tempestade. O leque torna-se um par de quilhas flexíveis e o corpo assume forma de corvo alongado para cortar rajadas.",
+    "page": 28,
+    "group": 4,
+    "slot": 3
+  },
+  {
+    "family": "Cravofenda",
+    "key": "cravofenda",
+    "name": "Sismofauce",
+    "stage": 3,
+    "brief": "Sentinela de túnel com mandíbula articulada em segmentos de pipa. Aperta o solo para escutar vibrações pelo esterno.",
+    "page": 29,
+    "group": 5,
+    "slot": 0
+  },
+  {
+    "family": "Crocáfago",
+    "key": "crocafago",
+    "name": "Charcovela",
+    "stage": 3,
+    "brief": "Crocodiliano de margem, com dorso em lona desdobrável e cauda estabilizadora. Isola uma poça para abrigar criaturas pequenas.",
+    "page": 30,
+    "group": 5,
+    "slot": 1
+  },
+  {
+    "family": "Curupira / Contrapira",
+    "key": "contrapira",
+    "name": "Trilheco",
+    "stage": 2,
+    "brief": "Matavolta e Virarraiz ficam como adultos. Um jovem rival de Rastroavesso pode controlar trilhas com placas dorsais móveis e pistas sonoras.",
+    "page": 31,
+    "group": 5,
+    "slot": 2
+  },
+  {
+    "family": "Dirubastião",
+    "key": "dirubastiao",
+    "name": "Baixaguarda",
+    "stage": 3,
+    "brief": "Lobo de patrulha que deita a proteção do lombo rente ao chão para passar por desfiladeiros. Deriva de Dirubalu após missões de vigia.",
+    "page": 32,
+    "group": 5,
+    "slot": 3
+  },
+  {
+    "family": "Dragão / Tramino",
+    "key": "tramino",
+    "name": "Longivela",
+    "stage": 3,
+    "brief": "Adulto dragão de longa distância, com membranas tensionadas desde as costelas até os dedos. O cavaleiro preserva a alternativa bípede e armada.",
+    "page": 33,
+    "group": 6,
+    "slot": 0
+  },
+  {
+    "family": "Dóber / Dobrácula",
+    "key": "doberman-c",
+    "name": "Umbrastro",
+    "stage": 3,
+    "brief": "Dóber conduz a Dobrácula. O jovem alternativo usa orelhas como sensores de linha e desemboca num adulto quadrúpede que persegue silhuetas usando uma capa dorsal tensa.",
+    "page": 34,
+    "group": 6,
+    "slot": 1
+  },
+  {
+    "family": "Etruslança",
+    "key": "etruslanca",
+    "name": "Duplaflama",
+    "stage": 3,
+    "brief": "Lobo de escolta com dois estandartes nas escápulas que estabilizam suas investidas. A versão adulta protege rotas em grupo.",
+    "page": 35,
+    "group": 6,
+    "slot": 2
+  },
+  {
+    "family": "Fendafolha",
+    "key": "fendafolha",
+    "name": "Rodacopa",
+    "stage": 3,
+    "brief": "Guardião de copa baixa. As bordas das folhas enrolam as varetas até formar um dossel rotativo que corta correntes laterais.",
+    "page": 36,
+    "group": 6,
+    "slot": 3
+  },
+  {
+    "family": "Flautrevo / morcego flautista",
+    "key": "flautrevo",
+    "name": "Ecossonda",
+    "stage": 3,
+    "brief": "Ramo adulto quadrúpede para eco subterrâneo. Cria câmaras respiratórias nas asas e pode orientar a rota pelo som. Vesperália conserva a rota cavaleira.",
+    "page": 37,
+    "group": 7,
+    "slot": 0
+  },
+  {
+    "family": "Fóssil T-rex / Rexestrato",
+    "key": "rexestrato-family-v1",
+    "name": "Arenarrix",
+    "stage": 3,
+    "brief": "Fóssil de deslizamento. Adulto com cauda larga que apoia o corpo contra o chão e costelas em leque que freiam areia. Paleórix conserva as duas origens.",
+    "page": 38,
+    "group": 7,
+    "slot": 1
+  },
+  {
+    "family": "Fóssil brontossauro / Estratonte",
+    "key": "estratonte-family-v1",
+    "name": "Varzeonte",
+    "stage": 3,
+    "brief": "Rota aluvial. As juntas do pescoço viram postes flexíveis e a cauda demarca margens que mudam com a cheia. Paleórix segue como Entrelaço.",
+    "page": 39,
+    "group": 7,
+    "slot": 2
+  },
+  {
+    "family": "Galo de combate / Galofuso",
+    "key": "galofuso-family-v1",
+    "name": "Cadengalo",
+    "stage": 3,
+    "brief": "Galo adulto de duelo no vento. A crista vira vela diagonal e a cauda em leque estabiliza recuos, favorecendo cadência sobre alcance.",
+    "page": 40,
+    "group": 7,
+    "slot": 3
+  },
+  {
+    "family": "Gambá / Gambalhote",
+    "key": "gambalhote",
+    "name": "Cenarabo",
+    "stage": 3,
+    "brief": "Adulto cenógrafo, corpo quadrúpede de passadas silenciosas que opera marionetes de papel com a cauda. A rota cavaleira preserva a pipa ventríloqua.",
+    "page": 41,
+    "group": 8,
+    "slot": 0
+  },
+  {
+    "family": "Ganchofenda",
+    "key": "ganchofenda",
+    "name": "Travaunha",
+    "stage": 3,
+    "brief": "Ramo escalador. Unhas e varetas das pernas formam travas alternadas e o casco ventila para atravessar desfiladeiros estreitos.",
+    "page": 42,
+    "group": 8,
+    "slot": 1
+  },
+  {
+    "family": "Gata lunar / Noctiluna",
+    "key": "gata-lunar",
+    "name": "Lunacarta",
+    "stage": 3,
+    "brief": "Gata oracular quadrúpede de dorso arqueado. Os crescentes flutuam entre varetas dos ombros e desenham um mapa por cima do terreno.",
+    "page": 43,
+    "group": 8,
+    "slot": 2
+  },
+  {
+    "family": "Gevoraz",
+    "key": "gevoraz",
+    "name": "Velacaça",
+    "stage": 3,
+    "brief": "Besta de emboscada, peito encapuzado por placas curvas. O cristal peitoral marca o instante em que ela estica as linhas para atrair o bando.",
+    "page": 44,
+    "group": 8,
+    "slot": 3
+  },
+  {
+    "family": "Gravurso",
+    "key": "gravurso",
+    "name": "Nevabrigo",
+    "stage": 3,
+    "brief": "Urso de degelo. Braçadeiras abertas viram duas pás flexíveis que deslocam neve para formar abrigos baixos.",
+    "page": 45,
+    "group": 9,
+    "slot": 0
+  },
+  {
+    "family": "Grifarca",
+    "key": "grifarca",
+    "name": "Freigrifo",
+    "stage": 3,
+    "brief": "Grifo de queda livre. A asa forma uma pipa dupla que se abre só na frenagem; peito e garras continuam orgânicos.",
+    "page": 46,
+    "group": 9,
+    "slot": 1
+  },
+  {
+    "family": "Husky / border collie de papel",
+    "key": "alvacordo-family-v1",
+    "name": "Fiaguia",
+    "stage": 3,
+    "brief": "Adulto pastor de nevasca, quadrúpede de dorso comprido. Pelagem de papel vira proteções grandes na barriga e linhas de sinal nas orelhas.",
+    "page": 47,
+    "group": 9,
+    "slot": 2
+  },
+  {
+    "family": "Ibiscrito",
+    "key": "ibiscrito",
+    "name": "Cheiagrafia",
+    "stage": 3,
+    "brief": "Cartógrafo de cheias. Bico escreve com água sob pressão e duas penas-varetas sublinham margens transitáveis.",
+    "page": 48,
+    "group": 9,
+    "slot": 3
+  },
+  {
+    "family": "Javali guerreiro",
+    "key": "javali-guerreiro",
+    "name": "Velaíete",
+    "stage": 3,
+    "brief": "Aríete quadrúpede. Presas passam a sustentar uma vela frontal larga que desvia impacto antes da arrancada.",
+    "page": 49,
+    "group": 10,
+    "slot": 0
+  },
+  {
+    "family": "Lamacorno",
+    "key": "lamacorno",
+    "name": "Turfeirão",
+    "stage": 3,
+    "brief": "Forma de turfeira. Patas viram esteiras orgânicas de dobras e o chifre corta um canal estreito para drenar o caminho.",
+    "page": 50,
+    "group": 10,
+    "slot": 1
+  },
+  {
+    "family": "Lobisomem / Lunarrufo",
+    "key": "lunarrufo",
+    "name": "Uivorronda",
+    "stage": 2,
+    "brief": "Lobumbrário e Eclipsarro já são adultos distintos. Um jovem de patrulha usa a rabiola para estabilizar galope e antecede um deles por outra via.",
+    "page": 51,
+    "group": 10,
+    "slot": 2
+  },
+  {
+    "family": "Lobo em pele de cordeiro",
+    "key": "lobo-cordeiro",
+    "name": "Lãguarda",
+    "stage": 3,
+    "brief": "Velalvo continua a rota de caça. Um adulto de proteção abre a pelagem como biombo para abrigar o rebanho. Voto do Elo fica fora da contagem regular até definir a natureza da forma.",
+    "page": 52,
+    "group": 10,
+    "slot": 3
+  },
+  {
+    "family": "Lumicerno",
+    "key": "lumicerno",
+    "name": "Lumevão",
+    "stage": 3,
+    "brief": "Guardião de penumbra, com luz no interior do chifre vazado. Ilumina só o corredor seguro e conserva o entorno escuro.",
+    "page": 53,
+    "group": 11,
+    "slot": 0
+  },
+  {
+    "family": "Lunafauce",
+    "key": "lunafauce",
+    "name": "Quilhafauce",
+    "stage": 3,
+    "brief": "Forma de fundo marinho com quilha dupla sob a mandíbula. A boca fecha por inteiro para que a cabeça assente na corrente sem se virar.",
+    "page": 54,
+    "group": 11,
+    "slot": 1
+  },
+  {
+    "family": "Lupunhal",
+    "key": "lupunhal",
+    "name": "Guardafita",
+    "stage": 3,
+    "brief": "Adulto de guarda curta. Aletas das patas fecham o espaço junto ao corpo e as linhas de pipa funcionam como sinal de patrulha.",
+    "page": 55,
+    "group": 11,
+    "slot": 2
+  },
+  {
+    "family": "Makaréu",
+    "key": "makareu",
+    "name": "Maramparo",
+    "stage": 3,
+    "brief": "Quebra-mar de travessia. Varetas do costado acompanham a curva de uma onda e estabilizam plataformas vivas de resgate.",
+    "page": 56,
+    "group": 11,
+    "slot": 3
+  },
+  {
+    "family": "Melicódia",
+    "key": "melicodia",
+    "name": "Favoarco",
+    "stage": 3,
+    "brief": "Arquiteta de colmeia. Sensores nas antenas transformam dados de mel em favos removíveis; ferrão-pipa permanece como antena de longo alcance.",
+    "page": 58,
+    "group": 12,
+    "slot": 0
+  },
+  {
+    "family": "Mentarranco",
+    "key": "mentarranco",
+    "name": "Brumamenta",
+    "stage": 3,
+    "brief": "Bastião de hortelã. Viseira de doce em meia-lua condensa neblina nos chifres e desenha uma zona fria para a manada.",
+    "page": 59,
+    "group": 12,
+    "slot": 1
+  },
+  {
+    "family": "Mico samurai",
+    "key": "mico-samurai",
+    "name": "Cipolâmina",
+    "stage": 3,
+    "brief": "Ramo dos cipós. Adulto suspenso por cauda articulada, usa as duas lâminas como varetas de passagem e combate em torno de um único ponto de apoio.",
+    "page": 60,
+    "group": 12,
+    "slot": 2
+  },
+  {
+    "family": "Miralís",
+    "key": "miralis",
+    "name": "Renteolho",
+    "stage": 3,
+    "brief": "Patrulheira de margem. Transformação dá um perfil baixo, com viseira de papel que lê reflexos e uma rabiola curta para trocar direção.",
+    "page": 61,
+    "group": 12,
+    "slot": 3
+  },
+  {
+    "family": "Najarcal",
+    "key": "najarcal",
+    "name": "Vedanaja",
+    "stage": 3,
+    "brief": "Serpente de câmara funerária. O capuz se divide em dois obturadores que fecham passagens, com mandíbula e músculos vivos em primeiro plano.",
+    "page": 62,
+    "group": 13,
+    "slot": 0
+  },
+  {
+    "family": "Nebrisco",
+    "key": "nebrisco",
+    "name": "Brumacorda",
+    "stage": 3,
+    "brief": "Cavalo de bruma alta. Crina se abre em tiras tensas que mantêm coeso um grupo em trilhas de baixa visibilidade.",
+    "page": 63,
+    "group": 13,
+    "slot": 1
+  },
+  {
+    "family": "Nimbálio",
+    "key": "nimbalio",
+    "name": "Orvalhino",
+    "stage": 3,
+    "brief": "Espírito de copa em tempo seco. Placas dorsais captam gotículas em vez de descarregar vento, e a crina cresce em três formas de vela.",
+    "page": 64,
+    "group": 13,
+    "slot": 2
+  },
+  {
+    "family": "Ofirante",
+    "key": "ofirante",
+    "name": "Remofita",
+    "stage": 3,
+    "brief": "Mumificado de rio. Faixas de papel atravessam nós no quadril e viram remos presos ao corpo para conduzir uma barca.",
+    "page": 65,
+    "group": 13,
+    "slot": 3
+  },
+  {
+    "family": "Pangolim trovejante",
+    "key": "pangolim-trovao",
+    "name": "Cargalume",
+    "stage": 2,
+    "brief": "O quadrúpede e o dragão já ocupam dois slots adultos. Um jovem alternativo distribui carga entre escamas abertas para preparar uma via de suporte.",
+    "page": 66,
+    "group": 14,
+    "slot": 0
+  },
+  {
+    "family": "Raptório",
+    "key": "raptorio",
+    "name": "Viscarvalho",
+    "stage": 3,
+    "brief": "Predador de inverno com carvalho formando as escápulas. O visco estica entre duas varetas na nuca e fecha a rota de fuga.",
+    "page": 67,
+    "group": 14,
+    "slot": 1
+  },
+  {
+    "family": "Reciférreo",
+    "key": "reciferreo",
+    "name": "Compassiri",
+    "stage": 3,
+    "brief": "Adulto construtor de recifes. Em vez de avançar de frente, usa pinças em compasso para montar abrigos de concha e pipa.",
+    "page": 68,
+    "group": 14,
+    "slot": 2
+  },
+  {
+    "family": "Ressonhiena",
+    "key": "ressonhiena",
+    "name": "Ecosaco",
+    "stage": 3,
+    "brief": "Batedora urbana. Bolsas de armadura tensionadas no pescoço funcionam como câmaras de eco e apagam o ruído das passadas.",
+    "page": 69,
+    "group": 14,
+    "slot": 3
+  },
+  {
+    "family": "Riscaz",
+    "key": "riscaz",
+    "name": "Antídotoque",
+    "stage": 3,
+    "brief": "Riscárion conserva o ramo cavaleiro. Outro adulto pode ser uma ratazana quadrúpede de toca, com bigodes-varetas que sondam saídas e alforges de antídoto.",
+    "page": 70,
+    "group": 15,
+    "slot": 0
+  },
+  {
+    "family": "Rugikor",
+    "key": "rugikor",
+    "name": "Jubaescolta",
+    "stage": 3,
+    "brief": "Ramo de escolta pesada. A juba se abre em duas placas de vela e o tronco assume postura quadrúpede mais baixa.",
+    "page": 71,
+    "group": 15,
+    "slot": 1
+  },
+  {
+    "family": "Saci / Saciventim",
+    "key": "saciventim",
+    "name": "Escutavento",
+    "stage": 2,
+    "brief": "Rodamastro e Redemastro já ocupam dois lugares adultos. Um jovem de escuta aprende a inverter o giro para recolher avisos pelo redemoinho.",
+    "page": 72,
+    "group": 15,
+    "slot": 2
+  },
+  {
+    "family": "Selacrábio",
+    "key": "selacrabio",
+    "name": "Costancra",
+    "stage": 3,
+    "brief": "Ramo do costão. Carapaça oval, pernas em forma de grampos e linha de fixação criam um posto vivo que resiste ao baque da água.",
+    "page": 73,
+    "group": 15,
+    "slot": 3
+  },
+  {
+    "family": "Suturanoite",
+    "key": "suturanoite",
+    "name": "Ouvimanto",
+    "stage": 3,
+    "brief": "Vigia noturno de membrana inteira. Une duas asas dobradas ao peito como um manto sensorial e se orienta por vibração.",
+    "page": 75,
+    "group": 16,
+    "slot": 0
+  },
+  {
+    "family": "Torronco",
+    "key": "torronco",
+    "name": "Torraguar",
+    "stage": 3,
+    "brief": "Ramo de açúcar quebradiço. Chifres em placas arredondadas soltáveis amortecem a batida; o adulto protege o flanco da manada.",
+    "page": 76,
+    "group": 16,
+    "slot": 1
+  },
+  {
+    "family": "Torvargo",
+    "key": "torvargo",
+    "name": "Barroleme",
+    "stage": 3,
+    "brief": "Ramo de corrida pesada. Focinho comprido e dorsais em leque espalham o impacto no solo. A cauda atua como leme ao entrar no barro.",
+    "page": 77,
+    "group": 16,
+    "slot": 2
+  },
+  {
+    "family": "Trancoura",
+    "key": "trancoura",
+    "name": "Passacoura",
+    "stage": 3,
+    "brief": "Ponte viva. O casco abre em uma plataforma baixa com abas laterais, e as patas visíveis sustentam o peso sem textura retorcida.",
+    "page": 78,
+    "group": 16,
+    "slot": 3
+  },
+  {
+    "family": "Trinca-brasas / cérbero",
+    "key": "trinca-brasas",
+    "name": "Trivigia",
+    "stage": 3,
+    "brief": "Tricórdio permanece o cavaleiro. Um cérbero adulto quadrúpede pode dividir três funções em cabeças de leitura, rastreio e vigia.",
+    "page": 79,
+    "group": 17,
+    "slot": 0
+  },
+  {
+    "family": "Urso polar / Borealvo",
+    "key": "urso-polar",
+    "name": "Derivurso",
+    "stage": 3,
+    "brief": "Adulto de deriva. Patas compactas, bochechas angulares e escudo dorsal em pipa para atravessar placa de gelo partida.",
+    "page": 80,
+    "group": 17,
+    "slot": 1
+  },
+  {
+    "family": "Velaravan",
+    "key": "velaravan",
+    "name": "Salveleiro",
+    "stage": 3,
+    "brief": "Mumificado de sal. Cria uma vela baixa que dirige caravanas na poeira e a recolhe junto à coluna quando o vento vira.",
+    "page": 81,
+    "group": 17,
+    "slot": 2
+  },
+  {
+    "family": "Vespergume",
+    "key": "vespergume",
+    "name": "Silensino",
+    "stage": 3,
+    "brief": "Vigia de sino mudo. Orelhas alongadas captam linha vibrando a distância e as dobras do colar abafam o ruído do próprio voo.",
+    "page": 82,
+    "group": 17,
+    "slot": 3
+  },
+  {
+    "family": "Vesperálito",
+    "key": "vesperalito",
+    "name": "Quedavéu",
+    "stage": 3,
+    "brief": "Adulto de caça vertical. Pendura-se de cabeça para baixo e projeta sombras em leque com duas varetas articuladas atrás dos joelhos.",
+    "page": 83,
+    "group": 18,
+    "slot": 0
+  },
+  {
+    "family": "Viúva-negra / Seraf Seda",
+    "key": "viuva-anjo",
+    "name": "Eclipseda",
+    "stage": 3,
+    "brief": "Ramo de eclipse quadrúpede, com quatro apoios e quatro braços que tensionam seda entre asas dobradas. Seraf Seda preserva o ramo angelical.",
+    "page": 84,
+    "group": 18,
+    "slot": 1
+  },
+  {
+    "family": "Vortentáculo",
+    "key": "vortentaculo",
+    "name": "Remansanel",
+    "stage": 3,
+    "brief": "Adulto de calmaria. Os tentáculos prendem varetas na rocha para abrir um anel de água tranquila em vez de gerar redemoinho.",
+    "page": 85,
+    "group": 18,
+    "slot": 2
+  },
+  {
+    "family": "Yaguarú / onça mumificada",
+    "key": "yaguaru-memoria",
+    "name": "Faromúmia",
+    "stage": 3,
+    "brief": "Yaguarion conserva o cavaleiro. Um adulto jaguar quadrúpede usa faixas de mumificação como antenas de cheiro e enrola a cauda à volta do marco que vigia.",
+    "page": 86,
+    "group": 18,
+    "slot": 3
+  }
+]

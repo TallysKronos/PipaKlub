@@ -29,6 +29,10 @@ const OVERWORLD_ALIASES := {
 	"basic-azulao": "azulao",
 	"mormaco-normal": "mormaco",
 	"platyx-draft": "platyx",
+	"araruna": "araruna-memoria",
+	"caimbira": "caimbira-memoria",
+	"tamoata": "tamoata-memoria",
+	"javali-de-biscoito": "javali-biscoito",
 }
 const COMBAT_ALIASES := {
 	"basica": "basic-carcara",

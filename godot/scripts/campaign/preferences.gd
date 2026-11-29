@@ -1,6 +1,8 @@
 extends RefCounted
 ## Device preferences are separate from campaign slots and are never uploaded.
 var crt := true
+var world_style := "pixel"
+const WORLD_STYLES := ["original","pixel","manga","cel"]
 var autosave := true
 var fullscreen := false
 var reduced_motion := false
@@ -25,6 +27,9 @@ func load_settings(path: String = "") -> void:
 	dialogue_blips = blips if blips is bool else false
 	var value: Variant = config.get_value("video", "crt", true)
 	crt = value if value is bool else true
+	var legacy: Variant=config.get_value("video","world_colors",true)
+	value=config.get_value("video","world_style","original" if legacy is bool and not legacy else "pixel")
+	world_style=value if value is String and value in WORLD_STYLES else "pixel"
 	value = config.get_value("video", "fullscreen", false)
 	fullscreen = value if value is bool else false
 	value = config.get_value("video", "reduced_motion", false)
@@ -43,6 +48,7 @@ func save_settings(path: String = "") -> Error:
 	for key: String in audio_levels: config.set_value("audio", key, audio_levels[key])
 	config.set_value("audio", "dialogue_blips", dialogue_blips)
 	config.set_value("video", "crt", crt)
+	config.set_value("video", "world_style", world_style)
 	config.set_value("video", "fullscreen", fullscreen)
 	config.set_value("video", "reduced_motion", reduced_motion)
 	config.set_value("accessibility","text_scale",text_scale)

@@ -2,6 +2,9 @@ extends Control
 const Session = preload("res://scripts/campaign/session.gd")
 const Opening = preload("res://scripts/campaign/opening.gd")
 const BedroomOpening = preload("res://scripts/campaign/opening_bedroom.gd")
+const SoulRealm := preload("res://scripts/campaign/soul_realm.gd")
+const SoulRealmView := preload("res://scripts/overworld/kronasta_pais.gd")
+const SoulGate := preload("res://scripts/overworld/soul_gate.gd")
 const Room = preload("res://scripts/campaign/room_view.gd")
 const KaelInterior = preload("res://scripts/campaign/kael_house_interior.gd")
 const Journey = preload("res://scripts/campaign/journey.gd")
@@ -48,13 +51,13 @@ var opening_line := 0
 var opening_panel: Control
 var opening_tv_mode:="cinematic"
 
+func _first_partner_name() -> String:
+	return preload("res://scripts/campaign/opening.gd").partner_name(session.snapshot().player)
+
 func _opening_story() -> Dictionary:
 	var story: Dictionary = content.opening[mini(current_step,13)]
 	var entry: Dictionary=story.get("lines",[story])[opening_line].duplicate()
-	var partner_name:="Rabbito"
-	var player: Dictionary=session.snapshot().player
-	for partner: Dictionary in player.partners:
-		if partner.id==player.equippedPartnerId:partner_name=partner.personalName
+	var partner_name := _first_partner_name()
 	entry.speaker=str(entry.speaker).replace("{partner}",partner_name)
 	entry.text=str(entry.text).replace("{partner}",partner_name)
 	return entry
@@ -75,6 +78,7 @@ var opening_generation:=0
 var journey: RefCounted
 var workshop: Control
 var park: Node2D
+var soul_realm: SoulRealmView
 var battle: Control
 var exploration: RefCounted
 var encounters: RefCounted
@@ -174,6 +178,8 @@ func _clear(route: String = "") -> void:
 	room = null
 	workshop = null
 	park = null
+	soul_realm = null
+	if is_instance_valid(crt_layer):crt_layer.visible=preferences.crt
 	battle = null
 	status = null
 	current_step = -1
@@ -296,6 +302,10 @@ func _qa_jump(id:String) -> void:
 	_show_saved()
 
 func _slot_location(snapshot:Dictionary) -> Dictionary:
+	if SoulRealm.active(snapshot):
+		var sector: String=snapshot.player.soulRealm.sector
+		return {"name":"Mundo dos Soulmonsters · "+str(SoulRealm.sectors[sector].name),
+			"texture":load(SoulRealm.DATA+"atlas-soulmonsters.png")}
 	var point:Dictionary=snapshot.get("checkpoint",{})
 	var scene:String=point.get("scene",snapshot.get("player",{}).get("encounter",{}).get("scene",""))
 	var name:String={"quintal":"Vila do Primeiro Vento","professor-home":"Ateliê do Sr. Assis","park-trail":"Jardim dos Ventos","park-clearing":"Clareira do Papel","park-veredas":"Veredas do Encanamento","kronasta-bosque-a":"Bosque · Trilha das Copas","kronasta-bosque-b":"Bosque · Desvio do Riacho","kronasta-bosque-c":"Bosque · Clareira do Marco"}.get(scene,"Prólogo" if point.get("kind")=="opening" else "Ateliê do Sr. Assis")
@@ -1039,6 +1049,9 @@ func _stage_container(native_room: bool = false) -> void:
 	_layout_stage()
 
 func _show_world() -> void:
+	if SoulRealm.active(session.snapshot()):
+		_show_soul_realm()
+		return
 	if session.snapshot().checkpoint.scene=="quintal":
 		_show_neighborhood()
 		return
@@ -1060,10 +1073,20 @@ func _show_world() -> void:
 	if professor and preload("res://scripts/campaign/expedition_photo.gd").available(session.snapshot().player):
 		for spot:Dictionary in data.hotspots:
 			if spot.id=="study":spot.name="Arquivo de expedições"
+	var gate_open:=professor and SoulRealm.unlocked(session.snapshot().player)
 	if professor:data=preload("res://scripts/campaign/retalho_care.gd").room_data(data,session.snapshot().player)
+	if gate_open:
+		data.hotspots.append({"id":"soul-gate","name":"Ressonador dos Elos","x":SoulRealm.GATE.x,"y":SoulRealm.GATE.y})
 	room = Room.new()
 	stage.add_child(room)
 	room.configure(data, point.position, true, "*", professor or home, true)
+	if gate_open:
+		var gate:=SoulGate.new()
+		gate.name="SoulGate"
+		gate.position=room.project(SoulRealm.GATE)
+		room.add_child(gate)
+		room.props.append({"node":gate,"rect":room._foot(SoulRealm.GATE),"layer":""})
+		room._update_order()
 	if professor:preload("res://scripts/campaign/retalho_care.gd").build(room,session.snapshot().player)
 	if home and session.snapshot().player.flags.get("retalhoParceiraHeleana",false):room.add_retalho_resident()
 	_equip_room_companion()
@@ -1101,6 +1124,58 @@ func _show_world() -> void:
 		_play_tyler_flower.call_deferred()
 	if professor and room.actor.distance_to(Vector2(1056,1232))<4 and not load("res://scripts/campaign/tyler_arcs.gd").presentation_pending(session.snapshot().player):
 		TutorialStaging.enter_atelier.call_deferred(self)
+
+func _show_soul_realm() -> void:
+	var saved: Dictionary=session.snapshot()
+	_clear("world:soul-realm")
+	var container:=SubViewportContainer.new()
+	container.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	container.stretch=true
+	add_child(container)
+	var viewport:=SubViewport.new()
+	viewport.size=Vector2i(size)
+	viewport.world_2d=World2D.new()
+	container.add_child(viewport)
+	soul_realm=SoulRealmView.new()
+	soul_realm.campaign_mode=true
+	soul_realm.world_style=preferences.world_style
+	soul_realm.scanlines=preferences.crt
+	if is_instance_valid(crt_layer):crt_layer.hide()
+	soul_realm.campaign_state=saved.player.soulRealm
+	soul_realm.partner_model=CompanionFollow.equipped_model(saved.player)
+	soul_realm.persist=_save_soul_realm_progress
+	soul_realm.return_requested.connect(_leave_soul_realm,CONNECT_DEFERRED)
+	soul_realm.pause_requested.connect(_pause_game,CONNECT_DEFERRED)
+	viewport.add_child(soul_realm)
+
+func _offer_soul_gate() -> void:
+	var saved: Dictionary=session.snapshot()
+	if saved.checkpoint.get("scene","")!="professor-home" or not SoulRealm.unlocked(saved.player):return
+	if not is_instance_valid(room) or room.actor.distance_to(SoulRealm.GATE)>110.:return
+	if CompanionFollow.equipped_model(saved.player).is_empty():
+		_notice("Sr. Assis: O ressonador segue o elo de vocês. Escolha um parceiro na Equipe para atravessar.")
+		return
+	room.can_walk=false
+	flow_busy=true
+	var origin: Vector2=room.actor
+	var source: WeakRef=weakref(room)
+	var dialog:=_dialog("Ressonador dos Elos","Sr. Assis: Essa máquina segue a linha de vocês até o outro lado. É lá que vivem os Soulmonsters livres. O seu parceiro vai com você. Quando quiser voltar, procure a mesma abertura na Bacia.","Atravessar","Ficar no laboratório")
+	dialog.confirmed.connect(func():
+		if _result(SoulRealm.start(session,origin)):_show_saved.call_deferred()
+		dialog.queue_free())
+	dialog.canceled.connect(dialog.queue_free)
+	dialog.tree_exiting.connect(func():
+		if is_instance_valid(source.get_ref()) and room==source.get_ref():
+			room.can_walk=true
+			flow_busy=false)
+	dialog.popup_centered()
+
+func _save_soul_realm_progress(state: Dictionary) -> bool:
+	return SoulRealm.update(session,state).status=="ok"
+
+func _leave_soul_realm() -> void:
+	if not is_instance_valid(soul_realm):return
+	if _result(SoulRealm.update(session,soul_realm.state(),true)):_show_saved()
 
 func _equip_room_companion()->void:
 	var model_id := CompanionFollow.equipped_model(session.snapshot().player)
@@ -1262,6 +1337,9 @@ func _world_interact(id: String) -> void:
 			return
 		if id=="seat":_notice("Kael: Vou ficar um pouco aqui embaixo.");return
 	if flow_busy:return
+	if id=="soul-gate":
+		_offer_soul_gate()
+		return
 	if id=="retalho-care":
 		_show_retalho_care();return
 	var point: Dictionary = session.snapshot().checkpoint
@@ -1493,7 +1571,7 @@ func _show_starter() -> void:
 
 func _confirm_starter(model_id: String) -> void:
 	sound.play_event("workshop.select_tail")
-	var dialog := _dialog("Primeiro parceiro", "Você quer montar %s na bancada do Sr. Assis?" % Journey.STARTERS[model_id], "Escolher rabiola", "Continuar escolhendo")
+	var dialog := _dialog("Uma nova pipa", "Você quer montar %s na bancada do Sr. Assis?" % Journey.STARTERS[model_id], "Escolher rabiola", "Continuar escolhendo")
 	dialog.confirmed.connect(func():
 		if flow_busy:return
 		flow_busy=true
@@ -1594,8 +1672,11 @@ func _confirm_cancel_workshop() -> void:
 	dialog.get_cancel_button().grab_focus()
 
 func _process(_delta: float) -> void:
+	if is_instance_valid(room):
+		var gate:=room.get_node_or_null("SoulGate") as Node2D
+		if gate:gate.modulate.a=.48 if room.actor.distance_to(SoulRealm.GATE)<35. else 1.
 	if is_instance_valid(room) and room.can_walk and is_instance_valid(status):
-		status.text = Controls.prompt("interact") + " · " + {"desk": "Montar Rabbito", "stairs": "Descer para a sala", "exit": "Sair", "professor": "Conversar com Sr. Assis", "professor-home": "Entrar no ateliê", "morro": "Entrar no Morro do Sol", "park": "Entrar no parque", "workbench": "Usar bancada", "retalho-care":"Cuidar de Retalho"}.get(room.near, "Interagir") if not room.near.is_empty() and (room.near == room.target_hotspot or room.target_hotspot == "*") else ("Analógico · Mover" if Controls.gamepad else "Setas · Mover")
+		status.text = Controls.prompt("interact") + " · " + {"desk": "Montar a pipa", "stairs": "Descer para a sala", "exit": "Sair", "professor": "Conversar com Sr. Assis", "professor-home": "Entrar no ateliê", "morro": "Entrar no Morro do Sol", "park": "Entrar no parque", "workbench": "Usar bancada", "retalho-care":"Cuidar de Retalho", "soul-gate":"Ressonador dos Elos"}.get(room.near, "Interagir") if not room.near.is_empty() and (room.near == room.target_hotspot or room.target_hotspot == "*") else ("Analógico · Mover" if Controls.gamepad else "Setas · Mover")
 		if status.get_parent() is PanelContainer and status.get_parent().theme_type_variation == "RecortePromptPanel":
 			status.text = status.text.trim_prefix(Controls.prompt("interact")+" · ")
 		if room.has_meta("exploration_hud"):
@@ -1621,6 +1702,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		get_viewport().set_input_as_handled();return
 	if flow_busy and last_scene_key=="workshop:birth" and Controls.cancel(event):
 		get_viewport().set_input_as_handled();return
+	if is_instance_valid(soul_realm) and not is_instance_valid(pause_overlay):return
 	if event.is_action_pressed("campaign_map") and last_scene_key.begins_with("world:") and get_tree().get_nodes_in_group("manga_dialogue").is_empty():
 		if _remember_world_position():
 			_pause_game();menu_origin="map";_show_map()
@@ -1674,6 +1756,7 @@ func _pause_game() -> void:
 		workshop._pause()
 	if is_instance_valid(battle): battle.suspend_actions()
 	if is_instance_valid(park): park.paused = true
+	if is_instance_valid(soul_realm):soul_realm.set_paused(true)
 	if is_instance_valid(room):
 		room.can_walk = false
 		if room.has_method("set_story_paused"):room.set_story_paused(true)
@@ -1693,6 +1776,7 @@ func _pause_game() -> void:
 				partner.condition={"line":clampf(battle.model.p.hp/battle.model.p.stats.line*100,0,100),"structure":clampf(battle.model.p.hull/battle.model.p.stats.line*100,0,100)}
 	add_child(pause_overlay)
 	pause_overlay.buttons.save.disabled = is_instance_valid(battle) or is_instance_valid(workshop) or flow_busy or opening_busy
+	if is_instance_valid(soul_realm):pause_overlay.buttons.workshop.disabled=true
 	pause_overlay.chosen.connect(func(action: String):
 		if action in ["save", "settings"] and session.separate_autosave:
 			# Recovery routes must remain accessible even when the autosave file is
@@ -1710,10 +1794,18 @@ func _pause_game() -> void:
 			"bag": _show_bag()
 			"identity": _show_identity()
 			"emblems": _open_emblem_case()
-			"missions": _show_missions()
+			"missions":
+				if is_instance_valid(soul_realm):
+					_resume_game()
+					soul_realm.toggle_journal()
+				else:_show_missions()
 			"workshop": _show_lobby_workshop()
 			"settings": _show_settings()
-			"map":_show_map()
+			"map":
+				if is_instance_valid(soul_realm):
+					_resume_game()
+					soul_realm.show_atlas(true)
+				else:_show_map()
 			"save":
 				menu_origin="save"
 				_show_manual_slots()
@@ -1762,6 +1854,7 @@ func _resume_game() -> void:
 			if child is StarterLab: child.restore_focus()
 	if is_instance_valid(battle): battle.paused = pause_previous.get("battle", false)
 	if is_instance_valid(park): park.paused = pause_previous.get("park", false)
+	if is_instance_valid(soul_realm):soul_realm.set_paused(false)
 	if is_instance_valid(room):
 		room.can_walk = pause_previous.get("room", false)
 		if room.has_method("set_story_paused"):room.set_story_paused(false)
@@ -1770,6 +1863,7 @@ func _resume_game() -> void:
 		workshop.resume_button.visible=workshop.storage_blocked
 
 func _return_to_menu(discard_confirmed: bool = false) -> void:
+	if is_instance_valid(soul_realm) and not discard_confirmed and not _remember_world_position():return
 	if is_instance_valid(workshop) and not _result(journey.save_workshop(workshop.model.run.duplicate(true))):return
 	if is_instance_valid(battle):
 		battle.paused = true
@@ -1801,6 +1895,7 @@ func _notification(what: int) -> void:
 	if what==NOTIFICATION_WM_WINDOW_FOCUS_IN and is_instance_valid(room) and not is_instance_valid(pause_overlay):
 		room.set_story_paused(false)
 	if what == NOTIFICATION_WM_CLOSE_REQUEST:
+		if is_instance_valid(soul_realm) and not _remember_world_position():return
 		if is_instance_valid(battle) and not battle.is_practice() and not _result(encounters.save_battle(battle.model.snapshot())): return
 		if is_instance_valid(park) and not _save_park(): return
 		if is_instance_valid(workshop):
@@ -1938,13 +2033,13 @@ func _park_event(id: String) -> void:
 		if action=="endgameStep":
 			_endgame_step(str(event.props.get("step","")));return
 		if action=="aracatiRato":
-			_notice("Rato: Você também deu alma a uma coisa que fez. Podia vir com a gente.\n\nKael: O Rabbito fica comigo porque quer. Solta o Aracati.\n\nRato: Então me mostra o que acontece quando você larga a linha.")
+			_notice("Rato: Você também deu alma a uma coisa que fez. Podia vir com a gente.\n\nKael: %s fica comigo porque quer. Solta o Aracati.\n\nRato: Então me mostra o que acontece quando você larga a linha." % _first_partner_name())
 			return
 		if action=="aracatiTerreiro":
 			if player.flags.get("aracatiRabiolavaLivre",false):
 				_notice("A brisa voltou a atravessar o terreiro.")
 				return
-			_confirm_park("Rabiolava", "Kael: Essa linha é do Carretel Negro. Rabbito, vamos soltar a Rabiolava!", "Enfrentar", func():
+			_confirm_park("Rabiolava", "Kael: Essa linha é do Carretel Negro. %s, vamos soltar a Rabiolava!" % _first_partner_name(), "Enfrentar", func():
 				if _result(load("res://scripts/campaign/ruinas_elo.gd").begin(session,park.player)):_show_saved.call_deferred())
 			return
 		if action=="blueExam":
@@ -2002,7 +2097,7 @@ func _park_event(id: String) -> void:
 				if _result(load("res://scripts/campaign/warehouse_story.gd").new(session).rest(park.player)):park.refresh(session.snapshot().player))
 			return
 		if action=="retalhoStory":
-			_confirm_park("Retalho","Quem tem dono é fraco.\n\nRetalho estica as orelhas de papel e desafia Rabbito. Adversário Nv.22. Você pode recuar ou tentar novamente após uma derrota.","Aceitar desafio",func():
+			_confirm_park("Retalho","Quem tem dono é fraco.\n\nRetalho estica as orelhas de papel e desafia %s. Adversário Nv.22. Você pode recuar ou tentar novamente após uma derrota." % _first_partner_name(),"Aceitar desafio",func():
 				if _result(load("res://scripts/campaign/retalho_story.gd").new(session).begin(park.player)):_show_saved.call_deferred())
 			return
 		if action=="muralStory":
@@ -2112,6 +2207,9 @@ func _park_event(id: String) -> void:
 		return
 
 func _park_action(id: String) -> void:
+	if id.begins_with("row-board:"):
+		_request_marisol_row(id.trim_prefix("row-board:"))
+		return
 	if id.begins_with("row-land:"):
 		var result:Dictionary=load("res://scripts/campaign/marisol_row_trip.gd").new(session).finish(id.trim_prefix("row-land:"),park.row_motion)
 		if _result(result):park.finish_row();park.refresh(session.snapshot().player)
@@ -2329,6 +2427,7 @@ func _show_encounter() -> void:
 		elif _result(encounters.settle()): _show_saved.call_deferred())
 
 func _remember_world_position() -> bool:
+	if is_instance_valid(soul_realm):return _result(SoulRealm.update(session,soul_realm.state()))
 	if is_instance_valid(workshop):return _result(journey.save_workshop(workshop.model.run.duplicate(true)))
 	if is_instance_valid(battle) and not battle.is_practice(): return _result(encounters.save_battle(battle.model.snapshot()))
 	if is_instance_valid(park): return _save_park()
@@ -2917,32 +3016,37 @@ func _show_missions() -> void:
 	_label("Objetivos da sua jornada",page,24).add_theme_color_override("font_color",Hud.CYAN)
 	var scroll:=ScrollContainer.new();scroll.size_flags_vertical=Control.SIZE_EXPAND_FILL;scroll.horizontal_scroll_mode=ScrollContainer.SCROLL_MODE_DISABLED;page.add_child(scroll)
 	var list:=VBoxContainer.new();list.size_flags_horizontal=Control.SIZE_EXPAND_FILL;list.add_theme_constant_override("separation",16);scroll.add_child(list)
-	var trained:bool=int(player.get("journey",{}).get("lesson",0))>=5
+	var trained:bool=preload("res://scripts/campaign/kronasta_story.gd").prologue_done(player)
 	# Main story first (one current step), then side activities apart from it.
 	var Story=load("res://scripts/campaign/kronasta_story.gd")
 	var main_beat:Dictionary=Story.current_beat(player)
-	if trained and not main_beat.is_empty():
+	if not main_beat.is_empty():
 		var main=load("res://scripts/campaign/hud_result_plate.gd").new();list.add_child(main)
 		var main_column:=VBoxContainer.new();main_column.add_theme_constant_override("separation",6);main.add_child(main_column)
-		_label("PRINCIPAL · Ato %d"%int(main_beat.act),main_column,25).add_theme_color_override("font_color",Hud.GOLD)
-		_label(Story.objective(player),main_column,21)
+		_label(("PRINCIPAL · Prólogo" if not trained else "PRINCIPAL · Ato %d"%int(main_beat.act)),main_column,25).add_theme_color_override("font_color",Hud.GOLD)
+		_label(Story.objective(player) if trained else preload("res://scripts/campaign/opening.gd").objective(player,session.snapshot().checkpoint),main_column,21)
+	elif player.get("flags", {}).get("kronastaEndingSeen", false):
+		_label("HISTÓRIA CONCLUÍDA · Campeão de Kronasta",list,25).add_theme_color_override("font_color",Hud.GOLD)
+		_label("O título é seu. Os pedidos que você aceitou continuam no diário.",list,21)
 	for side:Dictionary in Story.optional_quests(player):
 		var plate_side=load("res://scripts/campaign/hud_result_plate.gd").new();list.add_child(plate_side)
 		var side_column:=VBoxContainer.new();side_column.add_theme_constant_override("separation",6);plate_side.add_child(side_column)
 		_label(("CONCLUÍDA · " if side.done else "OPCIONAL · ")+str(side.title),side_column,25).add_theme_color_override("font_color",Hud.GOLD if side.done else Hud.CYAN)
 		_label(str(side.text),side_column,21)
-	var entries:Array=[["Os primeiros elos","Conclua o treinamento com o Sr. Assis.",trained]]
+	var entries:Array=[]
 	var mount_quest=preload("res://scripts/campaign/mount_quest.gd")
 	if mount_quest.available(player):entries.append([mount_quest.TITLE,mount_quest.objective(player),mount_quest.owned(player)])
 	if trained:
-		entries.append(["Seu primeiro parceiro","Monte seu primeiro Pipamon na oficina.",not player.get("partners",[]).is_empty()])
+		entries.append(["Os primeiros elos","Você concluiu o treinamento do Sr. Assis.",true])
 		var victories:int=player.get("morro",{}).get("stars",{}).size()
-		entries.append(["Desafios do Morro do Sol","%d / 5 desafios concluídos. Converse com os pipeiros para avançar."%victories,player.get("districtEmblems",{}).has("bairro-01")])
+		var won_morro: bool = Story.mikka_defeated(player)
+		entries.append(["Desafios do Morro do Sol","Você venceu Mikka e conquistou o emblema do Morro do Sol." if won_morro else "%d / 5 desafios concluídos. Converse com os pipeiros para avançar." % victories,won_morro])
 	if player.get("flags",{}).get("ninaAccepted",false):
 		var instruction:="Explore as Veredas e recupere a rabiola de Nina."
 		if player.flags.get("guardianDefeated",false):instruction="Recolha a rabiola nas Veredas e leve-a de volta à Nina."
 		if player.flags.get("ninaTail",false):instruction="Volte e entregue a rabiola à Nina."
-		entries.append(["O pedido de Nina",instruction,bool(player.flags.get("ninaReturned",false))])
+		var returned := bool(player.flags.get("ninaReturned",false))
+		entries.append(["O pedido de Nina","Você devolveu a rabiola do Carcará à Nina." if returned else instruction,returned])
 	for entry in entries:
 		var plate=load("res://scripts/campaign/hud_result_plate.gd").new();list.add_child(plate)
 		var column:=VBoxContainer.new();column.add_theme_constant_override("separation",6);plate.add_child(column)
@@ -3001,9 +3105,41 @@ func _apply_preferences() -> void:
 	var recorte := get_node_or_null("RecorteUX")
 	if recorte != null: recorte.set_reduced_motion(preferences.reduced_motion)
 	if recorte!=null:recorte.set_text_scale(preferences.text_scale)
-	crt_layer.visible = preferences.crt
+	if is_instance_valid(crt_layer):
+		crt_layer.visible = preferences.crt and not is_instance_valid(soul_realm)
+	if is_instance_valid(soul_realm):
+		soul_realm.world_style=preferences.world_style
+		soul_realm.scanlines=preferences.crt
+		soul_realm.update_color_filter()
 	if DisplayServer.get_name() != "headless":
 		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN if preferences.fullscreen else DisplayServer.WINDOW_MODE_WINDOWED)
+
+func _world_style_setting() -> void:
+	var card=load("res://scripts/campaign/hud_result_plate.gd").new()
+	page.add_child(card)
+	var row:=HBoxContainer.new()
+	row.add_theme_constant_override("separation",24)
+	card.add_child(row)
+	var copy:=VBoxContainer.new()
+	copy.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+	row.add_child(copy)
+	_label("Estilo da exploração",copy,20)
+	_label("Escolha como exibir o Mundo dos Soulmonsters.",copy,15).add_theme_color_override("font_color",Hud.MUTED)
+	var selector:=OptionButton.new()
+	Hud.navigation_button(selector,true)
+	selector.custom_minimum_size=Vector2(220,52)
+	selector.tooltip_text="Estilo da exploração"
+	for name in ["Original","Pixel art","Mangá","Cel shading"]:selector.add_item(name)
+	selector.select(preferences.WORLD_STYLES.find(preferences.world_style))
+	row.add_child(selector)
+	selector.item_selected.connect(func(index: int):
+		var previous: String=preferences.world_style
+		preferences.world_style=preferences.WORLD_STYLES[index]
+		if preferences.save_settings()!=OK:
+			preferences.world_style=previous
+			selector.select(preferences.WORLD_STYLES.find(previous))
+			_notice("Não foi possível guardar o estilo de exploração.")
+		_apply_preferences())
 
 func _show_settings() -> void:
 	_clear("page:Configurações")
@@ -3055,7 +3191,8 @@ func _show_settings() -> void:
 			automatic.set_pressed_no_signal(preferences.autosave)
 			automatic.text = "Autosave ligado" if preferences.autosave else "Autosave desligado"
 			_apply_preferences())
-	for item in [["Filtro de TV (CRT)", "crt", "Linhas suaves de uma TV de tubo sobre o jogo."], ["Tela cheia", "fullscreen", "Use toda a tela para explorar e batalhar."], ["Reduzir animações da interface", "reduced_motion", "Suaviza transições e mantém os avisos estáticos."]]:
+	if settings_tab=="Vídeo":_world_style_setting()
+	for item in [["Filtro de TV (CRT)", "crt", "Linhas suaves de uma TV de tubo. No mangá, a retícula já faz parte do desenho."], ["Tela cheia", "fullscreen", "Use toda a tela para explorar e batalhar."], ["Reduzir animações da interface", "reduced_motion", "Suaviza transições e mantém os avisos estáticos."]]:
 		if settings_tab in ["Áudio", "Jornada"]: continue
 		if (settings_tab=="Vídeo" and item[1]=="reduced_motion") or (settings_tab=="Acessibilidade" and item[1]!="reduced_motion") or settings_tab=="Controles":continue
 		var toggle := CheckButton.new()
@@ -3681,7 +3818,7 @@ func _show_mural_story()->void:
 	if not service.near("caverna-mural-c",service.AT,park.player):return
 	var index:int=service.step(session.snapshot().player)
 	if index>=3:_notice("Tyler: A ponta da linha foi oferecida. Vamos lembrar disso quando encontrarmos outras marcas.");return
-	var node:Dictionary=service.nodes()[index]
+	var node:Dictionary=service.nodes(session.snapshot().player)[index]
 	park.path.clear();park.paused=true
 	var scene_dialog:=_dialog(node.title,node.text,"Guardar esta lembrança","Continuar depois")
 	var cinematic:Control=get_tree().get_first_node_in_group("mural_cinematic")
@@ -3728,7 +3865,7 @@ func _request_warehouse(gollia:bool=false)->void:
 	var tableau=load("res://scripts/campaign/warehouse_tableau.gd").new()
 	tableau.beat=index;tableau.reduced_motion=preferences.reduced_motion;add_child(tableau)
 	park.path.clear();park.paused=true
-	var entry:Dictionary=service.nodes()[index] if index<3 else {"title":"Pipa-Dragão desatada · Nv. 25","text":"Tyler: As duas almas estão livres. Agora mantenha a linha firme, sem cortar a rabiola.\n\nO confronto pode ser vencido. Derrota ou fuga permitem tentar novamente, sem repetir a intervenção. A Agulha de desatar é uma recompensa única."}
+	var entry:Dictionary=service.nodes(session.snapshot().player)[index] if index<3 else {"title":"Pipa-Dragão desatada · Nv. 25","text":"Tyler: As duas almas estão livres. Agora mantenha a linha firme, sem cortar a rabiola.\n\nKael: Agora dá para chegar perto. Se ela puxar de novo, a gente recua."}
 	var dialog:=_dialog(entry.title,entry.text,"Continuar" if index<3 else "Iniciar confronto","Continuar depois")
 	dialog.show_portraits=false
 	dialog.confirmed.connect(func():
@@ -4032,6 +4169,12 @@ func _request_marisol_row(id:String)->void:
 	var row=load("res://scripts/campaign/marisol_row_trip.gd")
 	if not row.allowed(session.snapshot().player):
 		_notice("A seta marca Remar. Após o Exame Azul, converse com Marisol no Cais Velho para aprender a conduzir a travessia.");return
+	var entry: Dictionary=row.link(id)
+	if entry.is_empty():return
+	var origin: Vector2=row.point(entry.from)
+	if not row.can_board_from(park.model,park.player,origin):
+		if not park.approach_row_bank(id,origin):_notice("Aproxime-se da seta pelo caminho da margem para embarcar.")
+		return
 	_confirm_park("Remar · capivara de Marisol","A capivara de apoio acompanha sua pequena balsa. Segure "+Controls.prompt("interact")+" ou o botão Remar para avançar; solte para descansar. A ponte continua disponível. Interromper e carregar o save devolve você à margem de partida. Nenhum parceiro é transferido ao seu banco.","Embarcar",func():
 		var result:Dictionary=row.new(session).begin(id,park.player)
 		if _result(result):park.play_row(session.snapshot().player.marisolRowTrip))
@@ -4163,7 +4306,55 @@ func _endgame_step(id:String)->void:
 	# The title follows the opponent in front of the player (Navalha, then Trovareta...).
 	var index:int=endgame.duel_index(player,id)
 	_confirm_park(step.name if index==0 else str(step.duels[index][0]),endgame.prompt(player,id),"Enfrentar",func():
-		if _result(story.begin(id,at)):_show_saved.call_deferred())
+		if not _result(story.begin(id,at)):return
+		if id=="gollia-bando" and index==1:
+			_play_gollia_transformation.call_deferred()
+		else:
+			_show_saved.call_deferred())
+
+func _play_gollia_transformation() -> void:
+	const MOVIE := "res://assets/campaign/cinematics/gollia-evolucao-sombria-v1.ogv"
+	if preferences.reduced_motion or DisplayServer.get_name()=="headless" or not ResourceLoader.exists(MOVIE):
+		_show_saved()
+		return
+	flow_busy=true
+	if is_instance_valid(park):park.paused=true
+	var layer:=CanvasLayer.new()
+	layer.layer=110
+	add_child(layer)
+	var backdrop:=ColorRect.new()
+	backdrop.color=Color.BLACK
+	backdrop.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	layer.add_child(backdrop)
+	var aspect:=AspectRatioContainer.new()
+	aspect.ratio=864.0/480.0
+	aspect.mouse_filter=Control.MOUSE_FILTER_IGNORE
+	aspect.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	backdrop.add_child(aspect)
+	var movie:=VideoStreamPlayer.new()
+	movie.expand=true
+	movie.stream=load(MOVIE)
+	movie.bus="SFX"
+	aspect.add_child(movie)
+	var skip:=Button.new()
+	skip.text="Pular cena"
+	skip.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_RIGHT)
+	skip.offset_left=-172
+	skip.offset_top=-63
+	skip.offset_right=-20
+	skip.offset_bottom=-20
+	backdrop.add_child(skip)
+	var finish:=func():
+		if not is_instance_valid(layer) or layer.is_queued_for_deletion():return
+		movie.stop()
+		layer.queue_free()
+		flow_busy=false
+		_show_saved.call_deferred()
+	skip.pressed.connect(finish)
+	movie.finished.connect(finish)
+	get_tree().create_timer(13.0).timeout.connect(finish)
+	skip.grab_focus()
+	movie.play()
 
 func _return_endgame(id:String,outcome:String="won")->void:
 	_show_saved()
@@ -4191,7 +4382,7 @@ func _present_trovareta_release() -> void:
 	cut.queue_free()
 	if not is_instance_valid(view) or view!=park:return
 	if played:
-		var dialogue:=_dialog("Rato","Você também deu alma a uma coisa que fez. Podia vir com a gente.\n\nKael: O Rabbito fica comigo porque quer. Não porque eu mando.\n\nRato: Então guarde essa resposta. Vai precisar dela nas Ruínas.","Continuar")
+		var dialogue:=_dialog("Rato","Você também deu alma a uma coisa que fez. Podia vir com a gente.\n\nKael: %s fica comigo porque quer. Não porque eu mando.\n\nRato: Então guarde essa resposta. Vai precisar dela nas Ruínas." % _first_partner_name(),"Continuar")
 		dialogue.confirmed.connect(dialogue.queue_free)
 		dialogue.canceled.connect(dialogue.queue_free)
 		dialogue.popup_centered(Vector2i(640,300))
@@ -4323,8 +4514,8 @@ func _return_tyler_lab() -> void:
 	_show_saved()
 	if session.snapshot().player.flags.get("tylerCreatedKnown", false):
 		# F21: reading, discovery and consequence, in that order; the night starts here.
-		var kael:="Kael: O Rabbito também foi feito, e ninguém manda no que ele escolhe."
-		if session.snapshot().player.flags.get("pipeiroFantasmaResolvido",false):kael="Kael: Nos fios, você escolheu soltar as almas. O Rabbito também foi feito, e ninguém manda no que ele escolhe. Com você é igual."
+		var kael:="Kael: Eu montei a pipa de %s. Quem escolheu ficar foi meu parceiro." % _first_partner_name()
+		if session.snapshot().player.flags.get("pipeiroFantasmaResolvido",false):kael="Kael: Nos fios, você escolheu soltar as almas. Eu montei a pipa de %s. Quem escolheu ficar foi meu parceiro. Com você é igual." % _first_partner_name()
 		_notice("A sentinela se apaga. Os registros estão espalhados pelo chão.\n\nTyler: Esse registro diz que eu fui criado aqui. O resto foi apagado.\n\n"+kael+"\n\nLá em cima, as luzes da Vila se apagam de uma vez. O Bando escolheu esta noite: começou a noite do cerol.")
 
 func _return_ruinas(outcome: String = "") -> void:
@@ -4503,9 +4694,9 @@ func _present_pending_ending() -> void:
 ## post-credits hook keeps Tyler's thread open for the sequel.
 static func epilogue_pages(player: Dictionary) -> Array:
 	var flags: Dictionary = player.get("flags", {})
-	var heleana := "Heleana: Vou voltar a pesquisar as Ruínas. Desta vez para entender, não para esconder. Quer vir comigo, filho?\n\nKael: Eu, o Rabbito e a linha inteira."
+	var heleana := "Heleana: Vou voltar a pesquisar as Ruínas. Desta vez para entender, não para esconder. Quer vir comigo, filho?\n\nKael: Pode contar comigo e com %s." % preload("res://scripts/campaign/opening.gd").partner_name(player)
 	if flags.get("retalhoParceiraHeleana", false):
-		heleana = "Heleana: A Retalho e eu vamos voltar às Ruínas. Desta vez para entender, não para esconder. Vem com a gente, filho?\n\nKael: Eu, o Rabbito e a linha inteira.\n\nA Retalho encosta a rabiola na mão de Heleana."
+		heleana = "Heleana: A Retalho e eu vamos voltar às Ruínas. Desta vez para entender, não para esconder. Vem com a gente, filho?\n\nKael: Pode contar comigo e com %s.\n\nA Retalho encosta a rabiola na mão de Heleana." % preload("res://scripts/campaign/opening.gd").partner_name(player)
 	elif flags.get("heleanaLacoKael", false):
 		heleana = "Heleana: Vou voltar a pesquisar as Ruínas. Desta vez para entender, não para esconder. Você e a Retalho vêm comigo?\n\nKael: A gente vai. Ela escolheu esse caminho também."
 	return [

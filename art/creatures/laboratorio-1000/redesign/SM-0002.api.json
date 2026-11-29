@@ -1,0 +1,99 @@
+{
+  "1": {
+    "class_type": "UNETLoader",
+    "inputs": {
+      "unet_name": "qwen_image_2.1_int8_convrot.safetensors",
+      "weight_dtype": "default"
+    }
+  },
+  "2": {
+    "class_type": "CLIPLoader",
+    "inputs": {
+      "clip_name": "qwen3vl_8b_int8_convrot.safetensors",
+      "type": "qwen_image",
+      "device": "default"
+    }
+  },
+  "3": {
+    "class_type": "VAELoader",
+    "inputs": {
+      "vae_name": "qwen_image_2.1_vae_bf16.safetensors"
+    }
+  },
+  "4": {
+    "class_type": "TextEncodeQwenImage21",
+    "inputs": {
+      "clip": [
+        "2",
+        0
+      ],
+      "prompt": "Design a completely different species in the same creature collection as the supplied illustration. Use its ink line, bold material breaks and folded tension surfaces only. Replace its entire anatomy, face, colors and silhouette. Juban\u00e9voa: an adult airborne custodian of fog. A hovering living cathedral bell, not shaped like an ordinary whale. Huge hollow inverted bell chest in three descending scalloped pleats, a small toothed whale brow integrated into its top rim, knowing turquoise eyes, two tapering split tail streamers rise above it. The gill arches curve OUTSIDE its body like a crescent carrying a suspended pearl clapper inside the bell. As it swings, a single graphic ring of mist curls from the hollow belly. Two short folded flippers steer. Mist-lavender, deep petrol, ivory. Tilt the whole bell mid-swing so the opening is clear in three-quarter view. Full body solitary original monster, powerful expressive face, strong organic weight, few flat cel shadows, bamboo ribs embedded in anatomy, subtle stepped outer ink. White background, no typography, no ornaments from the example.",
+      "negative_prompt": "",
+      "resolution": 1024,
+      "images.image_1": [
+        "9",
+        0
+      ],
+      "vae": [
+        "3",
+        0
+      ]
+    }
+  },
+  "5": {
+    "class_type": "KSampler",
+    "inputs": {
+      "model": [
+        "1",
+        0
+      ],
+      "positive": [
+        "4",
+        0
+      ],
+      "negative": [
+        "4",
+        1
+      ],
+      "latent_image": [
+        "4",
+        2
+      ],
+      "seed": 1676854106,
+      "steps": 25,
+      "cfg": 1,
+      "sampler_name": "euler",
+      "scheduler": "simple",
+      "denoise": 1
+    }
+  },
+  "6": {
+    "class_type": "VAEDecode",
+    "inputs": {
+      "samples": [
+        "5",
+        0
+      ],
+      "vae": [
+        "3",
+        0
+      ]
+    }
+  },
+  "7": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "images": [
+        "6",
+        0
+      ],
+      "filename_prefix": "soulmonsters-lab/redesign/SM-0002"
+    }
+  },
+  "9": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "hiponilo-estilo.png"
+    }
+  }
+}

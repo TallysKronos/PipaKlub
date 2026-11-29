@@ -36,13 +36,23 @@ func run() -> void:
 		check(not ids.has(row.id),"unique species "+row.id)
 		check(not numbers.has(row.number),"unique number "+str(row.number))
 		ids[row.id]=true;numbers[row.number]=true
-		check(Dex.art(row.id)!=null,"loadable artwork "+row.id)
+		var idle := Dex.SpriteClip.new(row.id)
+		check(idle.frames.size() > 1 and idle.advance(idle.durations[0]),"animated idle "+row.id)
+		var walk := Dex.SpriteClip.new(row.id,"walk")
+		check(walk.frames.size() > 1,"available walk sprites "+row.id)
 	for edge in Dex.data().edges:
 		check(ids.has(edge.from) and ids.has(edge.to),"valid chart endpoints")
 		if edge.implemented:
 			check(edge.to in preload("res://scripts/campaign/evolution.gd").next_forms(edge.from),"solid line means real gameplay evolution")
 	check(Dex.canonical("carcara")=="basica" and Dex.entry("mata-verde").id=="mata","legacy aliases deduplicated")
 	var unknown := {"partners":[],"tamerXp":18}
+	var hidden_preview := Screen.Preview.new()
+	hidden_preview.configure("dobracula",false)
+	root.add_child(hidden_preview)
+	check(not hidden_preview.observed and hidden_preview.clip.frames[0].atlas.resource_path.ends_with("/dobracula/idle.png"),"undiscovered Dobrácula uses its idle sprite")
+	hidden_preview._process(hidden_preview.clip.durations[0])
+	check(hidden_preview.clip.index == 1,"undiscovered preview advances in silhouette")
+	hidden_preview.queue_free()
 	var frozen := JSON.stringify(unknown)
 	check(Dex.filtered(unknown,"Rabbito","Todos","Todos").is_empty(),"search does not expose unseen names")
 	check(Dex.filtered(unknown,"001","Todos","Todos").size()==1,"number search can find unknown slot")
@@ -51,6 +61,12 @@ func run() -> void:
 	check(Dex.filtered(player,"rabbito","Todos","Todos").any(func(row): return row.id=="rabbito"),"search known name")
 	check(Dex.filtered(player,"","Todos","Favoritos").size()==1,"favorites filter")
 	check(Dex.component("rabbito").entries.size()>3,"complete connected family")
+	var rabbito_family: Array = Dex.component("rabbito").entries
+	var rai_family: Array = Dex.component("rai").entries
+	check(not rabbito_family.any(func(row): return row.id in ["rai","entreflor"]),"Rai and Entreflor stay outside the Rabbito evolution tree")
+	check(not rai_family.any(func(row): return row.id in ["rabbito","arauto-da-tempestade"]),"Rai has an independent evolution tree")
+	check(Dex.entry("arauto-da-tempestade").family=="Rabbito","external fusion parent keeps its original family")
+	check(Dex.data().edges.filter(func(edge): return edge.to=="entreflor" and edge.kind=="interweaving").size()==2,"Entreflor keeps both documentary parents")
 	for resolution in [Vector2i(960,540),Vector2i(1280,720),Vector2i(1600,900),Vector2i(1920,1080)]:
 		root.size=resolution
 		if DisplayServer.get_name()!="headless": DisplayServer.window_set_size(resolution)

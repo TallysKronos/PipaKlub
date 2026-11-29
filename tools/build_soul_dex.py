@@ -14,7 +14,9 @@ OUT = ROOT / "godot/assets/campaign/soul-dex.json"
 ALIASES = {"carcara":"basica", "basic-carcara":"basica", "mata-verde":"mata",
            "basic-mata-verde":"mata", "basic-azulao":"azulao", "raio-de-sol":"raio",
            "basic-raio-de-sol":"raio", "platyx":"platyx-draft",
-           "mormaco-normal":"mormaco", "mormaco-livre":"mormaco"}
+           "mormaco-normal":"mormaco", "mormaco-livre":"mormaco",
+           "araruna":"araruna-memoria", "caimbira":"caimbira-memoria",
+           "tamoata":"tamoata-memoria", "javali-de-biscoito":"javali-biscoito"}
 def canonical(key): return ALIASES.get(key, key)
 
 # Homonymous chart entries retain distinct sprites and evolution branches.
@@ -24,8 +26,52 @@ CHART_IDS = {
     ("cervarco-family-v1", "brotim"): "brotim-cervarco",
 }
 
+# This node is present in Rai's chart as an external parent of Entreflor.
+EXTERNAL_CHART_NODES = {("rai", "arauto-da-tempestade")}
+
 def chart_id(family, key):
     return CHART_IDS.get((family["id"], key), canonical(key))
+
+def add_illustrated_atlas(entries, edges):
+    atlas = Path("documentation/creatures/atlas-evolutivo-v1")
+    families = {}
+    for node in read("art/creatures/overworld-atlas-ramificado/inventario.json"):
+        family = node["family"]
+        key = canonical(node.get("reutilizar", node["sprite"]))
+        families.setdefault(family, {})[node["id"]] = key
+        row = entries[key]
+        row["family"] = family
+        row["stage"] = ("Bebê", "Criança", "Jovem", "Adulto")[node["stage"]]
+        if node["name"] != node["id"]:
+            row["name"] = node["name"]
+        row["sources"].append(node["source"])
+
+    def link(start, end):
+        edges.setdefault((start, end), {"from": start, "to": end, "implemented": False,
+                                        "kind": "chart", "note": "Ramo ilustrado no atlas da família."})
+
+    charts = read(atlas / "ramificacoes/charts.json")
+    guardians = {g["title"] for g in read(atlas / "guardioes/linhagens.json").values()}
+    glacials = {path.stem.capitalize() for path in (ROOT / atlas / "glaciais").glob("*.png")}
+    branched = {chart["familia"] for chart in charts} | guardians | glacials
+    charts.extend(chart for chart in read(atlas / "rotas.json")
+                  if chart["familia"] in families and chart["familia"] not in branched
+                  and "ligacoes_ilustradas" in chart)
+    covered = set()
+    for chart in charts:
+        family = chart["familia"]
+        keys = families[family]
+        for edge in chart.get("ligacoes", chart.get("ligacoes_ilustradas", [])):
+            link(keys[edge["origem"]], keys[edge["destino"]])
+        covered.add(family)
+
+    # Guardian and glacial sheets share the same illustrated 1/2/3/3 layout.
+    assert families.keys() - covered == guardians | glacials
+    for family in sorted(guardians | glacials):
+        nodes = list(families[family].values())
+        assert [entries[k]["stage"] for k in nodes] == ["Bebê"] + ["Criança"]*2 + ["Jovem"]*3 + ["Adulto"]*3
+        for parent, child in ((0,1),(0,2),(1,3),(2,4),(2,5),(3,6),(4,7),(5,8)):
+            link(nodes[parent], nodes[child])
 
 def main():
     sheets = read("godot/assets/campaign/overworld-v2/manifest.json")
@@ -39,6 +85,8 @@ def main():
                      "origin":"A catalogar", "sources":[]} for key in live}
     for family in families:
         for node in family["nodes"]:
+            if (family["id"], node["id"]) in EXTERNAL_CHART_NODES:
+                continue
             key = chart_id(family, node["id"])
             if key not in entries: continue
             row = entries[key]
@@ -73,6 +121,7 @@ def main():
             if a not in live or b not in live or a == b: continue
             edges[(a,b)] = {"from":a,"to":b,"implemented":False,"kind":edge.get("kind","chart"),
                             "note":edge.get("reason",edge.get("route","Chart documentado; condições ainda não implementadas."))}
+    add_illustrated_atlas(entries, edges)
     for key, form in forms.items():
         for parent in form.get("from",[]):
             a,b = canonical(parent),canonical(key)

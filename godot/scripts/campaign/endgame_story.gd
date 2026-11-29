@@ -28,8 +28,8 @@ const BRACELET:="bracadeira-do-bando"
 const STEPS:={
 	"trovareta":{"act":4,"scene":"kronasta-bosque-c","anchor":Vector2i(24,24),"name":"Navalha","sprite":NAVALHA,"flag":"trovaretaLivre",
 		"intro":"A tempestade não deixa as pipas subirem. Entre os raios, um tenente do Bando segura uma linha negra presa a uma pipa enorme.\n\nNavalha: A Trovareta é do Rato agora. Se encostar nessa linha, eu corto a sua também.",
-		"duels":[["Navalha","mata",30,"Navalha: Vamos ver quanto a sua linha aguenta."],["Trovareta","raio",31,"A Trovareta desce com a tempestade. Os fios do Carretel Negro brilham nas varetas dela.\n\nKael: Rabbito, corte só os fios. Não a rabiola."]],
-		"outro":"A linha negra se rompe. A Trovareta sobe e o trovão se afasta.\n\nUma figura de capuz assiste da beira da clareira.\n\nRato: Você também deu alma a uma coisa que você fez. Podia vir com a gente.\n\nKael: O Rabbito fica comigo porque quer. Não porque eu mando.\n\nRato: Então guarde essa resposta. Vai precisar dela nas Ruínas."},
+		"duels":[["Navalha","mata",30,"Navalha: Vamos ver quanto a sua linha aguenta."],["Trovareta","raio",31,"A Trovareta desce com a tempestade. Os fios do Carretel Negro brilham nas varetas dela.\n\nKael: Mira nos fios pretos. Deixa a rabiola livre!"]],
+		"outro":"A linha negra se rompe. A Trovareta sobe e o trovão se afasta.\n\nUma figura de capuz assiste da beira da clareira.\n\nRato: Você também deu alma a uma coisa que você fez. Podia vir com a gente.\n\nKael: {parceiro} fica comigo porque quer. Não porque eu mando.\n\nRato: Então guarde essa resposta. Vai precisar dela nas Ruínas."},
 	"reuniao":{"act":4,"scene":"kronasta-centro-a","anchor":Vector2i(19,33),"name":"Mikka","sprite":{"path":KIT+"mikka-0.png","region":NPC_FRAME},"flag":"reuniaoCampeoes",
 		"intro":"Mikka: Os quatro Ventos voltaram por sua causa. Mas o Bando continua soltando o Carretel Negro pela cidade.\n\nLohan: Sozinho, cada um só protege o próprio bairro. Isso não basta mais.\n\nKleie: Então a gente divide as ruas. Canal e Feira ficam comigo e com a Zulmira.\n\nMarisol: O Cais e as Palafitas, eu e o Caio cobrimos pela água.\n\nBruno Solda: E a Vila Operária fica de olho no galpão do Bando.\n\nDona Neve: A subida da Serra fica comigo. O Bando não vai passar despercebido.\n\nMikka: Está decidido: a partir de hoje, os campeões patrulham Kronasta juntos.",
 		"outro":"Dona Cida: Kael! Venha ao posto da Liga. Está na hora da avaliação Vermelha."},
@@ -57,9 +57,9 @@ const STEPS:={
 		"duels":[["Peteca","mata",34,"Peteca: O primeiro nó é meu."],["Cola-Fina","raio",35,"Cola-Fina: O segundo nó não solta fácil."],["Navalha","mata",36,"Navalha: Na tempestade você teve sorte. Aqui dentro, não."],["Capanga do galpão","lacertubo",35,"Capanga: Ninguém chega ao fundo."],["Capanga do galpão","azulao",36,"Capanga: Último aviso."]],
 		"outro":"O último guarda cai entre as caixas, e a porta do fundo se abre. As almas guardadas no galpão se soltam e voam pela claraboia."},
 	"gollia-bando":{"act":5,"scene":"kronasta-industrial-d","anchor":Vector2i(20,16),"name":"Gollia","sprite":{"path":"res://assets/campaign/warehouse-v1/gollia.png"},"flag":"golliaFugiu","requires":"galpaoInvadido",
-		"intro":"No fundo do galpão, o Gollia espera com o Carretel Negro preso ao parceiro.\n\nGollia: O Rato me deu força. Eu fico do lado de quem tem força.",
-		"duels":[["Gollia","azulao",36,"Gollia: Vem."],["Parceiro descontrolado","pipa-dragao-desatada",37,"O Carretel Negro sobrecarrega o parceiro do Gollia. Ele perde o controle e ataca tudo.\n\nGollia: Para! Eu não mandei isso!"]],
-		"outro":"A Retalho se põe na frente do Gollia e segura o golpe. O parceiro dele cai, sem forças.\n\nGollia: ...Eu não queria isso.\n\nEle foge com o Bando, abalado."},
+		"intro":"No fundo do galpão, Gollia bloqueia a passagem com o Azulão. Ele veste a braçadeira do Bando e esconde um Carretel Negro atrás das costas.\n\nGollia: O Rato disse que com isso ninguém mais ia rir de nós. Vem, Azulão.",
+		"duels":[["Gollia","azulao",36,"Gollia: Vem."],["Azulfazo Sombrio","azulfazo-possuido",37,"As asas do Azulão se abrem num estalo. A linha negra puxa a armação para uma forma maior. Onde estava o Azulão, o Azulfazo Sombrio encara Kael.\n\nGollia: Azulão? Sou eu. Olha pra mim!"]],
+		"outro":"A Retalho se põe na frente do Gollia e segura o último golpe. O Carretel Negro cai da mão dele. A almática do Azulfazo Sombrio se desfaz fio por fio. Gollia tenta segurar o último, mas ele desaparece entre seus dedos.\n\nGollia: Azulão… você só confiou em mim. Fui eu que fiz isso.\n\nO Bando bate em retirada. Gollia demora a se levantar."},
 	"gerador":{"act":5,"scene":"kronasta-montanha-c","anchor":Vector2i(28,13),"name":"Torre do vento","sprite":{"path":"res://assets/campaign/tufanocorte.png","region":{"x":0,"y":0,"w":384,"h":354}},"flag":"geradorLigado","requires":"golliaFugiu",
 		"intro":"No Cume, a torre do vento está apagada. Um a um, os Ventos que Kael soltou chegam ao alto da Serra: Mormaço, Tufanocorte, Rabiolava e Trovareta.\n\nKael: O Bando prendeu as almas da cidade nesta noite. Juntos, vocês conseguem devolver todas.",
 		"outro":"A torre acende. O vento desce a Serra e atravessa Kronasta, e as luzes voltam bairro por bairro. As almas presas pelo Bando encontram o caminho de casa.\n\nKael: Acabou a noite do cerol.\n\nPipa TV: Kronasta voltou ao ar! E estão abertas as inscrições para a Copa Relâmpago, na Praça da Matriz!"},
@@ -68,7 +68,7 @@ const STEPS:={
 		"duels":[["Copa · 1ª rodada","raio",34,"Locutor: Primeira rodada da Copa Relâmpago!"],["Copa · 2ª rodada","mata",35,"Locutor: Segunda rodada, sem descanso!"],["Copa · final","azulao",36,"Locutor: A final da Copa Relâmpago!"]],
 		"outro":"Dona Cida: Categoria Rabiola Dourada. O Porto Novo espera por você."},
 	"gollia-arrependimento":{"act":6,"scene":"kronasta-coracao-d","anchor":Vector2i(22,30),"name":"Gollia","sprite":{"path":GOLLIA_REDEMPTION,"region":NPC_FRAME},"flag":"golliaArrependido","requires":"ruinasJamileLivre",
-		"intro":"Gollia: No galpão, a Retalho me protegeu. Eu não esqueci.\n\nGollia: Vai, Kael. Eu seguro a porta.",
+		"intro":"Gollia: No galpão, a Retalho me protegeu. Eu não esqueci.\n\nGollia: Eu achei que podia puxar aquela linha e soltar quando quisesse. O Azulão pagou pela minha escolha.\n\nGollia: Vai, Kael. Eu seguro a porta.",
 		"outro":"O Gollia larga o Bando e segura os capangas na entrada. O caminho até o Rato está livre."},
 }
 ## Story order of the steps (the beat list in kronasta_story.gd uses the same ids).
@@ -189,7 +189,10 @@ static func valid(value:Dictionary)->bool:
 	var index:=int(value.get("duel",-1))
 	if index<0 or index>=STEPS[id].duels.size():return false
 	var duel:Array=STEPS[id].duels[index]
-	return value.state.get("enemyModelId")==duel[1] and value.state.get("enemyLevel")==duel[2]
+	# A saved duel keeps its model and stats through settlement. New attempts use Azulfazo.
+	var enemy_id: String = value.state.get("enemyModelId","")
+	var legacy_gollia := id=="gollia-bando" and index==1 and enemy_id=="pipa-dragao-desatada"
+	return (enemy_id==duel[1] or legacy_gollia) and value.state.get("enemyLevel")==duel[2]
 
 func settle()->Dictionary:
 	var saved:Dictionary=session.snapshot()
@@ -228,7 +231,7 @@ const BETWEEN := {
 	"trovareta":["Navalha recua para dentro da chuva. A linha negra fica solta no ar, ainda presa à Trovareta."],
 	"exame-vermelho":["Dona Cida: Primeiro duelo aprovado. Cuide do parceiro: o segundo vem sem pausa."],
 	"galpao":["O primeiro nó do cadeado cede. Peteca sai correndo pela porta lateral.","O segundo nó cede. Cola-Fina larga o carretel e foge.","O último nó estala. Navalha some entre as prateleiras, mas ainda há guardas no fundo do galpão.","Um capanga cai sentado entre as caixas. Resta um no fundo."],
-	"gollia-bando":["Gollia cai de joelhos. Atrás dele, o parceiro começa a tremer, puxado pelo Carretel Negro."],
+	"gollia-bando":["Gollia cai de joelhos. Antes que o Azulão possa pousar, ele prende o Carretel Negro à linha do parceiro e gira. A linha estica sozinha.\n\nGollia: É só desta vez, Azulão."],
 	"copa-relampago":["Locutor: Primeira rodada vencida! A arquibancada pede a segunda!","Locutor: Kael está na final da Copa Relâmpago!"],
 }
 
@@ -237,8 +240,8 @@ static func after(p:Dictionary,id:String)->String:
 	if done(p,id):
 		# Retalho is optional (F02): only a welcomed Retalho steps in for Gollia.
 		if id=="gollia-bando" and not flags(p).get("retalhoAcolhido",false):
-			return str(STEPS[id].outro).replace("A Retalho se põe na frente do Gollia","Rabbito se põe na frente do Gollia")
-		return STEPS[id].outro
+			return str(STEPS[id].outro).replace("A Retalho se põe na frente do Gollia","%s se põe na frente do Gollia" % preload("res://scripts/campaign/opening.gd").partner_name(p))
+		return str(STEPS[id].outro).replace("{parceiro}", preload("res://scripts/campaign/opening.gd").partner_name(p))
 	var index:=duel_index(p,id)
 	if index<=0:return ""
 	var lines:Array=BETWEEN.get(id,[])

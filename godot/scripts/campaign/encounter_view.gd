@@ -733,14 +733,17 @@ func _draw() -> void:
 			draw_arc(at,52,0,TAU,48,Hud.BLACK,6,true)
 			draw_arc(at,52,0,TAU,48,Hud.CYAN,3,true)
 		var center := Vector2(actor.x,actor.y)
+		var tint := Tokens.UNTINTED
+		if index==1 and art_ids[index]=="azulfazo-possuido" and model.outcome=="won":
+			tint.a=0.0 if reduced_motion else 1.0-smoothstep(.1,1.4,result_age)
 		var pitch: float = actor.get("flight_pitch",0.0) * (-1.0 if facing_x < actor.x else 1.0)
 		var outline := overlap and index == 0
 		if impacts.pilot and not reduced_motion and not is_zero_approx(pitch) and model.outcome.is_empty():
 			draw_set_transform(_project_field(center),pitch,_field_scale())
-			Ink.live_sprite(self,textures[index],art_ids[index],frame,Vector2.ZERO,width,Tokens.UNTINTED,_field_scale(),flip,outline)
+			Ink.live_sprite(self,textures[index],art_ids[index],frame,Vector2.ZERO,width,tint,_field_scale(),flip,outline)
 			draw_set_transform(_field_origin(),0,_field_scale())
 		else:
-			Ink.live_sprite(self,textures[index],art_ids[index],frame,center,width,Tokens.UNTINTED,_field_scale(),flip,outline)
+			Ink.live_sprite(self,textures[index],art_ids[index],frame,center,width,tint,_field_scale(),flip,outline)
 
 	if rai_ally!=null:
 		var ally_position:=Vector2(clampf(model.p.x+145,75,900),clampf(model.p.y-120,90,455))
@@ -797,6 +800,7 @@ func _draw_status() -> void:
 					level=Model.level_for_xp(partner.get("xp",0))
 		if index>0 and model.enemy_model_id.begins_with("rascunho-"):title="Bicho-pau de Vareta" if model.enemy_model_id=="rascunho-bicho-pau" else "Joaninha-pião"
 		if index>0 and art_ids[index]=="mormaco-possuido":title="Mormaço · Possuído"
+		if index>0 and art_ids[index]=="azulfazo-possuido":title="Azulfazo Sombrio"
 		if index>0 and model.enemy_model_id=="veskoro":title="Veskoro"
 		if index>0 and model.enemy_model_id=="pipa-dragao-desatada":title="Pipa-Dragão desatada"
 		names.append("%s · Nv. %d"%[title,level])

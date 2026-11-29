@@ -94,16 +94,20 @@ func exercise() -> bool:
 		await settle()
 		check(not is_instance_valid(city.active_dialogue) and city.conversation.is_empty(),"E closes dialogue without reopening it")
 		check(city.exploration_hud.is_visible_in_tree() and city.exploration_hud.map.is_visible_in_tree(),"HUD and minimap return after dialogue")
-		for step in [3,11,13]:
+		for step in [3,12,14]:
 			fixtures.show(front,"opening-%d"%step)
-			# Each step stages its actors (step 11: the mother walks out) before control returns.
+			# These opening checkpoints allow movement. The intervening dialogue stages own their prompts.
 			for wait in 40:
 				await create_timer(.25).timeout
 				if is_instance_valid(front.room) and front.room.can_walk and not front.opening_busy: break
 			await settle()
 			var room:Node2D=front.room
 			room.set_process(false)
-			var hint=front.get_children().filter(func(n):return n.get_script()==load("res://scripts/campaign/hud_opening_hint.gd"))[0]
+			var hints=front.get_children().filter(func(n):return n.get_script()==load("res://scripts/campaign/hud_opening_hint.gd"))
+			if hints.is_empty():
+				check(false,"opening hint exists at step %d"%step)
+				continue
+			var hint=hints[0]
 			hint._process(0)
 			check(hint.visible and not hint.objective.text.is_empty(),"opening objective stays visible at step %d"%step)
 			check("setas" in hint.movement.text and "WASD" in hint.movement.text,"movement hint explains all keyboard directions")
@@ -112,8 +116,9 @@ func exercise() -> bool:
 			if step==3:
 				room.actor=Vector2(768,496);room._process(0)
 				check(room.near.is_empty(),"TV does not show unusable interaction while desk is required")
-			if step==11:
-				room.actor=Vector2(650,840);room._process(0)
+			if step==12:
+				var stairs: Dictionary=room.data.hotspots.filter(func(spot):return spot.id=="stairs")[0]
+				room.actor=Vector2(stairs.x,stairs.y);room._process(0)
 				check(room._safe(room.actor) and room.near=="stairs","stairs accept the supported approach beside the opening")
 			await capture("opening-%d-%dx%d"%[step,viewport.x,viewport.y])
 	return true

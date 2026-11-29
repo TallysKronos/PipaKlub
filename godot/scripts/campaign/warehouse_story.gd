@@ -22,9 +22,9 @@ static func objective(p:Dictionary)->String:
  if not p.flags.get("golliaCarretelVencida",false):return "Encontre Gollia junto ao depósito da parte B · duelo Nv. 23."
  if p.flags.get("pipaDragaoDesatadaVencida",false):return "Pipa-Dragão livre · volte ao campeonato e cuide de Retalho no ateliê."
  return "Observe o confronto no salão · você pode recuar até o banco." if step(p)<3 else "Enfrente a Pipa-Dragão desatada · Nv. 25. O banco recupera a equipe."
-static func nodes()->Array[Dictionary]:
+static func nodes(player: Dictionary = {})->Array[Dictionary]:
  return [
-  {"title":"Três rabiolas, um só corpo","text":"Kael: Três rabiolas… Elas foram costuradas juntas!\n\nA Pipa-Dragão tensiona as três linhas. O chão vibra antes do avanço. Rabbito recua: disputar força agora colocaria todos em risco.\n\nKael: Precisamos sair da frente!"},
+  {"title":"Três rabiolas, um só corpo","text":"Kael: Três rabiolas… Elas foram costuradas juntas!\n\nA Pipa-Dragão tensiona as três linhas. O chão vibra antes do avanço. %s recua um passo. As três linhas rangem ao mesmo tempo.\n\nKael: Precisamos sair da frente!" % preload("res://scripts/campaign/opening.gd").partner_name(player)},
   {"title":"Retalho entra na frente","text":"Retalho salta entre Kael e a Pipa-Dragão. As linhas se chocam; o impulso a arremessa para trás. Ela tenta se erguer, mas suas patas cedem.\n\nKael: Retalho! Você veio me proteger…\n\nA criatura prepara outro avanço. Kael se coloca ao lado de Retalho, procurando uma saída."},
   {"title":"Desatar, não cortar","text":"Tyler: Não dispute as três linhas! Elas não pertencem ao mesmo corpo.\n\nTyler se aproxima pelo lado e afrouxa um nó. Depois, o segundo. Duas luzes se desprendem das rabiolas e ganham o ar.\n\nA Pipa-Dragão encolhe. Continua exausta e assustada, mas já não carrega a pressão das três almas.\n\nTyler: Agora podemos encerrar o confronto sem cortar a rabiola."}
  ]

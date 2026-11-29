@@ -143,7 +143,7 @@ static func after_practice(front:Control)->void:
 		return
 	if not valid(front,generation):return
 	room.face_actor(room.mother_point)
-	if not await talk(front,"Sr. Assis: Belo voo, Kael! Você e o Rabbito venceram seu primeiro duelo.\n\nSr. Assis: Tenho duas coisas para você levar nessa jornada.","Avançar"):return
+	if not await talk(front,"Sr. Assis: Belo voo, Kael! Você e %s venceram seu primeiro duelo.\n\nSr. Assis: Tenho duas coisas para você levar nessa jornada." % front._first_partner_name(),"Avançar"):return
 	if not valid(front,generation):return
 	await present_documents(front)
 

@@ -71,11 +71,18 @@ func run() -> void:
 	check(seen.size() == 4, "four epilogue pages, shown once (got %d)" % seen.size())
 	check(view.session.snapshot().checkpoint.scene == "quintal", "epilogue keeps the player in the city")
 	var branch: Dictionary = QA.build("final").player
+	branch.partners[0].origin = preload("res://scripts/campaign/opening.gd").BIRTH
+	branch.partners[0].personalName = "Brisa"
+	check(str(FrontEnd.epilogue_pages(branch)[2][1]).contains("com Brisa"), "epilogue remembers the name chosen at birth")
 	branch.flags.retalhoParceiraHeleana = true
 	check(str(FrontEnd.epilogue_pages(branch)[2][1]).contains("A Retalho e eu"), "Heleana researches with Retalho when she took her back")
 	branch.flags.erase("retalhoParceiraHeleana")
 	branch.flags.heleanaLacoKael = true
 	check(str(FrontEnd.epilogue_pages(branch)[2][1]).contains("Você e a Retalho"), "Retalho comes with Kael when she chose him")
 	check(view.session.resume_slot("slot-1").status == "ok" and view.session.snapshot().player.flags.get("campeaoKronasta", false), "title survives reloading")
+	var story = preload("res://scripts/campaign/kronasta_story.gd")
+	var champion: Dictionary = view.session.snapshot().player
+	check(story.current_beat(champion).is_empty() and story.act(champion) == 6, "completed campaign stays in its final act after reload")
+	check(story.objective(champion).contains("conquistou o regional"), "postgame points to open requests after the title")
 	print("ENDING CREDITS: %d checks; %d failures" % [checks, failures])
 	quit(1 if failures else 0)

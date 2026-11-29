@@ -1,4 +1,7 @@
 extends SceneTree
+const Bosque=preload("res://scripts/campaign/bosque_campaign.gd")
+const Morro=preload("res://scripts/campaign/morro_rules.gd")
+const Story=preload("res://scripts/campaign/kronasta_story.gd")
 var failures: Array[String] = []
 var checks := 0
 
@@ -10,6 +13,13 @@ func _initialize() -> void:
 	call_deferred("run")
 
 func run() -> void:
+	var player := {"partners":[{"id":"r","modelId":"rabbito"}],"journey":{"phase":"complete","lesson":5},"morro":Morro.defaults(),"flags":{"ninaAccepted":true}}
+	player.morro.stars["morro-5"]=3
+	check(Story.current_beat(player).get("id")=="bosque", "fixture reaches mandatory Bosque route")
+	var objective := Bosque.objective(player,"kronasta-bosque-a")
+	check("Desvio do Riacho" in objective and "Clareira do Marco" in objective, "mandatory objective points to the next area and the destination")
+	player.flags.bosqueClareiraDescoberta=true
+	check(Bosque.objective(player,"kronasta-bosque-a")!=objective, "campaign hint ends when the clearing is discovered")
 	var view: Node2D = load("res://scripts/overworld/view.gd").new()
 	view.area_id = "kronasta-bosque-b"
 	view.art_preview = false

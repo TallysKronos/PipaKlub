@@ -1,0 +1,4880 @@
+[
+  {
+    "familia": "Rai / Saber",
+    "formas": [
+      {
+        "id": "rai",
+        "nome": "Rai",
+        "estagio": "Criança",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/rai.png"
+      },
+      {
+        "id": "raiatar",
+        "nome": "Raiatar",
+        "estagio": "Adulto",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/raiatar.png"
+      },
+      {
+        "id": "raibroto",
+        "nome": "Raibroto",
+        "estagio": "Bebê",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/raibroto.png"
+      },
+      {
+        "id": "raigume",
+        "nome": "Raigume",
+        "estagio": "Jovem",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/raigume.png"
+      },
+      {
+        "id": "raisoberano",
+        "nome": "Raisoberano",
+        "estagio": "Adulto",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/raisoberano.png"
+      },
+      {
+        "id": "raivela",
+        "nome": "Raivela",
+        "estagio": "Jovem",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/raivela.png"
+      },
+      {
+        "id": "rai-sombra-de-asa",
+        "nome": "Rai Sombra de Asa",
+        "estagio": "Criança",
+        "arte_nova": true,
+        "imagem": "documentation/creatures/atlas-evolutivo-v1/concepts/rai-sombra-de-asa.png"
+      },
+      {
+        "id": "raipendulo",
+        "nome": "Raipêndulo",
+        "estagio": "Jovem",
+        "arte_nova": true,
+        "imagem": "documentation/creatures/atlas-evolutivo-v1/concepts/raipendulo.png"
+      },
+      {
+        "id": "raiquadrante",
+        "nome": "Raiquadrante",
+        "estagio": "Adulto",
+        "arte_nova": true,
+        "imagem": "documentation/creatures/atlas-evolutivo-v1/concepts/raiquadrante.png"
+      }
+    ],
+    "ligacoes_ilustradas": [
+      {
+        "origem": "raibroto",
+        "destino": "rai",
+        "proposta": false
+      },
+      {
+        "origem": "rai",
+        "destino": "raigume",
+        "proposta": false
+      },
+      {
+        "origem": "raigume",
+        "destino": "raisoberano",
+        "proposta": false
+      },
+      {
+        "origem": "rai",
+        "destino": "raivela",
+        "proposta": false
+      },
+      {
+        "origem": "raivela",
+        "destino": "raiatar",
+        "proposta": false
+      },
+      {
+        "origem": "raibroto",
+        "destino": "rai-sombra-de-asa",
+        "proposta": true
+      },
+      {
+        "origem": "rai-sombra-de-asa",
+        "destino": "raivela",
+        "proposta": true
+      },
+      {
+        "origem": "rai-sombra-de-asa",
+        "destino": "raipendulo",
+        "proposta": true
+      },
+      {
+        "origem": "raipendulo",
+        "destino": "raiatar",
+        "proposta": true
+      },
+      {
+        "origem": "raipendulo",
+        "destino": "raiquadrante",
+        "proposta": true
+      }
+    ]
+  },
+  {
+    "familia": "Rabbito",
+    "formas": [
+      {
+        "id": "rabbito",
+        "nome": "Rabbito",
+        "estagio": "Criança",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/rabbito.png"
+      },
+      {
+        "id": "arauto-da-tempestade",
+        "nome": "Arauto da Tempestade",
+        "estagio": "Adulto",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/arauto-da-tempestade.png"
+      },
+      {
+        "id": "mestre-dos-fios",
+        "nome": "Mestre dos Fios",
+        "estagio": "Jovem",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/mestre-dos-fios.png"
+      },
+      {
+        "id": "rabbito-conde-da-ultima-hora",
+        "nome": "Conde da Última Hora",
+        "estagio": "Adulto",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/rabbito-conde-da-ultima-hora.png"
+      },
+      {
+        "id": "rabbito-velocista-relampago",
+        "nome": "Velocista Relâmpago",
+        "estagio": "Adulto",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/rabbito-velocista-relampago.png"
+      },
+      {
+        "id": "rastro-dos-ventos",
+        "nome": "Rastro dos Ventos",
+        "estagio": "Jovem",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/rastro-dos-ventos.png"
+      },
+      {
+        "id": "tecelao-da-aurora",
+        "nome": "Tecelão da Aurora",
+        "estagio": "Adulto",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/tecelao-da-aurora.png"
+      },
+      {
+        "id": "rabino",
+        "nome": "Rabinó",
+        "estagio": "Bebê",
+        "arte_nova": true,
+        "imagem": "documentation/creatures/atlas-evolutivo-v1/concepts/rabino.png"
+      },
+      {
+        "id": "rabifirme",
+        "nome": "Rabifirme",
+        "estagio": "Criança",
+        "arte_nova": true,
+        "imagem": "documentation/creatures/atlas-evolutivo-v1/concepts/rabifirme.png"
+      },
+      {
+        "id": "rabiguarda",
+        "nome": "Rabiguarda",
+        "estagio": "Jovem",
+        "arte_nova": true,
+        "imagem": "documentation/creatures/atlas-evolutivo-v1/concepts/rabiguarda.png"
+      }
+    ],
+    "ligacoes_ilustradas": [
+      {
+        "origem": "rabbito",
+        "destino": "rastro-dos-ventos",
+        "proposta": false
+      },
+      {
+        "origem": "rastro-dos-ventos",
+        "destino": "arauto-da-tempestade",
+        "proposta": false
+      },
+      {
+        "origem": "rabbito",
+        "destino": "mestre-dos-fios",
+        "proposta": false
+      },
+      {
+        "origem": "mestre-dos-fios",
+        "destino": "tecelao-da-aurora",
+        "proposta": false
+      },
+      {
+        "origem": "rastro-dos-ventos",
+        "destino": "rabbito-velocista-relampago",
+        "proposta": false
+      },
+      {
+        "origem": "rastro-dos-ventos",
+        "destino": "tecelao-da-aurora",
+        "proposta": false
+      },
+      {
+        "origem": "rastro-dos-ventos",
+        "destino": "rabbito-conde-da-ultima-hora",
+        "proposta": false
+      },
+      {
+        "origem": "rabino",
+        "destino": "rabbito",
+        "proposta": true
+      },
+      {
+        "origem": "rabino",
+        "destino": "rabifirme",
+        "proposta": true
+      },
+      {
+        "origem": "rabifirme",
+        "destino": "rabiguarda",
+        "proposta": true
+      },
+      {
+        "origem": "rabifirme",
+        "destino": "mestre-dos-fios",
+        "proposta": true
+      },
+      {
+        "origem": "rabiguarda",
+        "destino": "rabbito-conde-da-ultima-hora",
+        "proposta": true
+      }
+    ]
+  },
+  {
+    "familia": "Azulão",
+    "formas": [
+      {
+        "id": "azulao",
+        "nome": "Azulão",
+        "estagio": "Criança",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/azulao.png"
+      },
+      {
+        "id": "azulaculo",
+        "nome": "Azuláculo",
+        "estagio": "Adulto",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/azulaculo.png"
+      },
+      {
+        "id": "azulfazo",
+        "nome": "Azulfazo",
+        "estagio": "Jovem",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/azulfazo.png"
+      },
+      {
+        "id": "azuligero",
+        "nome": "Azulígero",
+        "estagio": "Adulto",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/azuligero.png"
+      },
+      {
+        "id": "azulim",
+        "nome": "Azulim",
+        "estagio": "Bebê",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/azulim.png"
+      },
+      {
+        "id": "azulineo",
+        "nome": "Azulíneo",
+        "estagio": "Jovem",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/azulineo.png"
+      },
+      {
+        "id": "azultor",
+        "nome": "Azultor",
+        "estagio": "Adulto",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/azultor.png"
+      },
+      {
+        "id": "azulume",
+        "nome": "Azulume",
+        "estagio": "Jovem",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/azulume.png"
+      },
+      {
+        "id": "azulquilha",
+        "nome": "Azulquilha",
+        "estagio": "Criança",
+        "arte_nova": true,
+        "imagem": "documentation/creatures/atlas-evolutivo-v1/concepts/azulquilha.png"
+      }
+    ],
+    "ligacoes_ilustradas": [
+      {
+        "origem": "azulim",
+        "destino": "azulao",
+        "proposta": false
+      },
+      {
+        "origem": "azulao",
+        "destino": "azulfazo",
+        "proposta": false
+      },
+      {
+        "origem": "azulao",
+        "destino": "azulineo",
+        "proposta": false
+      },
+      {
+        "origem": "azulao",
+        "destino": "azulume",
+        "proposta": false
+      },
+      {
+        "origem": "azulfazo",
+        "destino": "azultor",
+        "proposta": false
+      },
+      {
+        "origem": "azulineo",
+        "destino": "azuligero",
+        "proposta": false
+      },
+      {
+        "origem": "azulume",
+        "destino": "azulaculo",
+        "proposta": false
+      },
+      {
+        "origem": "azulineo",
+        "destino": "azulaculo",
+        "proposta": false
+      },
+      {
+        "origem": "azulfazo",
+        "destino": "azulaculo",
+        "proposta": false
+      },
+      {
+        "origem": "azulume",
+        "destino": "azuligero",
+        "proposta": false
+      },
+      {
+        "origem": "azulfazo",
+        "destino": "azuligero",
+        "proposta": false
+      },
+      {
+        "origem": "azulineo",
+        "destino": "azultor",
+        "proposta": false
+      },
+      {
+        "origem": "azulume",
+        "destino": "azultor",
+        "proposta": false
+      },
+      {
+        "origem": "azulim",
+        "destino": "azulquilha",
+        "proposta": true
+      },
+      {
+        "origem": "azulquilha",
+        "destino": "azulineo",
+        "proposta": true
+      },
+      {
+        "origem": "azulquilha",
+        "destino": "azulume",
+        "proposta": true
+      }
+    ]
+  },
+  {
+    "familia": "Carcará",
+    "formas": [
+      {
+        "id": "basica",
+        "nome": "Carcará",
+        "estagio": "Criança",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/carcara.png"
+      },
+      {
+        "id": "caramastro",
+        "nome": "Caramastro",
+        "estagio": "Adulto",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/caramastro.png"
+      },
+      {
+        "id": "caravento",
+        "nome": "Caravento",
+        "estagio": "Jovem",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/caravento.png"
+      },
+      {
+        "id": "carquim",
+        "nome": "Carquim",
+        "estagio": "Bebê",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/carquim.png"
+      },
+      {
+        "id": "cararente",
+        "nome": "Cararente",
+        "estagio": "Criança",
+        "arte_nova": true,
+        "imagem": "documentation/creatures/atlas-evolutivo-v1/concepts/cararente.png"
+      },
+      {
+        "id": "carafoice",
+        "nome": "Carafoice",
+        "estagio": "Jovem",
+        "arte_nova": true,
+        "imagem": "documentation/creatures/atlas-evolutivo-v1/concepts/carafoice.png"
+      },
+      {
+        "id": "caravigia",
+        "nome": "Caravigia",
+        "estagio": "Jovem",
+        "arte_nova": true,
+        "imagem": "documentation/creatures/atlas-evolutivo-v1/concepts/caravigia.png"
+      },
+      {
+        "id": "caraquilha",
+        "nome": "Caraquilha",
+        "estagio": "Adulto",
+        "arte_nova": true,
+        "imagem": "documentation/creatures/atlas-evolutivo-v1/concepts/caraquilha.png"
+      },
+      {
+        "id": "caratoldo",
+        "nome": "Caratoldo",
+        "estagio": "Adulto",
+        "arte_nova": true,
+        "imagem": "documentation/creatures/atlas-evolutivo-v1/concepts/caratoldo.png"
+      }
+    ],
+    "ligacoes_ilustradas": [
+      {
+        "origem": "carquim",
+        "destino": "basica",
+        "proposta": false
+      },
+      {
+        "origem": "basica",
+        "destino": "caravento",
+        "proposta": false
+      },
+      {
+        "origem": "caravento",
+        "destino": "caramastro",
+        "proposta": false
+      },
+      {
+        "origem": "carquim",
+        "destino": "cararente",
+        "proposta": true
+      },
+      {
+        "origem": "cararente",
+        "destino": "carafoice",
+        "proposta": true
+      },
+      {
+        "origem": "cararente",
+        "destino": "caravigia",
+        "proposta": true
+      },
+      {
+        "origem": "basica",
+        "destino": "carafoice",
+        "proposta": true
+      },
+      {
+        "origem": "carafoice",
+        "destino": "caraquilha",
+        "proposta": true
+      },
+      {
+        "origem": "caravigia",
+        "destino": "caratoldo",
+        "proposta": true
+      }
+    ]
+  },
+  {
+    "familia": "Mata Verde",
+    "formas": [
+      {
+        "id": "mata",
+        "nome": "Mata Verde",
+        "estagio": "Criança",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/mata-verde.png"
+      },
+      {
+        "id": "brotim",
+        "nome": "Brotim",
+        "estagio": "Bebê",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/brotim.png"
+      },
+      {
+        "id": "folhante",
+        "nome": "Folhante",
+        "estagio": "Jovem",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/folhante.png"
+      },
+      {
+        "id": "verdestrama",
+        "nome": "Verdestrama",
+        "estagio": "Adulto",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/verdestrama.png"
+      },
+      {
+        "id": "pegabroto",
+        "nome": "Pegabroto",
+        "estagio": "Criança",
+        "arte_nova": true,
+        "imagem": "documentation/creatures/atlas-evolutivo-v1/concepts/pegabroto.png"
+      },
+      {
+        "id": "nervalume",
+        "nome": "Nervalume",
+        "estagio": "Jovem",
+        "arte_nova": true,
+        "imagem": "documentation/creatures/atlas-evolutivo-v1/concepts/nervalume.png"
+      },
+      {
+        "id": "umbrofolha",
+        "nome": "Umbrofolha",
+        "estagio": "Jovem",
+        "arte_nova": true,
+        "imagem": "documentation/creatures/atlas-evolutivo-v1/concepts/umbrofolha.png"
+      },
+      {
+        "id": "copabrigo",
+        "nome": "Copabrigo",
+        "estagio": "Adulto",
+        "arte_nova": true,
+        "imagem": "documentation/creatures/atlas-evolutivo-v1/concepts/copabrigo.png"
+      }
+    ],
+    "ligacoes_ilustradas": [
+      {
+        "origem": "brotim",
+        "destino": "mata",
+        "proposta": false
+      },
+      {
+        "origem": "mata",
+        "destino": "folhante",
+        "proposta": false
+      },
+      {
+        "origem": "folhante",
+        "destino": "verdestrama",
+        "proposta": false
+      },
+      {
+        "origem": "brotim",
+        "destino": "pegabroto",
+        "proposta": true
+      },
+      {
+        "origem": "pegabroto",
+        "destino": "nervalume",
+        "proposta": true
+      },
+      {
+        "origem": "pegabroto",
+        "destino": "umbrofolha",
+        "proposta": true
+      },
+      {
+        "origem": "mata",
+        "destino": "nervalume",
+        "proposta": true
+      },
+      {
+        "origem": "nervalume",
+        "destino": "verdestrama",
+        "proposta": true
+      },
+      {
+        "origem": "umbrofolha",
+        "destino": "copabrigo",
+        "proposta": true
+      }
+    ]
+  },
+  {
+    "familia": "Raio de Sol",
+    "formas": [
+      {
+        "id": "raio",
+        "nome": "Raio de Sol",
+        "estagio": "Criança",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/raio-de-sol-crianca.png"
+      },
+      {
+        "id": "solguarda",
+        "nome": "Solguarda",
+        "estagio": "Adulto",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/solguarda.png"
+      },
+      {
+        "id": "solim",
+        "nome": "Solim",
+        "estagio": "Bebê",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/solim.png"
+      },
+      {
+        "id": "soldebrisa",
+        "nome": "Soldebrisa",
+        "estagio": "Criança",
+        "arte_nova": true,
+        "imagem": "documentation/creatures/atlas-evolutivo-v1/concepts/soldebrisa.png"
+      },
+      {
+        "id": "solmeia",
+        "nome": "Solmeia",
+        "estagio": "Jovem",
+        "arte_nova": true,
+        "imagem": "documentation/creatures/atlas-evolutivo-v1/concepts/solmeia.png"
+      },
+      {
+        "id": "solreflexo",
+        "nome": "Solreflexo",
+        "estagio": "Jovem",
+        "arte_nova": true,
+        "imagem": "documentation/creatures/atlas-evolutivo-v1/concepts/solreflexo.png"
+      },
+      {
+        "id": "solbaixo",
+        "nome": "Solbaixo",
+        "estagio": "Jovem",
+        "arte_nova": true,
+        "imagem": "documentation/creatures/atlas-evolutivo-v1/concepts/solbaixo.png"
+      },
+      {
+        "id": "solescolta",
+        "nome": "Solescolta",
+        "estagio": "Adulto",
+        "arte_nova": true,
+        "imagem": "documentation/creatures/atlas-evolutivo-v1/concepts/solescolta.png"
+      }
+    ],
+    "ligacoes_ilustradas": [
+      {
+        "origem": "solim",
+        "destino": "raio",
+        "proposta": false
+      },
+      {
+        "origem": "solim",
+        "destino": "soldebrisa",
+        "proposta": true
+      },
+      {
+        "origem": "soldebrisa",
+        "destino": "solreflexo",
+        "proposta": true
+      },
+      {
+        "origem": "soldebrisa",
+        "destino": "solbaixo",
+        "proposta": true
+      },
+      {
+        "origem": "raio",
+        "destino": "solmeia",
+        "proposta": true
+      },
+      {
+        "origem": "solmeia",
+        "destino": "solguarda",
+        "proposta": true
+      },
+      {
+        "origem": "raio",
+        "destino": "solreflexo",
+        "proposta": true
+      },
+      {
+        "origem": "solreflexo",
+        "destino": "solguarda",
+        "proposta": true
+      },
+      {
+        "origem": "solbaixo",
+        "destino": "solescolta",
+        "proposta": true
+      }
+    ]
+  },
+  {
+    "familia": "Capivara aquática / Capiboia",
+    "formas": [
+      {
+        "id": "capiboia-condutor",
+        "nome": "C — Condutor de canais",
+        "estagio": "Jovem",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/capiboia-condutor.png"
+      },
+      {
+        "id": "capiboia-contensor",
+        "nome": "B — Contensor de correnteza",
+        "estagio": "Jovem",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/capiboia-contensor.png"
+      },
+      {
+        "id": "capiboia-porto",
+        "nome": "Adulto de B — Porto vivo",
+        "estagio": "Adulto",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/capiboia-porto.png"
+      },
+      {
+        "id": "capiboia-tececorrente",
+        "nome": "Adulto de C — Mestre da vazante",
+        "estagio": "Adulto",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/capiboia-tececorrente.png"
+      },
+      {
+        "id": "capivara-boia",
+        "nome": "Capiboia",
+        "estagio": "Criança",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/capivara-boia.png"
+      },
+      {
+        "id": "gotim",
+        "nome": "Gotim",
+        "estagio": "Bebê",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/gotim.png"
+      },
+      {
+        "id": "marevia",
+        "nome": "Marévia",
+        "estagio": "Adulto",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/marevia.png"
+      },
+      {
+        "id": "remansa",
+        "nome": "Remansa",
+        "estagio": "Jovem",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/remansa.png"
+      },
+      {
+        "id": "dobramare",
+        "nome": "Dobramaré",
+        "estagio": "Criança",
+        "arte_nova": true,
+        "imagem": "documentation/creatures/atlas-evolutivo-v1/concepts/dobramare.png"
+      }
+    ],
+    "ligacoes_ilustradas": [
+      {
+        "origem": "gotim",
+        "destino": "capivara-boia",
+        "proposta": false
+      },
+      {
+        "origem": "capivara-boia",
+        "destino": "remansa",
+        "proposta": false
+      },
+      {
+        "origem": "remansa",
+        "destino": "marevia",
+        "proposta": false
+      },
+      {
+        "origem": "capiboia-contensor",
+        "destino": "capiboia-porto",
+        "proposta": false
+      },
+      {
+        "origem": "capiboia-condutor",
+        "destino": "capiboia-tececorrente",
+        "proposta": false
+      },
+      {
+        "origem": "capivara-boia",
+        "destino": "capiboia-contensor",
+        "proposta": false
+      },
+      {
+        "origem": "capivara-boia",
+        "destino": "capiboia-condutor",
+        "proposta": false
+      },
+      {
+        "origem": "capiboia-contensor",
+        "destino": "marevia",
+        "proposta": false
+      },
+      {
+        "origem": "capiboia-condutor",
+        "destino": "marevia",
+        "proposta": false
+      },
+      {
+        "origem": "remansa",
+        "destino": "capiboia-porto",
+        "proposta": false
+      },
+      {
+        "origem": "capiboia-condutor",
+        "destino": "capiboia-porto",
+        "proposta": false
+      },
+      {
+        "origem": "remansa",
+        "destino": "capiboia-tececorrente",
+        "proposta": false
+      },
+      {
+        "origem": "capiboia-contensor",
+        "destino": "capiboia-tececorrente",
+        "proposta": false
+      },
+      {
+        "origem": "gotim",
+        "destino": "dobramare",
+        "proposta": true
+      },
+      {
+        "origem": "dobramare",
+        "destino": "capiboia-condutor",
+        "proposta": true
+      },
+      {
+        "origem": "dobramare",
+        "destino": "capiboia-contensor",
+        "proposta": true
+      }
+    ]
+  },
+  {
+    "familia": "Adulto — Lince de Cerco",
+    "formas": [
+      {
+        "id": "lince-de-cerco",
+        "nome": "Adulto — Lince de Cerco",
+        "estagio": "Adulto",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/lince-de-cerco.png"
+      },
+      {
+        "id": "lince-de-cerco-baby",
+        "nome": "Adulto — Lince de Cerco · Bebê",
+        "estagio": "Bebê",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/lince-de-cerco-baby.png"
+      },
+      {
+        "id": "lince-de-cerco-child",
+        "nome": "Adulto — Lince de Cerco · Criança",
+        "estagio": "Criança",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/lince-de-cerco-child.png"
+      },
+      {
+        "id": "lince-de-cerco-young",
+        "nome": "Adulto — Lince de Cerco · Jovem",
+        "estagio": "Jovem",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/lince-de-cerco-young.png"
+      }
+    ],
+    "ligacoes_ilustradas": [
+      {
+        "origem": "lince-de-cerco-baby",
+        "destino": "lince-de-cerco-child",
+        "proposta": false
+      },
+      {
+        "origem": "lince-de-cerco-child",
+        "destino": "lince-de-cerco-young",
+        "proposta": false
+      },
+      {
+        "origem": "lince-de-cerco-young",
+        "destino": "lince-de-cerco",
+        "proposta": false
+      }
+    ]
+  },
+  {
+    "familia": "Algodauro",
+    "formas": [
+      {
+        "id": "algodauro",
+        "nome": "Algodauro",
+        "estagio": "Criança",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/algodauro.png"
+      },
+      {
+        "id": "algodauro-estrato",
+        "nome": "Algodauro Estrato",
+        "estagio": "Adulto",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/algodauro-estrato.png"
+      },
+      {
+        "id": "fiapim",
+        "nome": "Fiapim",
+        "estagio": "Bebê",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/fiapim.png"
+      },
+      {
+        "id": "nuviforte",
+        "nome": "Nuviforte",
+        "estagio": "Jovem",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/nuviforte.png"
+      }
+    ],
+    "ligacoes_ilustradas": [
+      {
+        "origem": "fiapim",
+        "destino": "algodauro",
+        "proposta": false
+      },
+      {
+        "origem": "algodauro",
+        "destino": "nuviforte",
+        "proposta": false
+      },
+      {
+        "origem": "nuviforte",
+        "destino": "algodauro-estrato",
+        "proposta": false
+      }
+    ]
+  },
+  {
+    "familia": "Alvorraia",
+    "formas": [
+      {
+        "id": "alvorvela",
+        "nome": "Alvorvela",
+        "estagio": "Jovem",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/alvorvela.png"
+      },
+      {
+        "id": "alvorraia",
+        "nome": "Alvorraia",
+        "estagio": "Adulto",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/alvorraia.png"
+      },
+      {
+        "id": "marivela-alvorraia",
+        "nome": "Marivela",
+        "estagio": "Criança",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/alvorraia--raivela.png"
+      },
+      {
+        "id": "marulhim",
+        "nome": "Marulhim",
+        "estagio": "Bebê",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/marulhim.png"
+      }
+    ],
+    "ligacoes_ilustradas": [
+      {
+        "origem": "marulhim",
+        "destino": "marivela-alvorraia",
+        "proposta": false
+      },
+      {
+        "origem": "marivela-alvorraia",
+        "destino": "alvorvela",
+        "proposta": false
+      },
+      {
+        "origem": "alvorvela",
+        "destino": "alvorraia",
+        "proposta": false
+      }
+    ]
+  },
+  {
+    "familia": "Anaconda do retrato",
+    "formas": [
+      {
+        "id": "anaconda-baby",
+        "nome": "Anaconda do retrato · Bebê",
+        "estagio": "Bebê",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/anaconda-baby.png"
+      },
+      {
+        "id": "anaconda-cavaleiro",
+        "nome": "Cavaleiro do retrato",
+        "estagio": "Adulto",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/anaconda-cavaleiro.png"
+      },
+      {
+        "id": "anaconda-child",
+        "nome": "Anaconda do retrato · Criança",
+        "estagio": "Criança",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/anaconda-child.png"
+      },
+      {
+        "id": "anaconda-young",
+        "nome": "Anaconda do retrato · Jovem",
+        "estagio": "Jovem",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/anaconda-young.png"
+      }
+    ],
+    "ligacoes_ilustradas": [
+      {
+        "origem": "anaconda-baby",
+        "destino": "anaconda-child",
+        "proposta": false
+      },
+      {
+        "origem": "anaconda-child",
+        "destino": "anaconda-young",
+        "proposta": false
+      },
+      {
+        "origem": "anaconda-young",
+        "destino": "anaconda-cavaleiro",
+        "proposta": false
+      }
+    ]
+  },
+  {
+    "familia": "Aurorastro",
+    "formas": [
+      {
+        "id": "aurorastro-guardia-das-rotas-da-aurora",
+        "nome": "Aurorastro (Guardiã das Rotas da Aurora)",
+        "estagio": "Adulto",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/aurorastro-guardia-das-rotas-da-aurora.png"
+      },
+      {
+        "id": "aurorastro-jovem",
+        "nome": "Aurorastro (jovem)",
+        "estagio": "Jovem",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/aurorastro-jovem.png"
+      }
+    ],
+    "ligacoes_ilustradas": [
+      {
+        "origem": "aurorastro-jovem",
+        "destino": "aurorastro-guardia-das-rotas-da-aurora",
+        "proposta": false
+      }
+    ]
+  },
+  {
+    "familia": "Avelince",
+    "formas": [
+      {
+        "id": "avelince",
+        "nome": "Avelince",
+        "estagio": "Adulto",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/avelince.png"
+      },
+      {
+        "id": "avelince-baby",
+        "nome": "Avelince — Bebê",
+        "estagio": "Bebê",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/avelince-baby.png"
+      },
+      {
+        "id": "avelince-child",
+        "nome": "Avelince — Criança",
+        "estagio": "Criança",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/avelince-child.png"
+      },
+      {
+        "id": "avelince-young",
+        "nome": "Avelince — Jovem",
+        "estagio": "Jovem",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/avelince-young.png"
+      }
+    ],
+    "ligacoes_ilustradas": [
+      {
+        "origem": "avelince-baby",
+        "destino": "avelince-child",
+        "proposta": false
+      },
+      {
+        "origem": "avelince-child",
+        "destino": "avelince-young",
+        "proposta": false
+      },
+      {
+        "origem": "avelince-young",
+        "destino": "avelince",
+        "proposta": false
+      }
+    ]
+  },
+  {
+    "familia": "Boto-cor-de-rosa / Botolume",
+    "formas": [
+      {
+        "id": "boialuz",
+        "nome": "Boialuz",
+        "estagio": "Bebê",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/boialuz.png"
+      },
+      {
+        "id": "botolume",
+        "nome": "Botolume",
+        "estagio": "Criança",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/botolume.png"
+      },
+      {
+        "id": "dobramare",
+        "nome": "Dobramaré",
+        "estagio": "Jovem",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/dobramare.png"
+      },
+      {
+        "id": "festarrio",
+        "nome": "Festarrio",
+        "estagio": "Adulto",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/festarrio.png"
+      },
+      {
+        "id": "vazanterio",
+        "nome": "Vazantério",
+        "estagio": "Adulto",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/vazanterio.png"
+      }
+    ],
+    "ligacoes_ilustradas": [
+      {
+        "origem": "boialuz",
+        "destino": "botolume",
+        "proposta": false
+      },
+      {
+        "origem": "botolume",
+        "destino": "dobramare",
+        "proposta": false
+      },
+      {
+        "origem": "dobramare",
+        "destino": "festarrio",
+        "proposta": false
+      },
+      {
+        "origem": "dobramare",
+        "destino": "vazanterio",
+        "proposta": false
+      }
+    ]
+  },
+  {
+    "familia": "Brancofaro",
+    "formas": [
+      {
+        "id": "brancofaro-jovem",
+        "nome": "Brancofaro (jovem)",
+        "estagio": "Jovem",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/brancofaro-jovem.png"
+      },
+      {
+        "id": "brancofaro",
+        "nome": "Brancofaro",
+        "estagio": "Adulto",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/brancofaro.png"
+      }
+    ],
+    "ligacoes_ilustradas": [
+      {
+        "origem": "brancofaro-jovem",
+        "destino": "brancofaro",
+        "proposta": false
+      }
+    ]
+  },
+  {
+    "familia": "Cacau e preguiça — dois ramos",
+    "formas": [
+      {
+        "id": "cacau-baby",
+        "nome": "Bebê (nome pendente)",
+        "estagio": "Bebê",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/cacau-baby.png"
+      },
+      {
+        "id": "cacau-child",
+        "nome": "Criança (nome pendente)",
+        "estagio": "Criança",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/cacau-child.png"
+      },
+      {
+        "id": "cacaulento",
+        "nome": "Jovem (nome pendente)",
+        "estagio": "Jovem",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/cacaulento.png"
+      },
+      {
+        "id": "cacaurama",
+        "nome": "Adulto (nome pendente)",
+        "estagio": "Adulto",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/cacaurama.png"
+      },
+      {
+        "id": "preguicau-adult",
+        "nome": "Adulto (nome pendente)",
+        "estagio": "Adulto",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/preguicau-adult.png"
+      },
+      {
+        "id": "preguicau-child",
+        "nome": "Criança (nome pendente)",
+        "estagio": "Criança",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/preguicau-child.png"
+      },
+      {
+        "id": "preguicau-young",
+        "nome": "Jovem (nome pendente)",
+        "estagio": "Jovem",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/preguicau-young.png"
+      }
+    ],
+    "ligacoes_ilustradas": [
+      {
+        "origem": "cacau-baby",
+        "destino": "cacau-child",
+        "proposta": false
+      },
+      {
+        "origem": "cacau-child",
+        "destino": "cacaulento",
+        "proposta": false
+      },
+      {
+        "origem": "cacaulento",
+        "destino": "cacaurama",
+        "proposta": false
+      },
+      {
+        "origem": "cacau-baby",
+        "destino": "preguicau-child",
+        "proposta": false
+      },
+      {
+        "origem": "preguicau-child",
+        "destino": "preguicau-young",
+        "proposta": false
+      },
+      {
+        "origem": "preguicau-young",
+        "destino": "preguicau-adult",
+        "proposta": false
+      }
+    ]
+  },
+  {
+    "familia": "Canticripta",
+    "formas": [
+      {
+        "id": "canticripta",
+        "nome": "Canticripta",
+        "estagio": "Adulto",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/canticripta.png"
+      },
+      {
+        "id": "cantilha",
+        "nome": "Cantilha",
+        "estagio": "Criança",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/cantilha.png"
+      },
+      {
+        "id": "cantim",
+        "nome": "Cantim",
+        "estagio": "Bebê",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/cantim.png"
+      },
+      {
+        "id": "cantivara",
+        "nome": "Cantivara",
+        "estagio": "Jovem",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/cantivara.png"
+      }
+    ],
+    "ligacoes_ilustradas": [
+      {
+        "origem": "cantim",
+        "destino": "cantilha",
+        "proposta": false
+      },
+      {
+        "origem": "cantilha",
+        "destino": "cantivara",
+        "proposta": false
+      },
+      {
+        "origem": "cantivara",
+        "destino": "canticripta",
+        "proposta": false
+      }
+    ]
+  },
+  {
+    "familia": "Caracol + pneu",
+    "formas": [
+      {
+        "id": "caracol-pneu-baby",
+        "nome": "Caracol + pneu · Bebê",
+        "estagio": "Bebê",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/caracol-pneu-baby.png"
+      },
+      {
+        "id": "caracol-pneu-child",
+        "nome": "Caracol + pneu · Criança",
+        "estagio": "Criança",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/caracol-pneu-child.png"
+      },
+      {
+        "id": "caracol-pneu-young",
+        "nome": "Caracol + pneu · Jovem",
+        "estagio": "Jovem",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/caracol-pneu-young.png"
+      },
+      {
+        "id": "espirrodante",
+        "nome": "Adulto — Espirrodante (nome proposto)",
+        "estagio": "Adulto",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/espirrodante.png"
+      }
+    ],
+    "ligacoes_ilustradas": [
+      {
+        "origem": "caracol-pneu-baby",
+        "destino": "caracol-pneu-child",
+        "proposta": false
+      },
+      {
+        "origem": "caracol-pneu-child",
+        "destino": "caracol-pneu-young",
+        "proposta": false
+      },
+      {
+        "origem": "caracol-pneu-young",
+        "destino": "espirrodante",
+        "proposta": false
+      }
+    ]
+  },
+  {
+    "familia": "Caramastro",
+    "formas": [
+      {
+        "id": "caldaco",
+        "nome": "Caldaço",
+        "estagio": "Bebê",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/caldaco.png"
+      },
+      {
+        "id": "caramastro-bisao",
+        "nome": "Caramastro",
+        "estagio": "Criança",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/caramastro--caramastro.png"
+      },
+      {
+        "id": "caramastro-regente",
+        "nome": "Caramastro Regente",
+        "estagio": "Adulto",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/caramastro-regente.png"
+      },
+      {
+        "id": "saltavela",
+        "nome": "Saltavela",
+        "estagio": "Jovem",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/saltavela.png"
+      }
+    ],
+    "ligacoes_ilustradas": [
+      {
+        "origem": "caldaco",
+        "destino": "caramastro-bisao",
+        "proposta": false
+      },
+      {
+        "origem": "caramastro-bisao",
+        "destino": "saltavela",
+        "proposta": false
+      },
+      {
+        "origem": "saltavela",
+        "destino": "caramastro-regente",
+        "proposta": false
+      }
+    ]
+  },
+  {
+    "familia": "Caramelo / Caramund",
+    "formas": [
+      {
+        "id": "caramund",
+        "nome": "Caramund (nome proposto)",
+        "estagio": "Adulto",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/caramund.png"
+      },
+      {
+        "id": "caramund-baby",
+        "nome": "Bebê (nome pendente)",
+        "estagio": "Bebê",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/caramund-baby.png"
+      },
+      {
+        "id": "caramund-child",
+        "nome": "Criança (nome pendente)",
+        "estagio": "Criança",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/caramund-child.png"
+      },
+      {
+        "id": "caramund-young",
+        "nome": "Jovem (nome pendente)",
+        "estagio": "Jovem",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/caramund-young.png"
+      }
+    ],
+    "ligacoes_ilustradas": [
+      {
+        "origem": "caramund-baby",
+        "destino": "caramund-child",
+        "proposta": false
+      },
+      {
+        "origem": "caramund-child",
+        "destino": "caramund-young",
+        "proposta": false
+      },
+      {
+        "origem": "caramund-young",
+        "destino": "caramund",
+        "proposta": false
+      }
+    ]
+  },
+  {
+    "familia": "Cascoronte",
+    "formas": [
+      {
+        "id": "cascoronte",
+        "nome": "Cascoronte",
+        "estagio": "Adulto",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/cascoronte.png"
+      },
+      {
+        "id": "cascoronte-baby",
+        "nome": "Cascoronte — Bebê",
+        "estagio": "Bebê",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/cascoronte-baby.png"
+      },
+      {
+        "id": "cascoronte-child",
+        "nome": "Cascoronte — Criança",
+        "estagio": "Criança",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/cascoronte-child.png"
+      },
+      {
+        "id": "cascoronte-young",
+        "nome": "Cascoronte — Jovem",
+        "estagio": "Jovem",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/cascoronte-young.png"
+      }
+    ],
+    "ligacoes_ilustradas": [
+      {
+        "origem": "cascoronte-baby",
+        "destino": "cascoronte-child",
+        "proposta": false
+      },
+      {
+        "origem": "cascoronte-child",
+        "destino": "cascoronte-young",
+        "proposta": false
+      },
+      {
+        "origem": "cascoronte-young",
+        "destino": "cascoronte",
+        "proposta": false
+      }
+    ]
+  },
+  {
+    "familia": "Cavalo-marinho + abóbora",
+    "formas": [
+      {
+        "id": "hipomoranga",
+        "nome": "Hipomoranga",
+        "estagio": "Jovem",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/hipomoranga.png"
+      },
+      {
+        "id": "cavalume",
+        "nome": "Cavalume",
+        "estagio": "Criança",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/cavalume.png"
+      },
+      {
+        "id": "hipolanterna",
+        "nome": "Hipolanterna",
+        "estagio": "Adulto",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/hipolanterna.png"
+      },
+      {
+        "id": "pevidim",
+        "nome": "Pevidim",
+        "estagio": "Bebê",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/pevidim.png"
+      }
+    ],
+    "ligacoes_ilustradas": [
+      {
+        "origem": "pevidim",
+        "destino": "cavalume",
+        "proposta": false
+      },
+      {
+        "origem": "cavalume",
+        "destino": "hipomoranga",
+        "proposta": false
+      },
+      {
+        "origem": "hipomoranga",
+        "destino": "hipolanterna",
+        "proposta": false
+      }
+    ]
+  },
+  {
+    "familia": "Cernebravio",
+    "formas": [
+      {
+        "id": "bolotim",
+        "nome": "Bolotim",
+        "estagio": "Bebê",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/bolotim.png"
+      },
+      {
+        "id": "brotozaino",
+        "nome": "Brotozaino",
+        "estagio": "Criança",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/brotozaino.png"
+      },
+      {
+        "id": "raiztrope",
+        "nome": "Raiztrope",
+        "estagio": "Jovem",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/raiztrope.png"
+      },
+      {
+        "id": "cernebravio",
+        "nome": "Cernebravio",
+        "estagio": "Adulto",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/cernebravio.png"
+      }
+    ],
+    "ligacoes_ilustradas": [
+      {
+        "origem": "bolotim",
+        "destino": "brotozaino",
+        "proposta": false
+      },
+      {
+        "origem": "brotozaino",
+        "destino": "raiztrope",
+        "proposta": false
+      },
+      {
+        "origem": "raiztrope",
+        "destino": "cernebravio",
+        "proposta": false
+      }
+    ]
+  },
+  {
+    "familia": "Cervo / Cervarco",
+    "formas": [
+      {
+        "id": "galhim",
+        "nome": "Galhim",
+        "estagio": "Criança",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/galhim.png"
+      },
+      {
+        "id": "brotim-cervarco",
+        "nome": "Brotim",
+        "estagio": "Bebê",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/cervarco-family-v1--brotim.png"
+      },
+      {
+        "id": "cervarco",
+        "nome": "Cervarco",
+        "estagio": "Adulto",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/cervarco.png"
+      },
+      {
+        "id": "cervela",
+        "nome": "Cervela",
+        "estagio": "Jovem",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/cervela.png"
+      }
+    ],
+    "ligacoes_ilustradas": [
+      {
+        "origem": "brotim-cervarco",
+        "destino": "galhim",
+        "proposta": false
+      },
+      {
+        "origem": "galhim",
+        "destino": "cervela",
+        "proposta": false
+      },
+      {
+        "origem": "cervela",
+        "destino": "cervarco",
+        "proposta": false
+      }
+    ]
+  },
+  {
+    "familia": "Cervoráculo",
+    "formas": [
+      {
+        "id": "cervoraculo",
+        "nome": "Cervoráculo",
+        "estagio": "Adulto",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/cervoraculo.png"
+      },
+      {
+        "id": "cervoraculo-baby",
+        "nome": "Cervoráculo — Bebê",
+        "estagio": "Bebê",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/cervoraculo-baby.png"
+      },
+      {
+        "id": "cervoraculo-child",
+        "nome": "Cervoráculo — Criança",
+        "estagio": "Criança",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/cervoraculo-child.png"
+      },
+      {
+        "id": "cervoraculo-young",
+        "nome": "Cervoráculo — Jovem",
+        "estagio": "Jovem",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/cervoraculo-young.png"
+      }
+    ],
+    "ligacoes_ilustradas": [
+      {
+        "origem": "cervoraculo-baby",
+        "destino": "cervoraculo-child",
+        "proposta": false
+      },
+      {
+        "origem": "cervoraculo-child",
+        "destino": "cervoraculo-young",
+        "proposta": false
+      },
+      {
+        "origem": "cervoraculo-young",
+        "destino": "cervoraculo",
+        "proposta": false
+      }
+    ]
+  },
+  {
+    "familia": "Chaspiral / chapeleira",
+    "formas": [
+      {
+        "id": "chaspiral",
+        "nome": "Chaspiral",
+        "estagio": "Criança",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/chaspiral.png"
+      },
+      {
+        "id": "chaspiral-imperial",
+        "nome": "Chaspiral imperial (rótulo)",
+        "estagio": "Adulto",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/chaspiral-imperial.png"
+      },
+      {
+        "id": "chavalsa",
+        "nome": "Chavalsa (nome proposto)",
+        "estagio": "Jovem",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/chavalsa.png"
+      },
+      {
+        "id": "infusim",
+        "nome": "Infusim (nome proposto)",
+        "estagio": "Bebê",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/infusim.png"
+      }
+    ],
+    "ligacoes_ilustradas": [
+      {
+        "origem": "infusim",
+        "destino": "chaspiral",
+        "proposta": false
+      },
+      {
+        "origem": "chaspiral",
+        "destino": "chavalsa",
+        "proposta": false
+      },
+      {
+        "origem": "chavalsa",
+        "destino": "chaspiral-imperial",
+        "proposta": false
+      }
+    ]
+  },
+  {
+    "familia": "Coroabissal",
+    "formas": [
+      {
+        "id": "coromar",
+        "nome": "Coromar",
+        "estagio": "Jovem",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/coromar.png"
+      },
+      {
+        "id": "bolhim",
+        "nome": "Bolhim",
+        "estagio": "Bebê",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/bolhim.png"
+      },
+      {
+        "id": "coroabissal",
+        "nome": "Coroabissal",
+        "estagio": "Adulto",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/coroabissal.png"
+      },
+      {
+        "id": "corolho",
+        "nome": "Corolho",
+        "estagio": "Criança",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/corolho.png"
+      }
+    ],
+    "ligacoes_ilustradas": [
+      {
+        "origem": "bolhim",
+        "destino": "corolho",
+        "proposta": false
+      },
+      {
+        "origem": "corolho",
+        "destino": "coromar",
+        "proposta": false
+      },
+      {
+        "origem": "coromar",
+        "destino": "coroabissal",
+        "proposta": false
+      }
+    ]
+  },
+  {
+    "familia": "Coruja da balança",
+    "formas": [
+      {
+        "id": "coruja-baby",
+        "nome": "Coruja da balança · Bebê",
+        "estagio": "Bebê",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/coruja-baby.png"
+      },
+      {
+        "id": "coruja-balanca",
+        "nome": "Adulto — guerreiro da balança",
+        "estagio": "Adulto",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/coruja-balanca.png"
+      },
+      {
+        "id": "coruja-child",
+        "nome": "Coruja da balança · Criança",
+        "estagio": "Criança",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/coruja-child.png"
+      },
+      {
+        "id": "coruja-young",
+        "nome": "Coruja da balança · Jovem",
+        "estagio": "Jovem",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/coruja-young.png"
+      }
+    ],
+    "ligacoes_ilustradas": [
+      {
+        "origem": "coruja-baby",
+        "destino": "coruja-child",
+        "proposta": false
+      },
+      {
+        "origem": "coruja-child",
+        "destino": "coruja-young",
+        "proposta": false
+      },
+      {
+        "origem": "coruja-young",
+        "destino": "coruja-balanca",
+        "proposta": false
+      }
+    ]
+  },
+  {
+    "familia": "Corvotengu",
+    "formas": [
+      {
+        "id": "bicapena",
+        "nome": "Bicapena",
+        "estagio": "Criança",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/bicapena.png"
+      },
+      {
+        "id": "lequeiro",
+        "nome": "lequeiro",
+        "estagio": "Criança",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/lequeiro-v2.png"
+      },
+      {
+        "id": "penabroto",
+        "nome": "Penabroto",
+        "estagio": "Bebê",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/penabroto.png"
+      },
+      {
+        "id": "corvotengu",
+        "nome": "Corvotengu",
+        "estagio": "Adulto",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/corvotengu.png"
+      }
+    ],
+    "ligacoes_ilustradas": [
+      {
+        "origem": "penabroto",
+        "destino": "bicapena",
+        "proposta": false
+      }
+    ]
+  },
+  {
+    "familia": "Cravofenda",
+    "formas": [
+      {
+        "id": "bocobasto",
+        "nome": "Bocobasto",
+        "estagio": "Jovem",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/bocobasto.png"
+      },
+      {
+        "id": "goticra",
+        "nome": "Goticra",
+        "estagio": "Bebê",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/goticra.png"
+      },
+      {
+        "id": "ventucravo",
+        "nome": "Ventucravo",
+        "estagio": "Criança",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/ventucravo.png"
+      },
+      {
+        "id": "cravofenda",
+        "nome": "Cravofenda",
+        "estagio": "Adulto",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/cravofenda.png"
+      }
+    ],
+    "ligacoes_ilustradas": [
+      {
+        "origem": "goticra",
+        "destino": "ventucravo",
+        "proposta": false
+      },
+      {
+        "origem": "ventucravo",
+        "destino": "bocobasto",
+        "proposta": false
+      },
+      {
+        "origem": "bocobasto",
+        "destino": "cravofenda",
+        "proposta": false
+      }
+    ]
+  },
+  {
+    "familia": "Crocáfago",
+    "formas": [
+      {
+        "id": "atadim",
+        "nome": "Atadim",
+        "estagio": "Bebê",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/atadim.png"
+      },
+      {
+        "id": "crocafago",
+        "nome": "Crocáfago",
+        "estagio": "Adulto",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/crocafago.png"
+      },
+      {
+        "id": "crocote",
+        "nome": "Crocote",
+        "estagio": "Criança",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/crocote.png"
+      },
+      {
+        "id": "crocurna",
+        "nome": "Crocurna",
+        "estagio": "Jovem",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/crocurna.png"
+      }
+    ],
+    "ligacoes_ilustradas": [
+      {
+        "origem": "atadim",
+        "destino": "crocote",
+        "proposta": false
+      },
+      {
+        "origem": "crocote",
+        "destino": "crocurna",
+        "proposta": false
+      },
+      {
+        "origem": "crocurna",
+        "destino": "crocafago",
+        "proposta": false
+      }
+    ]
+  },
+  {
+    "familia": "Curupira / Contrapira",
+    "formas": [
+      {
+        "id": "brasca",
+        "nome": "Brasca",
+        "estagio": "Bebê",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/brasca.png"
+      },
+      {
+        "id": "contrapira",
+        "nome": "Contrapira",
+        "estagio": "Criança",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/contrapira.png"
+      },
+      {
+        "id": "matavolta",
+        "nome": "Matavolta",
+        "estagio": "Adulto",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/matavolta.png"
+      },
+      {
+        "id": "rastroavesso",
+        "nome": "Rastroavesso",
+        "estagio": "Jovem",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/rastroavesso.png"
+      },
+      {
+        "id": "virarraiz",
+        "nome": "Virarraiz",
+        "estagio": "Adulto",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/virarraiz.png"
+      }
+    ],
+    "ligacoes_ilustradas": [
+      {
+        "origem": "brasca",
+        "destino": "contrapira",
+        "proposta": false
+      },
+      {
+        "origem": "contrapira",
+        "destino": "rastroavesso",
+        "proposta": false
+      },
+      {
+        "origem": "rastroavesso",
+        "destino": "matavolta",
+        "proposta": false
+      },
+      {
+        "origem": "rastroavesso",
+        "destino": "virarraiz",
+        "proposta": false
+      }
+    ]
+  },
+  {
+    "familia": "Dirubastião",
+    "formas": [
+      {
+        "id": "dirubalu",
+        "nome": "Dirubalu",
+        "estagio": "Jovem",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/dirubalu.png"
+      },
+      {
+        "id": "dirum",
+        "nome": "Dirum",
+        "estagio": "Bebê",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/dirum.png"
+      },
+      {
+        "id": "dirupac",
+        "nome": "Dirupac",
+        "estagio": "Criança",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/dirupac.png"
+      },
+      {
+        "id": "dirubastiao",
+        "nome": "Dirubastião",
+        "estagio": "Adulto",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/dirubastiao.png"
+      }
+    ],
+    "ligacoes_ilustradas": [
+      {
+        "origem": "dirum",
+        "destino": "dirupac",
+        "proposta": false
+      },
+      {
+        "origem": "dirupac",
+        "destino": "dirubalu",
+        "proposta": false
+      },
+      {
+        "origem": "dirubalu",
+        "destino": "dirubastiao",
+        "proposta": false
+      }
+    ]
+  },
+  {
+    "familia": "Dragão / Tramino",
+    "formas": [
+      {
+        "id": "tramadraco",
+        "nome": "Tramadraco — cavaleiro (nome proposto)",
+        "estagio": "Adulto",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/tramadraco.png"
+      },
+      {
+        "id": "tramassauro",
+        "nome": "Tramassauro (proposto)",
+        "estagio": "Jovem",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/tramassauro.png"
+      },
+      {
+        "id": "traminho",
+        "nome": "Traminho (proposto)",
+        "estagio": "Bebê",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/traminho.png"
+      },
+      {
+        "id": "tramino",
+        "nome": "Tramino (proposto)",
+        "estagio": "Criança",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/tramino.png"
+      }
+    ],
+    "ligacoes_ilustradas": [
+      {
+        "origem": "traminho",
+        "destino": "tramino",
+        "proposta": false
+      },
+      {
+        "origem": "tramino",
+        "destino": "tramassauro",
+        "proposta": false
+      },
+      {
+        "origem": "tramassauro",
+        "destino": "tramadraco",
+        "proposta": false
+      }
+    ]
+  },
+  {
+    "familia": "Dóber / Dobrácula",
+    "formas": [
+      {
+        "id": "doberman-c",
+        "nome": "Dóber",
+        "estagio": "Jovem",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/dober.png"
+      },
+      {
+        "id": "dobracula",
+        "nome": "Dobrácula",
+        "estagio": "Adulto",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/dobracula.png"
+      },
+      {
+        "id": "dobrim",
+        "nome": "Dobrim",
+        "estagio": "Criança",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/dobrim.png"
+      },
+      {
+        "id": "dobrinco",
+        "nome": "Dobrinco",
+        "estagio": "Bebê",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/dobrinco.png"
+      }
+    ],
+    "ligacoes_ilustradas": [
+      {
+        "origem": "dobrinco",
+        "destino": "dobrim",
+        "proposta": false
+      },
+      {
+        "origem": "dobrim",
+        "destino": "doberman-c",
+        "proposta": false
+      },
+      {
+        "origem": "doberman-c",
+        "destino": "dobracula",
+        "proposta": false
+      }
+    ]
+  },
+  {
+    "familia": "Etruslança",
+    "formas": [
+      {
+        "id": "etrim",
+        "nome": "Etrim",
+        "estagio": "Bebê",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/etrim.png"
+      },
+      {
+        "id": "etrupim",
+        "nome": "Etrupim",
+        "estagio": "Criança",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/etrupim.png"
+      },
+      {
+        "id": "etrusvara",
+        "nome": "Etrusvara",
+        "estagio": "Jovem",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/etrusvara.png"
+      },
+      {
+        "id": "etruslanca",
+        "nome": "Etruslança",
+        "estagio": "Adulto",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/etruslanca.png"
+      }
+    ],
+    "ligacoes_ilustradas": [
+      {
+        "origem": "etrim",
+        "destino": "etrupim",
+        "proposta": false
+      },
+      {
+        "origem": "etrupim",
+        "destino": "etrusvara",
+        "proposta": false
+      },
+      {
+        "origem": "etrusvara",
+        "destino": "etruslanca",
+        "proposta": false
+      }
+    ]
+  },
+  {
+    "familia": "Fendafolha",
+    "formas": [
+      {
+        "id": "girobroto",
+        "nome": "Girobroto",
+        "estagio": "Bebê",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/girobroto.png"
+      },
+      {
+        "id": "rasacopa",
+        "nome": "Rasacopa",
+        "estagio": "Jovem",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/rasacopa.png"
+      },
+      {
+        "id": "ventalume",
+        "nome": "Ventalume",
+        "estagio": "Criança",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/ventalume.png"
+      },
+      {
+        "id": "fendafolha",
+        "nome": "Fendafolha",
+        "estagio": "Adulto",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/fendafolha.png"
+      }
+    ],
+    "ligacoes_ilustradas": [
+      {
+        "origem": "girobroto",
+        "destino": "ventalume",
+        "proposta": false
+      },
+      {
+        "origem": "ventalume",
+        "destino": "rasacopa",
+        "proposta": false
+      },
+      {
+        "origem": "rasacopa",
+        "destino": "fendafolha",
+        "proposta": false
+      }
+    ]
+  },
+  {
+    "familia": "Flautrevo / morcego flautista",
+    "formas": [
+      {
+        "id": "flautrevo",
+        "nome": "Flautrevo",
+        "estagio": "Criança",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/flautrevo.png"
+      },
+      {
+        "id": "sussurim",
+        "nome": "Sussurim",
+        "estagio": "Bebê",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/sussurim.png"
+      },
+      {
+        "id": "vesperalia",
+        "nome": "Vesperália",
+        "estagio": "Adulto",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/vesperalia.png"
+      },
+      {
+        "id": "vesperina",
+        "nome": "Vesperina",
+        "estagio": "Jovem",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/vesperina.png"
+      }
+    ],
+    "ligacoes_ilustradas": [
+      {
+        "origem": "sussurim",
+        "destino": "flautrevo",
+        "proposta": false
+      },
+      {
+        "origem": "flautrevo",
+        "destino": "vesperina",
+        "proposta": false
+      },
+      {
+        "origem": "vesperina",
+        "destino": "vesperalia",
+        "proposta": false
+      }
+    ]
+  },
+  {
+    "familia": "Fóssil T-rex / Rexestrato",
+    "formas": [
+      {
+        "id": "ossito",
+        "nome": "Ossito",
+        "estagio": "Criança",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/ossito.png"
+      },
+      {
+        "id": "calquim",
+        "nome": "Calquim",
+        "estagio": "Bebê",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/calquim.png"
+      },
+      {
+        "id": "ossirrex",
+        "nome": "Ossirrex",
+        "estagio": "Jovem",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/ossirrex.png"
+      },
+      {
+        "id": "rexestrato",
+        "nome": "Rexestrato",
+        "estagio": "Adulto",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/rexestrato.png"
+      }
+    ],
+    "ligacoes_ilustradas": [
+      {
+        "origem": "calquim",
+        "destino": "ossito",
+        "proposta": false
+      },
+      {
+        "origem": "ossito",
+        "destino": "ossirrex",
+        "proposta": false
+      },
+      {
+        "origem": "ossirrex",
+        "destino": "rexestrato",
+        "proposta": false
+      }
+    ]
+  },
+  {
+    "familia": "Fóssil brontossauro / Estratonte",
+    "formas": [
+      {
+        "id": "estratonte",
+        "nome": "Estratonte",
+        "estagio": "Adulto",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/estratonte.png"
+      },
+      {
+        "id": "vertim",
+        "nome": "Vertim",
+        "estagio": "Criança",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/vertim.png"
+      },
+      {
+        "id": "brontela",
+        "nome": "Brontela",
+        "estagio": "Jovem",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/brontela.png"
+      },
+      {
+        "id": "seixim",
+        "nome": "Seixim",
+        "estagio": "Bebê",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/seixim.png"
+      }
+    ],
+    "ligacoes_ilustradas": [
+      {
+        "origem": "seixim",
+        "destino": "vertim",
+        "proposta": false
+      },
+      {
+        "origem": "vertim",
+        "destino": "brontela",
+        "proposta": false
+      },
+      {
+        "origem": "brontela",
+        "destino": "estratonte",
+        "proposta": false
+      }
+    ]
+  },
+  {
+    "familia": "Galo de combate / Galofuso",
+    "formas": [
+      {
+        "id": "cristim",
+        "nome": "Cristim",
+        "estagio": "Criança",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/cristim.png"
+      },
+      {
+        "id": "esporilho",
+        "nome": "Esporilho",
+        "estagio": "Jovem",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/esporilho.png"
+      },
+      {
+        "id": "galofuso",
+        "nome": "Galofuso",
+        "estagio": "Adulto",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/galofuso.png"
+      },
+      {
+        "id": "pivico",
+        "nome": "Pivico",
+        "estagio": "Bebê",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/pivico.png"
+      }
+    ],
+    "ligacoes_ilustradas": [
+      {
+        "origem": "pivico",
+        "destino": "cristim",
+        "proposta": false
+      },
+      {
+        "origem": "cristim",
+        "destino": "esporilho",
+        "proposta": false
+      },
+      {
+        "origem": "esporilho",
+        "destino": "galofuso",
+        "proposta": false
+      }
+    ]
+  },
+  {
+    "familia": "Gambá / Gambalhote",
+    "formas": [
+      {
+        "id": "gambalhote",
+        "nome": "Gambalhote (nome proposto)",
+        "estagio": "Criança",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/gambalhote.png"
+      },
+      {
+        "id": "gambalhote-adult",
+        "nome": "Cavaleiro de Gambalhote",
+        "estagio": "Adulto",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/gambalhote-adult.png"
+      },
+      {
+        "id": "gambalhote-baby",
+        "nome": "Bebê (nome pendente)",
+        "estagio": "Bebê",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/gambalhote-baby.png"
+      },
+      {
+        "id": "gambalhote-young",
+        "nome": "Jovem (nome pendente)",
+        "estagio": "Jovem",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/gambalhote-young.png"
+      }
+    ],
+    "ligacoes_ilustradas": [
+      {
+        "origem": "gambalhote-baby",
+        "destino": "gambalhote",
+        "proposta": false
+      },
+      {
+        "origem": "gambalhote",
+        "destino": "gambalhote-young",
+        "proposta": false
+      },
+      {
+        "origem": "gambalhote-young",
+        "destino": "gambalhote-adult",
+        "proposta": false
+      }
+    ]
+  },
+  {
+    "familia": "Ganchofenda",
+    "formas": [
+      {
+        "id": "casulim",
+        "nome": "Casulim",
+        "estagio": "Bebê",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/casulim.png"
+      },
+      {
+        "id": "pernalume",
+        "nome": "Pernalume",
+        "estagio": "Jovem",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/pernalume.png"
+      },
+      {
+        "id": "trincasco",
+        "nome": "Trincasco",
+        "estagio": "Criança",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/trincasco.png"
+      },
+      {
+        "id": "ganchofenda",
+        "nome": "Ganchofenda",
+        "estagio": "Adulto",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/ganchofenda.png"
+      }
+    ],
+    "ligacoes_ilustradas": [
+      {
+        "origem": "casulim",
+        "destino": "trincasco",
+        "proposta": false
+      },
+      {
+        "origem": "trincasco",
+        "destino": "pernalume",
+        "proposta": false
+      },
+      {
+        "origem": "pernalume",
+        "destino": "ganchofenda",
+        "proposta": false
+      }
+    ]
+  },
+  {
+    "familia": "Gata lunar / Noctiluna",
+    "formas": [
+      {
+        "id": "gata-lunar-baby",
+        "nome": "Gata lunar / Noctiluna · Bebê",
+        "estagio": "Bebê",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/gata-lunar-baby.png"
+      },
+      {
+        "id": "gata-lunar-child",
+        "nome": "Gata lunar / Noctiluna · Criança",
+        "estagio": "Criança",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/gata-lunar-child.png"
+      },
+      {
+        "id": "gata-lunar-young",
+        "nome": "Gata lunar / Noctiluna · Jovem",
+        "estagio": "Jovem",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/gata-lunar-young.png"
+      },
+      {
+        "id": "noctiluna",
+        "nome": "Noctiluna (nome proposto)",
+        "estagio": "Adulto",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/noctiluna.png"
+      }
+    ],
+    "ligacoes_ilustradas": [
+      {
+        "origem": "gata-lunar-baby",
+        "destino": "gata-lunar-child",
+        "proposta": false
+      },
+      {
+        "origem": "gata-lunar-child",
+        "destino": "gata-lunar-young",
+        "proposta": false
+      },
+      {
+        "origem": "gata-lunar-young",
+        "destino": "noctiluna",
+        "proposta": false
+      }
+    ]
+  },
+  {
+    "familia": "Gevoraz",
+    "formas": [
+      {
+        "id": "gevardente",
+        "nome": "Gevardente",
+        "estagio": "Jovem",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/gevardente.png"
+      },
+      {
+        "id": "gevim",
+        "nome": "Gevim",
+        "estagio": "Bebê",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/gevim.png"
+      },
+      {
+        "id": "gevisco",
+        "nome": "Gevisco",
+        "estagio": "Criança",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/gevisco.png"
+      },
+      {
+        "id": "gevoraz",
+        "nome": "Gevoraz",
+        "estagio": "Adulto",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/gevoraz.png"
+      }
+    ],
+    "ligacoes_ilustradas": [
+      {
+        "origem": "gevim",
+        "destino": "gevisco",
+        "proposta": false
+      },
+      {
+        "origem": "gevisco",
+        "destino": "gevardente",
+        "proposta": false
+      },
+      {
+        "origem": "gevardente",
+        "destino": "gevoraz",
+        "proposta": false
+      }
+    ]
+  },
+  {
+    "familia": "Gravurso",
+    "formas": [
+      {
+        "id": "gravurso",
+        "nome": "Gravurso",
+        "estagio": "Adulto",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/gravurso.png"
+      },
+      {
+        "id": "gravurso-baby",
+        "nome": "Gravurso — Bebê",
+        "estagio": "Bebê",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/gravurso-baby.png"
+      },
+      {
+        "id": "gravurso-child",
+        "nome": "Gravurso — Criança",
+        "estagio": "Criança",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/gravurso-child.png"
+      },
+      {
+        "id": "gravurso-young",
+        "nome": "Gravurso — Jovem",
+        "estagio": "Jovem",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/gravurso-young.png"
+      }
+    ],
+    "ligacoes_ilustradas": [
+      {
+        "origem": "gravurso-baby",
+        "destino": "gravurso-child",
+        "proposta": false
+      },
+      {
+        "origem": "gravurso-child",
+        "destino": "gravurso-young",
+        "proposta": false
+      },
+      {
+        "origem": "gravurso-young",
+        "destino": "gravurso",
+        "proposta": false
+      }
+    ]
+  },
+  {
+    "familia": "Grifarca",
+    "formas": [
+      {
+        "id": "grifalce",
+        "nome": "Grifalce",
+        "estagio": "Jovem",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/grifalce.png"
+      },
+      {
+        "id": "grifarca",
+        "nome": "Grifarca",
+        "estagio": "Adulto",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/grifarca.png"
+      },
+      {
+        "id": "grifim",
+        "nome": "Grifim",
+        "estagio": "Bebê",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/grifim.png"
+      },
+      {
+        "id": "grifote",
+        "nome": "Grifote",
+        "estagio": "Criança",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/grifote.png"
+      }
+    ],
+    "ligacoes_ilustradas": [
+      {
+        "origem": "grifim",
+        "destino": "grifote",
+        "proposta": false
+      },
+      {
+        "origem": "grifote",
+        "destino": "grifalce",
+        "proposta": false
+      },
+      {
+        "origem": "grifalce",
+        "destino": "grifarca",
+        "proposta": false
+      }
+    ]
+  },
+  {
+    "familia": "Husky / border collie de papel",
+    "formas": [
+      {
+        "id": "alvacordo",
+        "nome": "Alvacordo",
+        "estagio": "Adulto",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/alvacordo.png"
+      },
+      {
+        "id": "farpim",
+        "nome": "Farpim",
+        "estagio": "Bebê",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/farpim.png"
+      },
+      {
+        "id": "papisco",
+        "nome": "Papisco",
+        "estagio": "Criança",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/papisco.png"
+      },
+      {
+        "id": "velcao",
+        "nome": "Velcão",
+        "estagio": "Jovem",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/velcao.png"
+      }
+    ],
+    "ligacoes_ilustradas": [
+      {
+        "origem": "farpim",
+        "destino": "papisco",
+        "proposta": false
+      },
+      {
+        "origem": "papisco",
+        "destino": "velcao",
+        "proposta": false
+      },
+      {
+        "origem": "velcao",
+        "destino": "alvacordo",
+        "proposta": false
+      }
+    ]
+  },
+  {
+    "familia": "Ibiscrito",
+    "formas": [
+      {
+        "id": "caligibis",
+        "nome": "Caligíbis",
+        "estagio": "Jovem",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/caligibis.png"
+      },
+      {
+        "id": "ibisco",
+        "nome": "Ibisco",
+        "estagio": "Criança",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/ibisco.png"
+      },
+      {
+        "id": "ibiscrito",
+        "nome": "Ibiscrito",
+        "estagio": "Adulto",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/ibiscrito.png"
+      },
+      {
+        "id": "penim",
+        "nome": "Penim",
+        "estagio": "Bebê",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/penim.png"
+      }
+    ],
+    "ligacoes_ilustradas": [
+      {
+        "origem": "penim",
+        "destino": "ibisco",
+        "proposta": false
+      },
+      {
+        "origem": "ibisco",
+        "destino": "caligibis",
+        "proposta": false
+      },
+      {
+        "origem": "caligibis",
+        "destino": "ibiscrito",
+        "proposta": false
+      }
+    ]
+  },
+  {
+    "familia": "Javali guerreiro",
+    "formas": [
+      {
+        "id": "javali-child",
+        "nome": "Javali guerreiro · Criança",
+        "estagio": "Criança",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/javali-child.png"
+      },
+      {
+        "id": "javali-baby",
+        "nome": "Javali guerreiro · Bebê",
+        "estagio": "Bebê",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/javali-baby.png"
+      },
+      {
+        "id": "javali-guerreiro",
+        "nome": "Adulto — guerreiro javali",
+        "estagio": "Adulto",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/javali-guerreiro.png"
+      },
+      {
+        "id": "javali-young",
+        "nome": "Javali guerreiro · Jovem",
+        "estagio": "Jovem",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/javali-young.png"
+      }
+    ],
+    "ligacoes_ilustradas": [
+      {
+        "origem": "javali-baby",
+        "destino": "javali-child",
+        "proposta": false
+      },
+      {
+        "origem": "javali-child",
+        "destino": "javali-young",
+        "proposta": false
+      },
+      {
+        "origem": "javali-young",
+        "destino": "javali-guerreiro",
+        "proposta": false
+      }
+    ]
+  },
+  {
+    "familia": "Lamacorno",
+    "formas": [
+      {
+        "id": "brejoto",
+        "nome": "Brejoto",
+        "estagio": "Criança",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/brejoto.png"
+      },
+      {
+        "id": "giripipa",
+        "nome": "Giripipa",
+        "estagio": "Bebê",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/giripipa.png"
+      },
+      {
+        "id": "saltalodo",
+        "nome": "Saltalodo",
+        "estagio": "Jovem",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/saltalodo.png"
+      },
+      {
+        "id": "lamacorno",
+        "nome": "Lamacorno",
+        "estagio": "Adulto",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/lamacorno.png"
+      }
+    ],
+    "ligacoes_ilustradas": [
+      {
+        "origem": "giripipa",
+        "destino": "brejoto",
+        "proposta": false
+      },
+      {
+        "origem": "brejoto",
+        "destino": "saltalodo",
+        "proposta": false
+      },
+      {
+        "origem": "saltalodo",
+        "destino": "lamacorno",
+        "proposta": false
+      }
+    ]
+  },
+  {
+    "familia": "Lobisomem / Lunarrufo",
+    "formas": [
+      {
+        "id": "eclipsarro",
+        "nome": "Eclipsarro",
+        "estagio": "Adulto",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/eclipsarro.png"
+      },
+      {
+        "id": "lobumbrario",
+        "nome": "Lobumbrário",
+        "estagio": "Adulto",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/lobumbrario.png"
+      },
+      {
+        "id": "lunarrufo",
+        "nome": "Lunarrufo",
+        "estagio": "Criança",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/lunarrufo.png"
+      },
+      {
+        "id": "uivim",
+        "nome": "Uivim",
+        "estagio": "Bebê",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/uivim.png"
+      },
+      {
+        "id": "umbrauivo",
+        "nome": "Umbrauivo",
+        "estagio": "Jovem",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/umbrauivo.png"
+      }
+    ],
+    "ligacoes_ilustradas": [
+      {
+        "origem": "uivim",
+        "destino": "lunarrufo",
+        "proposta": false
+      },
+      {
+        "origem": "lunarrufo",
+        "destino": "umbrauivo",
+        "proposta": false
+      },
+      {
+        "origem": "umbrauivo",
+        "destino": "lobumbrario",
+        "proposta": false
+      },
+      {
+        "origem": "umbrauivo",
+        "destino": "eclipsarro",
+        "proposta": false
+      }
+    ]
+  },
+  {
+    "familia": "Lobo em pele de cordeiro",
+    "formas": [
+      {
+        "id": "fiafalso",
+        "nome": "Fiafalso",
+        "estagio": "Jovem",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/fiafalso.png"
+      },
+      {
+        "id": "lanzinho",
+        "nome": "Lãzinho",
+        "estagio": "Bebê",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/lanzinho.png"
+      },
+      {
+        "id": "lobo-cordeiro",
+        "nome": "Lobo em pele de cordeiro",
+        "estagio": "Criança",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/lobo-cordeiro.png"
+      },
+      {
+        "id": "velalvo",
+        "nome": "Velalvo",
+        "estagio": "Adulto",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/velalvo.png"
+      }
+    ],
+    "ligacoes_ilustradas": [
+      {
+        "origem": "lanzinho",
+        "destino": "lobo-cordeiro",
+        "proposta": false
+      },
+      {
+        "origem": "lobo-cordeiro",
+        "destino": "fiafalso",
+        "proposta": false
+      },
+      {
+        "origem": "fiafalso",
+        "destino": "velalvo",
+        "proposta": false
+      }
+    ]
+  },
+  {
+    "familia": "Lumicerno",
+    "formas": [
+      {
+        "id": "lumevigia",
+        "nome": "Lumevigia",
+        "estagio": "Jovem",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/lumevigia.png"
+      },
+      {
+        "id": "luziquino",
+        "nome": "Luziquino",
+        "estagio": "Criança",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/luziquino.png"
+      },
+      {
+        "id": "pirilume",
+        "nome": "Pirilume",
+        "estagio": "Bebê",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/pirilume.png"
+      },
+      {
+        "id": "lumicerno",
+        "nome": "Lumicerno",
+        "estagio": "Adulto",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/lumicerno.png"
+      }
+    ],
+    "ligacoes_ilustradas": [
+      {
+        "origem": "pirilume",
+        "destino": "luziquino",
+        "proposta": false
+      },
+      {
+        "origem": "luziquino",
+        "destino": "lumevigia",
+        "proposta": false
+      },
+      {
+        "origem": "lumevigia",
+        "destino": "lumicerno",
+        "proposta": false
+      }
+    ]
+  },
+  {
+    "familia": "Lunafauce",
+    "formas": [
+      {
+        "id": "gotamar",
+        "nome": "Gotamar",
+        "estagio": "Bebê",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/gotamar.png"
+      },
+      {
+        "id": "guelfita",
+        "nome": "Guelfita",
+        "estagio": "Criança",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/guelfita.png"
+      },
+      {
+        "id": "serpelume",
+        "nome": "Serpelume",
+        "estagio": "Jovem",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/serpelume.png"
+      },
+      {
+        "id": "lunafauce",
+        "nome": "Lunafauce",
+        "estagio": "Adulto",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/lunafauce.png"
+      }
+    ],
+    "ligacoes_ilustradas": [
+      {
+        "origem": "gotamar",
+        "destino": "guelfita",
+        "proposta": false
+      },
+      {
+        "origem": "guelfita",
+        "destino": "serpelume",
+        "proposta": false
+      },
+      {
+        "origem": "serpelume",
+        "destino": "lunafauce",
+        "proposta": false
+      }
+    ]
+  },
+  {
+    "familia": "Lupunhal",
+    "formas": [
+      {
+        "id": "lunim",
+        "nome": "Lunim",
+        "estagio": "Bebê",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/lunim.png"
+      },
+      {
+        "id": "lupisco",
+        "nome": "Lupisco",
+        "estagio": "Criança",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/lupisco.png"
+      },
+      {
+        "id": "lupregente",
+        "nome": "Lupregente",
+        "estagio": "Adulto",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/lupregente.png"
+      },
+      {
+        "id": "lupunhal",
+        "nome": "Lupunhal",
+        "estagio": "Jovem",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/lupunhal.png"
+      }
+    ],
+    "ligacoes_ilustradas": [
+      {
+        "origem": "lunim",
+        "destino": "lupisco",
+        "proposta": false
+      },
+      {
+        "origem": "lupisco",
+        "destino": "lupunhal",
+        "proposta": false
+      },
+      {
+        "origem": "lupunhal",
+        "destino": "lupregente",
+        "proposta": false
+      }
+    ]
+  },
+  {
+    "familia": "Makaréu",
+    "formas": [
+      {
+        "id": "makareu",
+        "nome": "Makaréu",
+        "estagio": "Adulto",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/makareu.png"
+      },
+      {
+        "id": "makarim",
+        "nome": "Makarim",
+        "estagio": "Criança",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/makarim.png"
+      },
+      {
+        "id": "makaronda",
+        "nome": "Makaronda",
+        "estagio": "Jovem",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/makaronda.png"
+      },
+      {
+        "id": "makim",
+        "nome": "Makim",
+        "estagio": "Bebê",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/makim.png"
+      }
+    ],
+    "ligacoes_ilustradas": [
+      {
+        "origem": "makim",
+        "destino": "makarim",
+        "proposta": false
+      },
+      {
+        "origem": "makarim",
+        "destino": "makaronda",
+        "proposta": false
+      },
+      {
+        "origem": "makaronda",
+        "destino": "makareu",
+        "proposta": false
+      }
+    ]
+  },
+  {
+    "familia": "Marfenda",
+    "formas": [
+      {
+        "id": "marfenda-jovem",
+        "nome": "Marfenda (jovem)",
+        "estagio": "Jovem",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/marfenda-jovem.png"
+      },
+      {
+        "id": "marfenda",
+        "nome": "Marfenda",
+        "estagio": "Adulto",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/marfenda.png"
+      }
+    ],
+    "ligacoes_ilustradas": [
+      {
+        "origem": "marfenda-jovem",
+        "destino": "marfenda",
+        "proposta": false
+      }
+    ]
+  },
+  {
+    "familia": "Melicódia",
+    "formas": [
+      {
+        "id": "melicodia",
+        "nome": "Melicódia",
+        "estagio": "Adulto",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/melicodia.png"
+      },
+      {
+        "id": "melicodia-baby",
+        "nome": "Melicódia — Bebê",
+        "estagio": "Bebê",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/melicodia-baby.png"
+      },
+      {
+        "id": "melicodia-child",
+        "nome": "Melicódia — Criança",
+        "estagio": "Criança",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/melicodia-child.png"
+      },
+      {
+        "id": "melicodia-young",
+        "nome": "Melicódia — Jovem",
+        "estagio": "Jovem",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/melicodia-young.png"
+      }
+    ],
+    "ligacoes_ilustradas": [
+      {
+        "origem": "melicodia-baby",
+        "destino": "melicodia-child",
+        "proposta": false
+      },
+      {
+        "origem": "melicodia-child",
+        "destino": "melicodia-young",
+        "proposta": false
+      },
+      {
+        "origem": "melicodia-young",
+        "destino": "melicodia",
+        "proposta": false
+      }
+    ]
+  },
+  {
+    "familia": "Mentarranco",
+    "formas": [
+      {
+        "id": "mentarranco",
+        "nome": "Mentarranco",
+        "estagio": "Criança",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/mentarranco.png"
+      },
+      {
+        "id": "mentarranco-vendaval",
+        "nome": "Mentarranco Vendaval",
+        "estagio": "Adulto",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/mentarranco-vendaval.png"
+      },
+      {
+        "id": "mentisco",
+        "nome": "Mentisco",
+        "estagio": "Bebê",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/mentisco.png"
+      },
+      {
+        "id": "riscamenta",
+        "nome": "Riscamenta",
+        "estagio": "Jovem",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/riscamenta.png"
+      }
+    ],
+    "ligacoes_ilustradas": [
+      {
+        "origem": "mentisco",
+        "destino": "mentarranco",
+        "proposta": false
+      },
+      {
+        "origem": "mentarranco",
+        "destino": "riscamenta",
+        "proposta": false
+      },
+      {
+        "origem": "riscamenta",
+        "destino": "mentarranco-vendaval",
+        "proposta": false
+      }
+    ]
+  },
+  {
+    "familia": "Mico samurai",
+    "formas": [
+      {
+        "id": "mico-baby",
+        "nome": "Mico samurai · Bebê",
+        "estagio": "Bebê",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/mico-baby.png"
+      },
+      {
+        "id": "mico-child",
+        "nome": "Mico samurai · Criança",
+        "estagio": "Criança",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/mico-child.png"
+      },
+      {
+        "id": "mico-young",
+        "nome": "Mico samurai · Jovem",
+        "estagio": "Jovem",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/mico-young.png"
+      },
+      {
+        "id": "micoshiro",
+        "nome": "Adulto — Micoshiro (nome proposto)",
+        "estagio": "Adulto",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/micoshiro.png"
+      }
+    ],
+    "ligacoes_ilustradas": [
+      {
+        "origem": "mico-baby",
+        "destino": "mico-child",
+        "proposta": false
+      },
+      {
+        "origem": "mico-child",
+        "destino": "mico-young",
+        "proposta": false
+      },
+      {
+        "origem": "mico-young",
+        "destino": "micoshiro",
+        "proposta": false
+      }
+    ]
+  },
+  {
+    "familia": "Miralís",
+    "formas": [
+      {
+        "id": "mirafim",
+        "nome": "Mirafim",
+        "estagio": "Criança",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/mirafim.png"
+      },
+      {
+        "id": "miralis",
+        "nome": "Miralís",
+        "estagio": "Jovem",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/miralis.png"
+      },
+      {
+        "id": "mirim-fio",
+        "nome": "Mirimfio",
+        "estagio": "Bebê",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/mirim-fio.png"
+      },
+      {
+        "id": "miralcaide",
+        "nome": "Miralcaide",
+        "estagio": "Adulto",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/miralcaide.png"
+      }
+    ],
+    "ligacoes_ilustradas": [
+      {
+        "origem": "mirim-fio",
+        "destino": "mirafim",
+        "proposta": false
+      },
+      {
+        "origem": "mirafim",
+        "destino": "miralis",
+        "proposta": false
+      },
+      {
+        "origem": "miralis",
+        "destino": "miralcaide",
+        "proposta": false
+      }
+    ]
+  },
+  {
+    "familia": "Najarcal",
+    "formas": [
+      {
+        "id": "najarcal",
+        "nome": "Najarcal",
+        "estagio": "Adulto",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/najarcal.png"
+      },
+      {
+        "id": "najarcal-baby",
+        "nome": "Najarcal — Bebê",
+        "estagio": "Bebê",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/najarcal-baby.png"
+      },
+      {
+        "id": "najarcal-child",
+        "nome": "Najarcal — Criança",
+        "estagio": "Criança",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/najarcal-child.png"
+      },
+      {
+        "id": "najarcal-young",
+        "nome": "Najarcal — Jovem",
+        "estagio": "Jovem",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/najarcal-young.png"
+      }
+    ],
+    "ligacoes_ilustradas": [
+      {
+        "origem": "najarcal-baby",
+        "destino": "najarcal-child",
+        "proposta": false
+      },
+      {
+        "origem": "najarcal-child",
+        "destino": "najarcal-young",
+        "proposta": false
+      },
+      {
+        "origem": "najarcal-young",
+        "destino": "najarcal",
+        "proposta": false
+      }
+    ]
+  },
+  {
+    "familia": "Nebrisco",
+    "formas": [
+      {
+        "id": "brumim",
+        "nome": "Brumim",
+        "estagio": "Bebê",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/brumim.png"
+      },
+      {
+        "id": "nebripasso",
+        "nome": "Nebripasso",
+        "estagio": "Criança",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/nebripasso.png"
+      },
+      {
+        "id": "velumbrio",
+        "nome": "Velumbrio",
+        "estagio": "Jovem",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/velumbrio.png"
+      },
+      {
+        "id": "nebrisco",
+        "nome": "Nebrisco",
+        "estagio": "Adulto",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/nebrisco.png"
+      }
+    ],
+    "ligacoes_ilustradas": [
+      {
+        "origem": "brumim",
+        "destino": "nebripasso",
+        "proposta": false
+      },
+      {
+        "origem": "nebripasso",
+        "destino": "velumbrio",
+        "proposta": false
+      },
+      {
+        "origem": "velumbrio",
+        "destino": "nebrisco",
+        "proposta": false
+      }
+    ]
+  },
+  {
+    "familia": "Nimbálio",
+    "formas": [
+      {
+        "id": "nimbordo",
+        "nome": "Nimbordo",
+        "estagio": "Jovem",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/nimbordo.png"
+      },
+      {
+        "id": "nimbala",
+        "nome": "Nimbala",
+        "estagio": "Criança",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/nimbala.png"
+      },
+      {
+        "id": "nimbalio",
+        "nome": "Nimbálio",
+        "estagio": "Adulto",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/nimbalio.png"
+      },
+      {
+        "id": "nimbim",
+        "nome": "Nimbim",
+        "estagio": "Bebê",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/nimbim.png"
+      }
+    ],
+    "ligacoes_ilustradas": [
+      {
+        "origem": "nimbim",
+        "destino": "nimbala",
+        "proposta": false
+      },
+      {
+        "origem": "nimbala",
+        "destino": "nimbordo",
+        "proposta": false
+      },
+      {
+        "origem": "nimbordo",
+        "destino": "nimbalio",
+        "proposta": false
+      }
+    ]
+  },
+  {
+    "familia": "Ofirante",
+    "formas": [
+      {
+        "id": "ofirante",
+        "nome": "Ofirante",
+        "estagio": "Adulto",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/ofirante.png"
+      },
+      {
+        "id": "ofirastro",
+        "nome": "Ofirastro",
+        "estagio": "Jovem",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/ofirastro.png"
+      },
+      {
+        "id": "ofirisco",
+        "nome": "Ofirisco",
+        "estagio": "Criança",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/ofirisco.png"
+      },
+      {
+        "id": "ofita",
+        "nome": "Ofita",
+        "estagio": "Bebê",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/ofita.png"
+      }
+    ],
+    "ligacoes_ilustradas": [
+      {
+        "origem": "ofita",
+        "destino": "ofirisco",
+        "proposta": false
+      },
+      {
+        "origem": "ofirisco",
+        "destino": "ofirastro",
+        "proposta": false
+      },
+      {
+        "origem": "ofirastro",
+        "destino": "ofirante",
+        "proposta": false
+      }
+    ]
+  },
+  {
+    "familia": "Pangolim trovejante",
+    "formas": [
+      {
+        "id": "pangolim-adult-bastiao",
+        "nome": "Adulto quadrúpede — Bastião (proposta)",
+        "estagio": "Adulto",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/pangolim-adult-bastiao.png"
+      },
+      {
+        "id": "pangolim-adult-dragao",
+        "nome": "Adulto dragão — Fulguar (nome proposto)",
+        "estagio": "Adulto",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/pangolim-adult-dragao.png"
+      },
+      {
+        "id": "pangolim-baby",
+        "nome": "Pangolim trovejante · Bebê",
+        "estagio": "Bebê",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/pangolim-baby.png"
+      },
+      {
+        "id": "pangolim-child",
+        "nome": "Pangolim trovejante · Criança",
+        "estagio": "Criança",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/pangolim-child.png"
+      },
+      {
+        "id": "pangolim-young",
+        "nome": "Pangolim trovejante · Jovem",
+        "estagio": "Jovem",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/pangolim-young.png"
+      }
+    ],
+    "ligacoes_ilustradas": [
+      {
+        "origem": "pangolim-baby",
+        "destino": "pangolim-child",
+        "proposta": false
+      },
+      {
+        "origem": "pangolim-child",
+        "destino": "pangolim-young",
+        "proposta": false
+      },
+      {
+        "origem": "pangolim-young",
+        "destino": "pangolim-adult-bastiao",
+        "proposta": false
+      },
+      {
+        "origem": "pangolim-young",
+        "destino": "pangolim-adult-dragao",
+        "proposta": false
+      }
+    ]
+  },
+  {
+    "familia": "Raptório",
+    "formas": [
+      {
+        "id": "raptorio",
+        "nome": "Raptório",
+        "estagio": "Adulto",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/raptorio.png"
+      },
+      {
+        "id": "raptorio-baby",
+        "nome": "Raptório — Bebê",
+        "estagio": "Bebê",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/raptorio-baby.png"
+      },
+      {
+        "id": "raptorio-child",
+        "nome": "Raptório — Criança",
+        "estagio": "Criança",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/raptorio-child.png"
+      },
+      {
+        "id": "raptorio-young",
+        "nome": "Raptório — Jovem",
+        "estagio": "Jovem",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/raptorio-young.png"
+      }
+    ],
+    "ligacoes_ilustradas": [
+      {
+        "origem": "raptorio-baby",
+        "destino": "raptorio-child",
+        "proposta": false
+      },
+      {
+        "origem": "raptorio-child",
+        "destino": "raptorio-young",
+        "proposta": false
+      },
+      {
+        "origem": "raptorio-young",
+        "destino": "raptorio",
+        "proposta": false
+      }
+    ]
+  },
+  {
+    "familia": "Reciférreo",
+    "formas": [
+      {
+        "id": "reciforte",
+        "nome": "Reciforte",
+        "estagio": "Jovem",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/reciforte.png"
+      },
+      {
+        "id": "reciferreo",
+        "nome": "Reciférreo",
+        "estagio": "Adulto",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/reciferreo.png"
+      },
+      {
+        "id": "recim",
+        "nome": "Recim",
+        "estagio": "Bebê",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/recim.png"
+      },
+      {
+        "id": "recipinca",
+        "nome": "Recipinça",
+        "estagio": "Criança",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/recipinca.png"
+      }
+    ],
+    "ligacoes_ilustradas": [
+      {
+        "origem": "recim",
+        "destino": "recipinca",
+        "proposta": false
+      },
+      {
+        "origem": "recipinca",
+        "destino": "reciforte",
+        "proposta": false
+      },
+      {
+        "origem": "reciforte",
+        "destino": "reciferreo",
+        "proposta": false
+      }
+    ]
+  },
+  {
+    "familia": "Ressonhiena",
+    "formas": [
+      {
+        "id": "rasgargal",
+        "nome": "Rasgargal",
+        "estagio": "Jovem",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/rasgargal.png"
+      },
+      {
+        "id": "rasquim",
+        "nome": "Rasquim",
+        "estagio": "Criança",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/rasquim.png"
+      },
+      {
+        "id": "ressonhiena",
+        "nome": "Ressonhiena",
+        "estagio": "Adulto",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/ressonhiena.png"
+      },
+      {
+        "id": "risaco",
+        "nome": "Risaco",
+        "estagio": "Bebê",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/risaco.png"
+      }
+    ],
+    "ligacoes_ilustradas": [
+      {
+        "origem": "risaco",
+        "destino": "rasquim",
+        "proposta": false
+      },
+      {
+        "origem": "rasquim",
+        "destino": "rasgargal",
+        "proposta": false
+      },
+      {
+        "origem": "rasgargal",
+        "destino": "ressonhiena",
+        "proposta": false
+      }
+    ]
+  },
+  {
+    "familia": "Riscaz",
+    "formas": [
+      {
+        "id": "riscarion",
+        "nome": "Riscárion",
+        "estagio": "Adulto",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/riscarion.png"
+      },
+      {
+        "id": "riscavela",
+        "nome": "Riscavela",
+        "estagio": "Jovem",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/riscavela.png"
+      },
+      {
+        "id": "riscaz",
+        "nome": "Riscaz",
+        "estagio": "Criança",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/riscaz.png"
+      },
+      {
+        "id": "riscotim",
+        "nome": "Riscotim",
+        "estagio": "Bebê",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/riscotim.png"
+      }
+    ],
+    "ligacoes_ilustradas": [
+      {
+        "origem": "riscotim",
+        "destino": "riscaz",
+        "proposta": false
+      },
+      {
+        "origem": "riscaz",
+        "destino": "riscavela",
+        "proposta": false
+      },
+      {
+        "origem": "riscavela",
+        "destino": "riscarion",
+        "proposta": false
+      }
+    ]
+  },
+  {
+    "familia": "Rugikor",
+    "formas": [
+      {
+        "id": "brasim",
+        "nome": "Brasim",
+        "estagio": "Bebê",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/brasim.png"
+      },
+      {
+        "id": "jubarco",
+        "nome": "Jubarco",
+        "estagio": "Jovem",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/jubarco.png"
+      },
+      {
+        "id": "roscapata",
+        "nome": "Roscapata",
+        "estagio": "Criança",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/roscapata.png"
+      },
+      {
+        "id": "rugikor",
+        "nome": "Rugikor",
+        "estagio": "Adulto",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/rugikor.png"
+      }
+    ],
+    "ligacoes_ilustradas": [
+      {
+        "origem": "brasim",
+        "destino": "roscapata",
+        "proposta": false
+      },
+      {
+        "origem": "roscapata",
+        "destino": "jubarco",
+        "proposta": false
+      },
+      {
+        "origem": "jubarco",
+        "destino": "rugikor",
+        "proposta": false
+      }
+    ]
+  },
+  {
+    "familia": "Saci / Saciventim",
+    "formas": [
+      {
+        "id": "pirilo",
+        "nome": "Piriló",
+        "estagio": "Bebê",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/pirilo.png"
+      },
+      {
+        "id": "redemastro",
+        "nome": "Redemastro",
+        "estagio": "Adulto",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/redemastro.png"
+      },
+      {
+        "id": "rodamastro",
+        "nome": "Rodamastro",
+        "estagio": "Adulto",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/rodamastro.png"
+      },
+      {
+        "id": "saciventim",
+        "nome": "Saciventim",
+        "estagio": "Criança",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/saciventim.png"
+      },
+      {
+        "id": "ventapulo",
+        "nome": "Ventapulo",
+        "estagio": "Jovem",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/ventapulo.png"
+      }
+    ],
+    "ligacoes_ilustradas": [
+      {
+        "origem": "pirilo",
+        "destino": "saciventim",
+        "proposta": false
+      },
+      {
+        "origem": "saciventim",
+        "destino": "ventapulo",
+        "proposta": false
+      },
+      {
+        "origem": "ventapulo",
+        "destino": "rodamastro",
+        "proposta": false
+      },
+      {
+        "origem": "ventapulo",
+        "destino": "redemastro",
+        "proposta": false
+      }
+    ]
+  },
+  {
+    "familia": "Selacrábio",
+    "formas": [
+      {
+        "id": "lacrulo",
+        "nome": "Lácrulo",
+        "estagio": "Criança",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/lacrulo.png"
+      },
+      {
+        "id": "selacrabio",
+        "nome": "Selacrábio",
+        "estagio": "Adulto",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/selacrabio.png"
+      },
+      {
+        "id": "selatrava",
+        "nome": "Selatrava",
+        "estagio": "Jovem",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/selatrava.png"
+      },
+      {
+        "id": "selim",
+        "nome": "Selim",
+        "estagio": "Bebê",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/selim.png"
+      }
+    ],
+    "ligacoes_ilustradas": [
+      {
+        "origem": "selim",
+        "destino": "lacrulo",
+        "proposta": false
+      },
+      {
+        "origem": "lacrulo",
+        "destino": "selatrava",
+        "proposta": false
+      },
+      {
+        "origem": "selatrava",
+        "destino": "selacrabio",
+        "proposta": false
+      }
+    ]
+  },
+  {
+    "familia": "Singravel",
+    "formas": [
+      {
+        "id": "singravel-cavaleiro-da-alvorada-austral",
+        "nome": "Singravel (Cavaleiro da Alvorada Austral)",
+        "estagio": "Adulto",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/singravel-cavaleiro-da-alvorada-austral.png"
+      },
+      {
+        "id": "singravel-jovem",
+        "nome": "Singravel (jovem)",
+        "estagio": "Jovem",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/singravel-jovem.png"
+      }
+    ],
+    "ligacoes_ilustradas": [
+      {
+        "origem": "singravel-jovem",
+        "destino": "singravel-cavaleiro-da-alvorada-austral",
+        "proposta": false
+      }
+    ]
+  },
+  {
+    "familia": "Suturanoite",
+    "formas": [
+      {
+        "id": "plumico",
+        "nome": "Plumico",
+        "estagio": "Bebê",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/plumico.png"
+      },
+      {
+        "id": "rasapena",
+        "nome": "Rasapena",
+        "estagio": "Criança",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/rasapena.png"
+      },
+      {
+        "id": "velaespreita",
+        "nome": "Velaespreita",
+        "estagio": "Jovem",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/velaespreita.png"
+      },
+      {
+        "id": "suturanoite",
+        "nome": "Suturanoite",
+        "estagio": "Adulto",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/suturanoite.png"
+      }
+    ],
+    "ligacoes_ilustradas": [
+      {
+        "origem": "plumico",
+        "destino": "rasapena",
+        "proposta": false
+      },
+      {
+        "origem": "rasapena",
+        "destino": "velaespreita",
+        "proposta": false
+      },
+      {
+        "origem": "velaespreita",
+        "destino": "suturanoite",
+        "proposta": false
+      }
+    ]
+  },
+  {
+    "familia": "Torronco",
+    "formas": [
+      {
+        "id": "torri",
+        "nome": "Torri",
+        "estagio": "Bebê",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/torri.png"
+      },
+      {
+        "id": "torronco",
+        "nome": "Torronco",
+        "estagio": "Criança",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/torronco.png"
+      },
+      {
+        "id": "torronco-bastao",
+        "nome": "Torronco Bastão",
+        "estagio": "Adulto",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/torronco-bastao.png"
+      },
+      {
+        "id": "trancatorte",
+        "nome": "Trancatorte",
+        "estagio": "Jovem",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/trancatorte.png"
+      }
+    ],
+    "ligacoes_ilustradas": [
+      {
+        "origem": "torri",
+        "destino": "torronco",
+        "proposta": false
+      },
+      {
+        "origem": "torronco",
+        "destino": "trancatorte",
+        "proposta": false
+      },
+      {
+        "origem": "trancatorte",
+        "destino": "torronco-bastao",
+        "proposta": false
+      }
+    ]
+  },
+  {
+    "familia": "Torvargo",
+    "formas": [
+      {
+        "id": "torvargo",
+        "nome": "Torvargo",
+        "estagio": "Adulto",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/torvargo.png"
+      },
+      {
+        "id": "torvargo-baby",
+        "nome": "Torvargo — Bebê",
+        "estagio": "Bebê",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/torvargo-baby.png"
+      },
+      {
+        "id": "torvargo-child",
+        "nome": "Torvargo — Criança",
+        "estagio": "Criança",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/torvargo-child.png"
+      },
+      {
+        "id": "torvargo-young",
+        "nome": "Torvargo — Jovem",
+        "estagio": "Jovem",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/torvargo-young.png"
+      }
+    ],
+    "ligacoes_ilustradas": [
+      {
+        "origem": "torvargo-baby",
+        "destino": "torvargo-child",
+        "proposta": false
+      },
+      {
+        "origem": "torvargo-child",
+        "destino": "torvargo-young",
+        "proposta": false
+      },
+      {
+        "origem": "torvargo-young",
+        "destino": "torvargo",
+        "proposta": false
+      }
+    ]
+  },
+  {
+    "familia": "Trancoura",
+    "formas": [
+      {
+        "id": "bobim",
+        "nome": "Bobim",
+        "estagio": "Bebê",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/bobim.png"
+      },
+      {
+        "id": "tatimbo",
+        "nome": "Tatimbo",
+        "estagio": "Criança",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/tatimbo.png"
+      },
+      {
+        "id": "trancasco",
+        "nome": "Trancasco",
+        "estagio": "Jovem",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/trancasco.png"
+      },
+      {
+        "id": "trancoura",
+        "nome": "Trancoura",
+        "estagio": "Adulto",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/trancoura.png"
+      }
+    ],
+    "ligacoes_ilustradas": [
+      {
+        "origem": "bobim",
+        "destino": "tatimbo",
+        "proposta": false
+      },
+      {
+        "origem": "tatimbo",
+        "destino": "trancasco",
+        "proposta": false
+      },
+      {
+        "origem": "trancasco",
+        "destino": "trancoura",
+        "proposta": false
+      }
+    ]
+  },
+  {
+    "familia": "Trinca-brasas / cérbero",
+    "formas": [
+      {
+        "id": "trinca-brasas",
+        "nome": "Trinca-brasas",
+        "estagio": "Criança",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/trinca-brasas.png"
+      },
+      {
+        "id": "braseco",
+        "nome": "Braseco",
+        "estagio": "Bebê",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/braseco.png"
+      },
+      {
+        "id": "tricordio",
+        "nome": "Tricórdio",
+        "estagio": "Adulto",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/tricordio.png"
+      },
+      {
+        "id": "trincaguarda",
+        "nome": "Trincaguarda",
+        "estagio": "Jovem",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/trincaguarda.png"
+      }
+    ],
+    "ligacoes_ilustradas": [
+      {
+        "origem": "braseco",
+        "destino": "trinca-brasas",
+        "proposta": false
+      },
+      {
+        "origem": "trinca-brasas",
+        "destino": "trincaguarda",
+        "proposta": false
+      },
+      {
+        "origem": "trincaguarda",
+        "destino": "tricordio",
+        "proposta": false
+      }
+    ]
+  },
+  {
+    "familia": "Urso polar / Borealvo",
+    "formas": [
+      {
+        "id": "borealvo",
+        "nome": "Adulto — Borealvo (nome proposto)",
+        "estagio": "Adulto",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/borealvo.png"
+      },
+      {
+        "id": "urso-polar-young",
+        "nome": "Urso polar / Borealvo · Jovem",
+        "estagio": "Jovem",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/urso-polar-young.png"
+      },
+      {
+        "id": "urso-polar-baby",
+        "nome": "Urso polar / Borealvo · Bebê",
+        "estagio": "Bebê",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/urso-polar-baby.png"
+      },
+      {
+        "id": "urso-polar-child",
+        "nome": "Urso polar / Borealvo · Criança",
+        "estagio": "Criança",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/urso-polar-child.png"
+      }
+    ],
+    "ligacoes_ilustradas": [
+      {
+        "origem": "urso-polar-baby",
+        "destino": "urso-polar-child",
+        "proposta": false
+      },
+      {
+        "origem": "urso-polar-child",
+        "destino": "urso-polar-young",
+        "proposta": false
+      },
+      {
+        "origem": "urso-polar-young",
+        "destino": "borealvo",
+        "proposta": false
+      }
+    ]
+  },
+  {
+    "familia": "Velaravan",
+    "formas": [
+      {
+        "id": "dunelo",
+        "nome": "Dunelo",
+        "estagio": "Criança",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/dunelo.png"
+      },
+      {
+        "id": "velaravan",
+        "nome": "Velaravan",
+        "estagio": "Adulto",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/velaravan.png"
+      },
+      {
+        "id": "velaruta",
+        "nome": "Velaruta",
+        "estagio": "Jovem",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/velaruta.png"
+      },
+      {
+        "id": "velim",
+        "nome": "Velim",
+        "estagio": "Bebê",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/velim.png"
+      }
+    ],
+    "ligacoes_ilustradas": [
+      {
+        "origem": "velim",
+        "destino": "dunelo",
+        "proposta": false
+      },
+      {
+        "origem": "dunelo",
+        "destino": "velaruta",
+        "proposta": false
+      },
+      {
+        "origem": "velaruta",
+        "destino": "velaravan",
+        "proposta": false
+      }
+    ]
+  },
+  {
+    "familia": "Vespergume",
+    "formas": [
+      {
+        "id": "orelavela",
+        "nome": "Orelavela",
+        "estagio": "Criança",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/orelavela.png"
+      },
+      {
+        "id": "ossavento",
+        "nome": "Ossavento",
+        "estagio": "Jovem",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/ossavento.png"
+      },
+      {
+        "id": "pavioz",
+        "nome": "Pavioz",
+        "estagio": "Bebê",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/pavioz.png"
+      },
+      {
+        "id": "vespergume",
+        "nome": "vespergume",
+        "estagio": "Adulto",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/vespergume-folha-concept-v2.png"
+      }
+    ],
+    "ligacoes_ilustradas": [
+      {
+        "origem": "pavioz",
+        "destino": "orelavela",
+        "proposta": false
+      },
+      {
+        "origem": "orelavela",
+        "destino": "ossavento",
+        "proposta": false
+      },
+      {
+        "origem": "ossavento",
+        "destino": "vespergume",
+        "proposta": false
+      }
+    ]
+  },
+  {
+    "familia": "Vesperálito",
+    "formas": [
+      {
+        "id": "vespardo",
+        "nome": "Vespardo",
+        "estagio": "Criança",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/vespardo.png"
+      },
+      {
+        "id": "vesperalito",
+        "nome": "Vesperálito",
+        "estagio": "Adulto",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/vesperalito.png"
+      },
+      {
+        "id": "vesperante",
+        "nome": "Vesperante",
+        "estagio": "Jovem",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/vesperante.png"
+      },
+      {
+        "id": "vespim",
+        "nome": "Vespim",
+        "estagio": "Bebê",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/vespim.png"
+      }
+    ],
+    "ligacoes_ilustradas": [
+      {
+        "origem": "vespim",
+        "destino": "vespardo",
+        "proposta": false
+      },
+      {
+        "origem": "vespardo",
+        "destino": "vesperante",
+        "proposta": false
+      },
+      {
+        "origem": "vesperante",
+        "destino": "vesperalito",
+        "proposta": false
+      }
+    ]
+  },
+  {
+    "familia": "Viúva-negra / Seraf Seda",
+    "formas": [
+      {
+        "id": "seraf-seda",
+        "nome": "Seraf Seda (nome proposto)",
+        "estagio": "Adulto",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/seraf-seda.png"
+      },
+      {
+        "id": "viuva-baby",
+        "nome": "Viúva-negra / Seraf Seda · Bebê",
+        "estagio": "Bebê",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/viuva-baby.png"
+      },
+      {
+        "id": "viuva-child",
+        "nome": "Viúva-negra / Seraf Seda · Criança",
+        "estagio": "Criança",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/viuva-child.png"
+      },
+      {
+        "id": "viuva-young",
+        "nome": "Viúva-negra / Seraf Seda · Jovem",
+        "estagio": "Jovem",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/viuva-young.png"
+      }
+    ],
+    "ligacoes_ilustradas": [
+      {
+        "origem": "viuva-baby",
+        "destino": "viuva-child",
+        "proposta": false
+      },
+      {
+        "origem": "viuva-child",
+        "destino": "viuva-young",
+        "proposta": false
+      },
+      {
+        "origem": "viuva-young",
+        "destino": "seraf-seda",
+        "proposta": false
+      }
+    ]
+  },
+  {
+    "familia": "Vortentáculo",
+    "formas": [
+      {
+        "id": "vortespira",
+        "nome": "Vortespira",
+        "estagio": "Jovem",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/vortespira.png"
+      },
+      {
+        "id": "vortelo",
+        "nome": "Vortelo",
+        "estagio": "Criança",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/vortelo.png"
+      },
+      {
+        "id": "vortentaculo",
+        "nome": "Vortentáculo",
+        "estagio": "Adulto",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/vortentaculo.png"
+      },
+      {
+        "id": "vortim",
+        "nome": "Vortim",
+        "estagio": "Bebê",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/vortim.png"
+      }
+    ],
+    "ligacoes_ilustradas": [
+      {
+        "origem": "vortim",
+        "destino": "vortelo",
+        "proposta": false
+      },
+      {
+        "origem": "vortelo",
+        "destino": "vortespira",
+        "proposta": false
+      },
+      {
+        "origem": "vortespira",
+        "destino": "vortentaculo",
+        "proposta": false
+      }
+    ]
+  },
+  {
+    "familia": "Yaguarú / onça mumificada",
+    "formas": [
+      {
+        "id": "yaguaru-memoria",
+        "nome": "Yaguarú",
+        "estagio": "Criança",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/yaguaru-memoria.png"
+      },
+      {
+        "id": "yaguarda",
+        "nome": "Yaguarda",
+        "estagio": "Jovem",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/yaguarda.png"
+      },
+      {
+        "id": "yaguarion",
+        "nome": "Yaguarion",
+        "estagio": "Adulto",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/yaguarion.png"
+      },
+      {
+        "id": "yaguim",
+        "nome": "Yaguim",
+        "estagio": "Bebê",
+        "arte_nova": false,
+        "imagem": "art/creatures/soulsmonsters concept art/yaguim.png"
+      }
+    ],
+    "ligacoes_ilustradas": [
+      {
+        "origem": "yaguim",
+        "destino": "yaguaru-memoria",
+        "proposta": false
+      },
+      {
+        "origem": "yaguaru-memoria",
+        "destino": "yaguarda",
+        "proposta": false
+      },
+      {
+        "origem": "yaguarda",
+        "destino": "yaguarion",
+        "proposta": false
+      }
+    ]
+  }
+]

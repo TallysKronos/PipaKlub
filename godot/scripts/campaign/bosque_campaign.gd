@@ -130,6 +130,8 @@ static func objective(player: Dictionary, scene: String) -> String:
 		if local.strip_edges().is_empty() and away and int(beat.get("act",0))>=4:return "Próximo passo · "+Story.objective(player)+" Use o mapa de Kronasta (M)."
 		return local
 	# The Trovareta storm (act 4) overrides the Bosque's exploration hints.
-	if Story.current_beat(player).get("id","")=="trovareta": return Story.current_beat(player).text
+	if beat.get("id","")=="trovareta": return beat.text
 	if preload("res://scripts/campaign/park_training.gd").needs_rest(player): return "Seu parceiro precisa descansar. Há bancos na Clareira do Marco."
-	return {"kronasta-bosque-a":"Exploração opcional · siga a trilha ou procure os desvios dos platôs.","kronasta-bosque-b":"Atravesse o riacho pela ponte e siga até a Clareira do Marco.","kronasta-bosque-c":"Clareira descoberta · explore o mirante, descanse ou use o atalho de volta."}.get(scene,"")
+	if scene=="kronasta-bosque-a" and beat.get("id","")=="bosque":
+		return "Siga a Trilha das Copas até o Desvio do Riacho. A Clareira do Marco fica depois da ponte."
+	return {"kronasta-bosque-a":"Explore os desvios dos platôs ou siga a trilha até o Desvio do Riacho.","kronasta-bosque-b":"Atravesse o riacho pela ponte e siga até a Clareira do Marco.","kronasta-bosque-c":"Clareira descoberta · explore o mirante, descanse ou use o atalho de volta."}.get(scene,"")

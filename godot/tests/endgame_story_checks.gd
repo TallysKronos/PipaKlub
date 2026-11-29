@@ -107,7 +107,10 @@ func _initialize() -> void:
 	check(Story.state(player, "industrial") == "aberto", "Vila Operária reachable for the warehouse")
 	check(Story.released(player).any(func(e): return e.id == "industrial"), "warehouse listed in travel at night")
 	for i in 5: check(duel("galpao", "won"), "warehouse duel %d" % i)
-	check(duel("gollia-bando", "won") and duel("gollia-bando", "won"), "Gollia and his partner")
+	check(duel("gollia-bando", "won"), "Gollia challenges with Azulão")
+	check(Endgame.prompt(session.snapshot().player,"gollia-bando").contains("Azulfazo Sombrio"), "the next opponent is the transformed Azulão")
+	check(duel("gollia-bando", "won"), "Azulfazo Sombrio can be defeated and settled")
+	check(Endgame.after(session.snapshot().player,"gollia-bando").contains("desfaz fio por fio"), "victory reveals the loss of the almática")
 	player = session.snapshot().player
 	check(Story.state(player, "montanha") == "aberto", "Serra reopens for the generator")
 	check(talk("gerador"), "generator")
@@ -181,6 +184,12 @@ func duel(id: String, outcome: String) -> bool:
 	if Endgame.new(session).begin(id, spot(id)).status != "ok": return false
 	var saved: Dictionary = session.snapshot()
 	if saved.player.encounter.kind != "endgame-step" or not State.valid_encounter(saved.player.encounter): return false
+	if id=="gollia-bando" and saved.player.encounter.duel==1:
+		var encounter: Dictionary = saved.player.encounter
+		check(encounter.state.enemyModelId=="azulfazo-possuido","second fight uses the possessed model")
+		var legacy := encounter.duplicate(true)
+		legacy.state.enemyModelId="pipa-dragao-desatada"
+		check(Endgame.valid(legacy),"a legacy Gollia duel can still resume")
 	saved.player.encounter.state.outcome = outcome
 	if session.checkpoint(saved.checkpoint, saved.player).status != "ok": return false
 	return Endgame.new(session).settle().status == "ok"

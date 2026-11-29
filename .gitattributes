@@ -10,6 +10,9 @@ output/pdf/PipaKlub-Fios-do-Principio-Paginas-01-08-v1.pdf filter=lfs diff=lfs m
 output/pdf/pipaklub-benchmark-pokemon-digimon.pdf filter=lfs diff=lfs merge=lfs -text
 output/pipaklub-benchmark-pokemon-digimon.zip filter=lfs diff=lfs merge=lfs -text
 output/soulmonsters-overworld-v1.zip filter=lfs diff=lfs merge=lfs -text
-
 # Author-approved project hash requires its original LF bytes.
 art/soulgen/keys/retalho-original/cutout-rig-v2/author-approved.portable.soulgen.json text eol=lf
+documentation/creatures/atlas-evolutivo-v1/Atlas[[:space:]]ramificado.pdf filter=lfs diff=lfs merge=lfs -text
+exports/soulmonsters-*/Soulmonsters.pck filter=lfs diff=lfs merge=lfs -text
+exports/soulmonsters-*/Soulmonsters.exe filter=lfs diff=lfs merge=lfs -text
+documentation/creatures/atlas-evolutivo-v1/Atlas[[:space:]]das[[:space:]]familias.pdf filter=lfs diff=lfs merge=lfs -text

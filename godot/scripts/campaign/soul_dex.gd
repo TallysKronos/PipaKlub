@@ -1,10 +1,7 @@
 extends RefCounted
-const Follow = preload("res://scripts/campaign/companion_follow.gd")
-const Ink = preload("res://scripts/campaign/battle_ink.gd")
+const SpriteClip = preload("res://scripts/campaign/dex_sprite.gd")
 static var catalog: Dictionary = {}
 static var indexed: Dictionary = {}
-static var portraits: Dictionary = {}
-static var combat: Dictionary = {}
 
 static func data() -> Dictionary:
 	if catalog.is_empty():
@@ -26,17 +23,6 @@ static func known(player: Dictionary) -> Dictionary:
 	for partner in player.get("partners",[]): result[canonical(str(partner.get("modelId","")))]=true
 	return result
 
-static func art(id: String) -> Texture2D:
-	id = canonical(id)
-	if portraits.has(id): return portraits[id]
-	if combat.is_empty(): combat = JSON.parse_string(FileAccess.get_file_as_string("res://assets/campaign/content.json")).combat
-	var key := Follow.combat_art_id(id)
-	var result: Texture2D
-	if combat.has(key): result = Ink.portrait(load("res://assets/campaign/"+combat[key].image),key)
-	else: result = Follow.overworld_portrait(id)
-	portraits[id]=result
-	return result
-
 static func filtered(player: Dictionary, query: String, stage: String, scope: String, alphabetical: bool = false) -> Array:
 	var observed := known(player)
 	var out: Array = []
@@ -54,16 +40,17 @@ static func filtered(player: Dictionary, query: String, stage: String, scope: St
 
 static func component(id: String) -> Dictionary:
 	id = canonical(id)
+	var lineage: Array = data().edges.filter(func(edge): return edge.kind != "interweaving")
 	var members := {id:true}
 	var changed := true
 	while changed:
 		changed=false
-		for edge in data().edges:
+		for edge in lineage:
 			if members.has(edge.from) or members.has(edge.to):
 				for key in [edge.from,edge.to]:
 					if not members.has(key): members[key]=true;changed=true
 	var edges: Array = []
-	for edge in data().edges:
+	for edge in lineage:
 		if members.has(edge.from) and members.has(edge.to): edges.append(edge)
 	var rows: Array = []
 	for row in data().entries:

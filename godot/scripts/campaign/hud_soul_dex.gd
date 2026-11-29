@@ -89,8 +89,8 @@ func _ready() -> void:
 	preview.reduced_motion=reduced_motion
 	canvas.add_child(preview)
 	place(preview,Rect2(484,146,346,391))
-	configure_option(animations,["Ilustração","Idle","Caminhada"],Rect2(493,558,328,43))
-	animations.item_selected.connect(func(index): preview.set_animation(["Arte","Idle","Walk"][index]))
+	configure_option(animations,["Repouso","Caminhada"],Rect2(493,558,328,43))
+	animations.item_selected.connect(func(index): preview.set_animation(["idle","walk"][index]))
 	panel(Rect2(862,112,386,518))
 	number_label=label("",Rect2(882,128,342,25),20,CYAN,true)
 	name_label=label("",Rect2(882,165,342,43),30,WHITE,true)
@@ -216,7 +216,7 @@ func populate() -> void:
 		var row: Dictionary=rows[page_index*12+i]
 		var tile := Tile.new()
 		tile.entry=row
-		tile.art=Dex.art(row.id)
+		tile.reduced_motion=reduced_motion
 		tile.known=observed.has(row.id)
 		tile.favorite=row.id in player.get("dexFavorites",[])
 		tile.tooltip_text=row.name if tile.known else "#%03d · Não registrado" % int(row.number)
@@ -271,8 +271,6 @@ func select_entry(id: String) -> void:
 	favorite.text="Remover favorito" if selected_id in player.get("dexFavorites",[]) else "Marcar como favorito"
 	preview.configure(selected_id,observed)
 	animations.select(0)
-	animations.set_item_disabled(1,preview.metadata.is_empty())
-	animations.set_item_disabled(2,preview.metadata.is_empty())
 
 func show_tree(value: bool) -> void:
 	tree_mode=value
@@ -291,6 +289,7 @@ func show_tree(value: bool) -> void:
 		tree_graph=null
 	if value:
 		tree_graph=ChartTree.new()
+		tree_graph.reduced_motion=reduced_motion
 		tree_scroll.add_child(tree_graph)
 		tree_graph.configure(selected_id,player)
 		tree_graph.inspected.connect(select_entry)

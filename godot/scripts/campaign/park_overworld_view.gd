@@ -369,7 +369,15 @@ func _physics_process(delta: float) -> void:
 		var rank := gap-(.35 if event.type=="interacao" else 0.0)
 		# After the lesson the tatu only repeats a hint; the soft earth is the step.
 		if event.props.get("acao","")=="learnDig" and saved_player.get("flags",{}).get("canCavar",false): rank+=.6
-		if gap<1.8 and rank<nearest and absf(model.height_at(player)-model.height_at(at))<.25:
+		if gap>=1.8 or absf(model.height_at(player)-model.height_at(at))>=.25: continue
+		var preferred := rank<nearest
+		# Keep hidden items reachable, but let a nearby NPC win when their prompts compete.
+		if absf(rank-nearest)<.12:
+			var hidden_item:bool=event.type=="item" and event.props.get("visibilidade","")=="escondido"
+			var nearby_hidden_item:bool=nearby.get("type")=="item" and nearby.props.get("visibilidade","")=="escondido"
+			if event.type=="npc" and nearby_hidden_item: preferred=true
+			elif hidden_item and nearby.get("type")=="npc": preferred=false
+		if preferred:
 			nearby=event; nearest=rank
 	_update_npc_outline(nearby)
 	hint.text = "" if nearby.is_empty() else nearby.name

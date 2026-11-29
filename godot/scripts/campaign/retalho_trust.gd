@@ -10,7 +10,7 @@ const A="kronasta-pantano-a"
 const B="kronasta-pantano-b"
 const C="kronasta-palafitas-c"
 const SICK=Vector2(20.5,28.5)
-const HERB=Vector2(32.5,19.5)
+const HERB=Vector2(33.5,19.5)
 const RESCUE=Vector2(24.5,7.5)
 const FLAGS=["retalhoVaralLivre","retalhoFugiuVaral","retalhoDoentePantano","retalhoRemedioColetado","retalhoTratadoPantano","retalhoPalafitasLivre","retalhoEscolheuKael","retalhoAcolhido"]
 var session:Node

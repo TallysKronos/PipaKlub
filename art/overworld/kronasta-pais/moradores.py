@@ -1,0 +1,21 @@
+"""Gente que trabalha nas rotas. As falas dão pistas de navegação local."""
+RESIDENTS={
+    'campina-a':('feira-v1/orven','Orven','Quando as pás param, dá para ouvir o riacho atrás do moinho. A estrada desce até a cooperativa.'),
+    'campina-b':('feira-v1/zulmira','Zulmira','Guardei duas sacas para a feira. Se passar por Vila Campina, veja se os toldos já estão abertos.'),
+    'campina-c':('feira-v1/lalau','Lalau','O peixe veio de Beira-Canal esta manhã. Chega cedo porque o barco volta antes do vento virar.'),
+    'serra-a':('serra-v1/oren','Oren','Amarre a linha aqui no abrigo. Depois da curva, o vento pega a pipa por baixo.'),
+    'serra-b':('serra-v1/dona-neve','Dona Neve','Viu a marca azul na régua? Ontem o gelo chegava até ali. Lá embaixo já deve ter água nova.'),
+    'serra-c':('serra-v1/kaiva','Kaiva','Da cúpula eu enxergo as primeiras chaminés. É por ali que a serra entrega o caminho ao Ferro.'),
+    'ferro-a':('vila-operaria-v1/odrik','Odrik','Escute o cabo cantar. Quando ele silencia, o cesto de minério chegou à oficina.'),
+    'ferro-b':('vila-operaria-v1/bruno-solda','Bruno','De manhã a gente aquece os fornos. Ao meio-dia já tem oficina usando o vapor lá do outro lado.'),
+    'ferro-c':('vila-operaria-v1/rivka','Rivka','O vagão termina a viagem aqui. Para a capital, as peças seguem pela estrada.'),
+    'veredas-a':('palafitas-v1/caio','Caio','Minha avó riscava a altura da cheia no batente. Hoje o sensor apita, mas eu ainda olho a risca.'),
+    'veredas-b':('palafitas-v1/kessai','Kessai','A proa precisa passar bem no meio dos pilares. Na cheia eu alcanço o tablado com a mão.'),
+    'veredas-c':('palafitas-v1/oruvo','Oruvo','O sal começa pouco depois das palafitas. Dá para sentir antes de ver a praia.'),
+    'matriz-a':('centro-v1/leo-antena','Léo','Olha as etiquetas das caixas. Grão de Campina, bobina do Ferro. Tudo passa por este terminal.'),
+    'matriz-b':('centro-v1/oriel','Oriel','O relógio da torre bate e a praça inteira muda de turno. Quer sossego? Pega a saída para a enseada.'),
+    'matriz-c':('centro-v1/vitra','Vitra','Tinta azul é canal, verde é estrada velha. Ainda desenho a primeira versão de cada carta à mão.'),
+    'costa-a':('porto-v1/elune','Elune','Essa duna andou desde a última medição. A estação fica firme, quem muda de lugar é a areia.'),
+    'costa-b':('porto-v1/neris','Neris','Na enseada a água parece parada. Repara nos mastros e dá para ver a maré respirando.'),
+    'costa-c':('porto-v1/jurandir','Jurandir','O primeiro barco traz gente das ilhas. O último leva os caixotes da capital.'),
+}

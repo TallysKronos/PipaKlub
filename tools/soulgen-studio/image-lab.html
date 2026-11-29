@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Laboratório de criaturas · Soulgen</title><link rel="stylesheet" href="image-lab.css"></head>
+<body><header><a href="/" class="brand">◇ &nbsp;Soulgen Studio</a><span id="connection">Conectando ao ComfyUI…</span></header>
+<main><h1>Laboratório de criaturas</h1>
+<div class="layout"><form id="form">
+<section><h2>Direção de arte</h2><label>Buscar conceito<input type="search" id="search" placeholder="Nome, animal ou elemento"></label><div class="pair"><label>Preset<select id="preset"></select></label><button id="random" type="button">Sortear</button></div>
+<label>Estágio<select id="stage"><option>Adulto</option><option>Jovem</option><option>Child</option><option>Baby</option></select></label>
+<label>Prompt de geração<textarea id="prompt" rows="7" maxlength="10000" required></textarea></label>
+<label>Modo de criação<select id="createMode"><option value="original">Nova espécie · direção por texto</option><option value="identity">Variação de uma criatura · usar imagem</option></select></label>
+<div id="referenceFields" hidden><label>Referência de identidade<select id="reference"><option value="">Escolha uma referência</option><option>Estrondorso</option><option selected>Jubanévoa</option><option>Tapifluxo</option><option>Baby</option><option>Child</option><option>Jovem</option></select></label>
+<label>Importar referência PNG<input type="file" id="file" accept="image/png"></label>
+<label>Referência complementar (PNG opcional)<input id="studyFile" type="file" accept="image/png"></label>
+<span id="studyName"></span> <button id="clearStudy" type="button" hidden>Remover referência complementar</button></div>
+<label>Inspiração de design<select id="inspiration"><option value="">Soulmonster</option><option value="digimon">Digimon · anatomia e evolução</option><option value="pokemon">Pokémon · silhueta e proporções</option><option value="fakemon">Fakemon · fusão de conceitos</option></select></label></section>
+<details><summary>Ajustes do Qwen-Image 2.1</summary><div class="pair"><label>Resolução<select id="size"><option>512</option><option selected>768</option><option>1024</option></select></label><label>Passos<input id="steps" type="number" min="4" max="40" value="25" required></label></div><label>Seed<input id="seed" type="number" min="0" max="4294967295" placeholder="Aleatória"></label></details>
+<button class="primary" id="generate">Gerar imagem ↗</button><output id="message" role="status"></output></form>
+<div><article><div class="bar"><div><small>PRANCHA DE ESTUDO</small><h2 id="title">Jubanévoa</h2></div><select id="view" aria-label="Visualização"><option>Ilustração</option><option>Silhueta 96 px</option><option>Comparar</option></select></div>
+<div id="board"><figure id="left" hidden><img alt="Imagem de comparação"><figcaption></figcaption></figure><figure><img id="art" alt="Criatura selecionada"><canvas id="mask" width="96" height="96" hidden></canvas><figcaption id="caption"></figcaption></figure></div>
+<div class="bar bottom"><button type="button" id="pin">Fixar para comparar</button><a id="download" download="conceito.png">Baixar PNG ↓</a></div></article>
+<section id="production"><h2>Produzir a partir da arte selecionada</h2>
+<label>Estudo<select id="deliverable"><option value="sheet">Prancha completa · vistas, lineart e detalhes</option><option value="front">Frente</option><option value="side">Perfil</option><option value="rear">Costas</option><option value="three">Três quartos</option><option value="ink">Lineart</option><option value="battle">Redesenho para sprite de batalha</option></select></label>
+<label>Marcas que devem permanecer<input id="identity" maxlength="600" placeholder="Ex.: pérola suspensa, olhos turquesa e três pregas"></label>
+<p><button id="derive">Gerar estudo no ComfyUI ↗</button></p>
+<details><summary>Prancha dirigida · seis estudos individuais</summary>
+<p><button id="startSheet">Gerar seis estudos da arte selecionada</button></p>
+<label>Prancha em revisão<select id="sheetList"></select></label>
+<label>Correção para a próxima vista refeita<input id="tileCorrection" maxlength="600" placeholder="Ex.: recorte só a pérola e o nó que a prende ao peito"></label>
+<div id="sheetTiles"></div><p><button id="exportSheet" disabled>Baixar prancha PNG</button></p>
+<h3>Atlas direcional</h3>
+<div class="pair"><label>Quadro<select id="atlasSize"><option>48</option><option>64</option><option selected>96</option><option>128</option><option>192</option></select></label><label>Paleta compartilhada<select id="atlasColors"><option>16</option><option selected>32</option><option>64</option></select></label></div>
+<p><button id="makeAtlas" disabled>Preparar frente, perfil e costas</button></p>
+<div id="atlasPreview" hidden><img alt="Frente, perfil e costas em pixel art" style="width:min(100%,576px);image-rendering:pixelated">
+<details><summary>Retocar pixels do atlas</summary>
+<div class="pair"><label>Vista<select id="editAngle"><option>Frente</option><option>Perfil</option><option>Costas</option></select></label><label>Ferramenta<select id="editMode"><option value="erase">Apagar</option><option value="restore">Restaurar original</option></select></label><label>Ponta<select id="brushSize"><option>1</option><option>3</option><option>5</option></select></label></div>
+<p>Arraste sobre os pixels. O fundo quadriculado representa a transparência.</p>
+<canvas id="atlasEditor" style="margin:0;width:min(100%,384px);height:auto;touch-action:none;cursor:crosshair;background:repeating-conic-gradient(#65716c 0% 25%,#45514e 0% 50%) 0 0/16px 16px" aria-label="Área de retoque da vista selecionada"></canvas>
+<p><button id="undoPixels" disabled>Desfazer traço</button></p></details>
+<p><a id="atlasPNG" download>Baixar atlas PNG</a> · <a id="atlasJSON" download>Baixar coordenadas JSON</a></p></div>
+</details>
+<details><summary>Converter a arte selecionada em sprite PNG</summary>
+<div class="pair"><label>Grade<select id="grid"><option>48</option><option>64</option><option selected>96</option><option>128</option><option>192</option></select></label><label>Cores<select id="colors"><option>16</option><option selected>32</option><option>64</option></select></label></div>
+<p><button id="pixelize">Pré-visualizar sprite</button></p>
+<div id="pixelPreview" hidden><img alt="Sprite em escala ampliada" width="192" height="192" style="image-rendering:pixelated"><p><a id="savePixel" download>Baixar sprite PNG ↓</a></p></div></details>
+<output id="productionStatus" role="status"></output></section>
+<section class="library"><div class="bar"><h2>Acervo visual</h2><span id="count"></span></div><div id="gallery"></div></section>
+<section><div class="bar"><h2>Fila de geração</h2><span>ComfyUI local</span></div><div id="jobs"></div></section></div></div></main>
+<script type="module" src="image-lab.mjs"></script></body></html>

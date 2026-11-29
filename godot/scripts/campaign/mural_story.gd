@@ -12,11 +12,11 @@ static func step(player:Dictionary)->int:
 	for i in FLAGS.size():
 		if not player.get("flags",{}).get(FLAGS[i],false):return i
 	return FLAGS.size()
-static func nodes()->Array:
+static func nodes(player: Dictionary = {})->Array:
 	return [
 		{"title":"O visitante e o ovo","text":"Tyler: Olha a primeira marca. Alguém vem do céu, trazendo um ovo de luz.\n\nKael: Parece uma história desenhada na pedra.\n\nTyler: Uma história que alguém quis guardar por muito tempo."},
 		{"title":"A ponta da linha","text":"Tyler: Aqui, a criatura oferece a ponta da linha. É ela quem escolhe se aproximar.\n\nKael: Na última marca alguém tenta puxar… mas o desenho muda.\n\nTyler: Quem estica a linha à força não forma laço."},
-		{"title":"A Rabiola Antiga","text":"Kael: A rabiola… está brilhando!\n\nTyler: O ovo do mural respondeu a ela. Você sentiu também, Rabbito?\n\nKael: Eu desenhei o Rabbito sem saber como ele poderia ganhar vida. E essa rabiola veio parar nas minhas mãos…\n\nTyler: Vamos guardar o que vimos. Ainda há muita coisa que essas marcas não contam."}
+		{"title":"A Rabiola Antiga","text":"Kael: A rabiola… está brilhando!\n\nTyler: O ovo do mural respondeu a ela. Você sentiu isso também, %s?\n\nKael: Quando prendi a rabiola na minha pipa, ela ficou quieta até de madrugada. Aqui bastou chegar perto.\n\nTyler: Vamos guardar o que vimos. Ainda há muita coisa que essas marcas não contam." % preload("res://scripts/campaign/opening.gd").partner_name(player)}
 	]
 func near(scene:String,target:Vector2,point:Vector2)->bool:
 	var saved:Dictionary=session.snapshot()

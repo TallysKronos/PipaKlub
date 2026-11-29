@@ -120,19 +120,21 @@ func walk_room(target: Vector2) -> bool:
 	if path.is_empty(): return check(false, "route to " + str(target))
 	for point in path:
 		for tick in 200:
-			if room.actor.distance_to(point) < 5: break
+			if room.actor.distance_to(point) < 1: break
 			var before: Vector2 = room.actor
-			direction((room.project(point) - room.project(room.actor)).normalized())
-			room._process(1.0 / 60)
+			var heading: Vector2 = room.actor.direction_to(point)
+			direction((room.project(room.actor + heading * 256) - room.project(room.actor)).normalized())
+			room._process(minf(1.0 / 60, room.actor.distance_to(point) / 360.0))
 			walked += before.distance_to(room.actor)
 			if tick == 199:
 				direction(Vector2.ZERO)
-				return check(false, "movement stall at " + str(room.actor))
+				return check(false, "movement stall at %s toward %s" % [room.actor, point])
 	direction(Vector2.ZERO)
 	room._process(0)
 	return check(room.actor.distance_to(target) < 110, "walked to " + str(target))
 
 func interact_room(id: String) -> bool:
+	if not is_instance_valid(view.room): return check(false, "room available for " + id)
 	for spot in view.room.data.hotspots:
 		if spot.id != id: continue
 		if not walk_room(Vector2(spot.x, spot.y)): return false
@@ -186,12 +188,12 @@ func settle_room() -> void:
 		if is_instance_valid(view.room) and view.room.can_walk and not view.flow_busy and not is_instance_valid(view.scene_loading): return
 		for dialog in get_nodes_in_group("manga_dialogue"):
 			if dialog.is_visible_in_tree() and dialog.cancel_button_text.is_empty(): dialog.confirmed.emit()
-		# The birth screen unlocks "Conhecer meu parceiro" only with window focus,
-		# which a virtual display never grants.
+		# frame() freezes the tree. Resume the reveal until its actual button unlocks.
+		for child in view.get_children():
+			if child.get_script() == preload("res://scripts/campaign/workshop_birth_view.gd"):
+				child.reveal.set_process(true)
 		var meet := button(view, "Conhecer meu parceiro")
-		if meet != null and meet.is_visible_in_tree():
-			if meet.disabled and wait > 90: meet.disabled = false
-			if not meet.disabled: meet.pressed.emit()
+		if meet != null and meet.is_visible_in_tree() and not meet.disabled: meet.pressed.emit()
 		await process_frame
 
 ## The neighbourhood city view raises one action per doorway (workshop, park, morro).
@@ -463,31 +465,7 @@ func walk_park_exit(scene: String, destination: String) -> bool:
 	for event in view.park.model.data.events:
 		if event.type == "saida" and event.props.get("destino", "") == destination and ParkCheckpoint.allowed(event, view.session.snapshot().player, view.park.area_id): exit = event
 	if not check(not exit.is_empty(), "exit from " + scene + " to " + destination): return false
-	var goal := Vector2(exit.u + .5, exit.v + .5)
-	var target := Vector2.INF
-	for offset in [Vector2.ZERO, Vector2.RIGHT, Vector2.LEFT, Vector2.UP, Vector2.DOWN]:
-		if view.park.model.path_to(view.park.player, goal + offset).size() > 0: target = goal + offset; break
-	if not check(target.is_finite(), "route to the exit of " + scene): return false
-	for attempt in 6:
-		view.park.paused = false
-		view.park.walk_to(target)
-		for tick in 6000:
-			if view.session.snapshot().checkpoint.kind == "encounter": break
-			if view.park.player.distance_to(target) < .05: break
-			view.park._physics_process(1.0 / 60.0)
-		if view.session.snapshot().checkpoint.kind != "encounter": break
-		for wait in 600:
-			if is_instance_valid(view.battle): break
-			await process_frame
-		if not check(is_instance_valid(view.battle), "wild encounter opened during actual walking"): return false
-		view.battle.paused = true
-		view.battle._physics_process(0)
-		await frame()
-		if not click("Fugir sem recompensa"): return false
-		if not check(await park_ready() and view.session.snapshot().checkpoint.get("scene") == scene, "flee returns to correct route"): return false
-	if not check(view.park.player.distance_to(target) < .05, "walked to the exit of " + scene): return false
-	view.park.nearby = exit
-	view.park.interact()
+	if not await approach_event(scene, exit): return false
 	# Exits are deferred: let the next scene start loading before waiting on it.
 	for wait in 3: await process_frame
 	for wait in 900:
@@ -559,7 +537,11 @@ func run_workshop() -> void:
 	for rod in workshop.model.geometry().rods:
 		mouse(workshop, Vector2(820, 250), true)
 		mouse(workshop, rod, false)
-	if not check(workshop.model.run.stage == 1, "rods placed through view gestures"): return
+	if not check(workshop.model.run.stage == 2, "frame ready for paper"): return
+	for point in workshop.model.geometry().paper_centers:
+		mouse(workshop, point, true)
+		mouse(workshop, point, false)
+	if not check(workshop.model.run.stage == 1, "paper ready for knots"): return
 	for index in 4:
 		var point: Vector2 = workshop.model.geometry().points[index]
 		mouse(workshop, point, true)
@@ -568,30 +550,12 @@ func run_workshop() -> void:
 			if workshop.model.run.step.fill >= (window[0] + window[1]) / 2: break
 			workshop._process(.01)
 		mouse(workshop, point, false)
-	if not check(workshop.model.run.stage == 2, "knots completed through hold/release"): return
-	mouse(workshop, workshop.model.geometry().samples[0], true)
-	for point in workshop.model.geometry().samples:
-		if workshop.model.run.stage != 2: break
-		if "--pointer-ui" in OS.get_cmdline_user_args():
-			var motion := InputEventMouseMotion.new()
-			motion.position = workshop._offset() + point * workshop._scale()
-			workshop.get_viewport().push_input(motion, true)
-		else: workshop.cursor = point
-		workshop._process(.01)
-	mouse(workshop, Vector2(480, 286), false)
-	if not check(workshop.model.run.stage == 3, "paper cut through pointer trace"): return
-	for tick in 2000:
-		if workshop.model.run.stage != 3: break
-		var step: Dictionary = workshop.model.run.step
-		direction(Vector2(clampf(-step.theta * .25 - step.omega * .15, -1, 1), 0))
-		workshop._process(.01)
-	direction(Vector2.ZERO)
-	if not check(workshop.model.run.stage == 4, "flight balanced through movement input"): return
-	mouse(workshop, Vector2(480, 286), true)
+	if not check(workshop.model.run.stage == 4, "knots ready for soul link"): return
+	mouse(workshop, workshop.model.ANCHOR, true)
 	for tick in 500:
 		if workshop.model.run.step.fill >= .88: break
 		workshop._process(.01)
-	mouse(workshop, Vector2(480, 286), false)
+	mouse(workshop, workshop.model.ANCHOR, false)
 	check(workshop.model.run.outcome.get("type") == "born", "soul awakened through hold/release")
 	await frame()
 
@@ -601,35 +565,44 @@ func finish() -> void:
 	if is_instance_valid(view): view.queue_free()
 	quit(1 if failures else 0)
 
-func walk_morro(point: Vector2) -> bool:
-	var map: Node2D = view.park
-	if not check(map.walk_to(point), "click route to " + str(point)): return false
-	for tick in 4000:
-		if map.player.distance_to(point) < 4: break
-		map._physics_process(1.0 / 60)
-		if tick == 3999: return check(false, "Morro movement stall " + str(map.player) + " -> " + str(point))
-	map._physics_process(0)
-	return check(map.player.distance_to(point) < 4, "walked Morro to " + str(point))
-
-func morro_interact(place: Dictionary) -> bool:
-	if not await walk_morro(Vector2(place.point[0], place.point[1])): return false
-	if not check(view.park.near == place.id, "Morro proximity " + place.name): return false
-	var event := InputEventKey.new()
-	event.physical_keycode = KEY_E
-	event.pressed = true
-	view.park._unhandled_input(event)
+func approach_event(scene: String, event: Dictionary) -> bool:
+	var goal := Vector2(event.u + .5, event.v + .5)
+	var target := Vector2.INF
+	for offset in [Vector2.ZERO, Vector2.RIGHT, Vector2.LEFT, Vector2.UP, Vector2.DOWN]:
+		if view.park.model.path_to(view.park.player, goal + offset).size() > 0: target = goal + offset; break
+	if not check(target.is_finite(), "route to " + str(event.name)): return false
+	for attempt in 6:
+		view.park.paused = false
+		view.park.walk_to(target)
+		for tick in 6000:
+			if view.session.snapshot().checkpoint.kind == "encounter": break
+			if view.park.player.distance_to(target) < .05: break
+			view.park._physics_process(1.0 / 60.0)
+		if view.session.snapshot().checkpoint.kind != "encounter": break
+		for wait in 600:
+			if is_instance_valid(view.battle): break
+			await process_frame
+		if not check(is_instance_valid(view.battle), "wild encounter opened during actual walking"): return false
+		view.battle.paused = true
+		view.battle._physics_process(0)
+		await frame()
+		if not click("Fugir sem recompensa"): return false
+		if not check(await park_ready() and view.session.snapshot().checkpoint.get("scene") == scene, "flee returns to correct route"): return false
+	if not check(view.park.player.distance_to(target) < .05, "walked to " + str(event.name)): return false
+	view.park.nearby = event
+	view.park.interact()
 	await frame()
 	return true
 
 func run_morro() -> bool:
-	if not interact_room("morro"): return false
-	await frame()
-	if not check(view.session.snapshot().checkpoint.scene == "morro", "entered Morro through street hotspot"): return false
-	for scene in ["morro", "morro-area-2", "morro-area-3", "morro-area-4", "morro-area-5"]:
-		var data: Dictionary = view.park.data
-		if not check(data.id == scene, "reached " + scene): return false
-		var npc: Dictionary = data.places.filter(func(p): return p.has("stage"))[0]
-		if not await morro_interact(npc): return false
+	if not await street_action("morro","morro"): return false
+	var scenes := ParkCheckpoint.MORRO_SCENES
+	for scene in scenes:
+		if not check(await park_ready() and view.park.get_meta("campaign_scene", "") == scene, "reached " + scene): return false
+		var challengers: Array = view.park.interaction_events.filter(func(e): return e.props.get("acao","") == "morroDuel")
+		if not check(not challengers.is_empty(), "challenger available in " + scene): return false
+		var stage: String = challengers[0].props.duel
+		if not await approach_event(scene, challengers[0]): return false
 		for child in view.get_children():
 			if child.is_in_group("manga_dialogue") and not child.cancel_button_text.is_empty(): confirm_popup(child)
 		await frame()
@@ -666,33 +639,22 @@ func run_morro() -> bool:
 				view.battle.paused = false
 				resumed = true
 		for action in Controls.DEFAULTS: Input.action_release("campaign_" + action)
-		print("MORRO ACTUAL RESULT ", data.stage, " ", view.battle.model.outcome, " rounds=", view.battle.model.actors.map(func(a): return a.rounds))
-		if not check(view.battle.model.outcome == "won", "actual input victory " + data.stage): return false
+		print("MORRO ACTUAL RESULT ", stage, " ", view.battle.model.outcome, " rounds=", view.battle.model.actors.map(func(a): return a.rounds))
+		if not check(view.battle.model.outcome == "won", "actual input victory " + stage): return false
 		await frame()
 		if not click(view.battle.finish_button.text): return false
 		await frame()
 		dismiss_notice()
 		await frame()
-		if not check(view.session.snapshot().player.get("morro", {}).get("stars", {}).has(data.stage), "victory persists and unlocks passage"): return false
-		if not check(not view.park.gate_closed, "gate removed after victory"): return false
-		if scene != "morro-area-5":
-			var exit_place: Dictionary = data.places.filter(func(p): return p.get("action", "") == "road_next")[0]
-			if not await morro_interact(exit_place): return false
-	# Test the final exit, re-entry and traversal without replaying cleared fights.
-	var final_exit: Dictionary = view.park.data.places.filter(func(p): return p.get("action", "") == "road_next")[0]
-	if not await morro_interact(final_exit): return false
-	if not check(view.session.snapshot().checkpoint.scene == "quintal", "Mikka exit returns to city"): return false
-	if not interact_room("morro"): return false
-	await frame()
-	for scene in ["morro", "morro-area-2", "morro-area-3", "morro-area-4"]:
-		if not check(not view.park.gate_closed, "cleared passage remains open on revisit"): return false
-		var next_exit: Dictionary = view.park.data.places.filter(func(p): return p.get("action", "") == "road_next")[0]
-		if not await morro_interact(next_exit): return false
-	# Return through every cleared area; no teleports or reward injection.
-	for scene in ["morro-area-5", "morro-area-4", "morro-area-3", "morro-area-2", "morro"]:
-		var data: Dictionary = view.park.data
-		var back: Dictionary = data.places.filter(func(p): return p.get("action", "") in ["road_back", "quintal"])[0]
-		if not await morro_interact(back): return false
+		if not check(view.session.snapshot().player.get("morro", {}).get("stars", {}).has(stage), "victory persists and unlocks passage"): return false
+		var index := scenes.find(scene)
+		var destination: String = scenes[index+1] if index+1 < scenes.size() else "quintal"
+		if not await walk_park_exit(scene,destination): return false
+	if not await street_action("morro","morro"): return false
+	for i in range(scenes.size()-1):
+		if not await walk_park_exit(scenes[i],scenes[i+1]): return false
+	for i in range(scenes.size()-1,-1,-1):
+		if not await walk_park_exit(scenes[i],scenes[i-1] if i > 0 else "quintal"): return false
 	check(view.session.snapshot().checkpoint.scene == "quintal", "returned from Morro to street")
 	check(view.session.snapshot().player.inventory.get("rabiola-raio", 0) == 1, "Mikka tail uses existing workshop recipe")
 	return true

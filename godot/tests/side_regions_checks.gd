@@ -140,6 +140,11 @@ func run() -> void:
 			for event in CP.data(scene).events:
 				if event.props.get("requer", "") == find.found_flag and event.type == "npc": home = CP.allowed(event, session.snapshot().player, scene)
 		check(home, id + ": aparece em casa")
+		var journal: Array = preload("res://scripts/campaign/kronasta_story.gd").optional_quests(session.snapshot().player)
+		var active := journal.filter(func(entry): return entry.title == find.title)
+		check(active.size() == 1 and not active[0].done and active[0].text == find.back, id + ": diário global orienta a volta ao morador")
+		var delivered := journal.filter(func(entry): return entry.title == fetch.title)
+		check(delivered.size() == 1 and delivered[0].done and delivered[0].text == fetch.after, id + ": diário recorda a entrega concluída")
 		check(talk(id, find.action).status == "ok" and session.snapshot().player.flags.get(find.reward_flag, false), id + ": recompensa da busca de pessoa")
 		check(Regions.objective(session.snapshot().player, region.scenes[0]) == region.guardian.text, id + ": objetivo aponta o guardião")
 		# Guardião.

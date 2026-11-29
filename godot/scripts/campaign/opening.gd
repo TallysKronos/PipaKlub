@@ -7,6 +7,30 @@ var session: Node
 func _init(local_session: Node) -> void:
 	session = local_session
 
+static func partner_name(player: Dictionary) -> String:
+	for partner: Dictionary in player.get("partners", []):
+		if partner.get("origin", "") == BIRTH:
+			return partner.get("personalName", "Rabbito")
+	return "Rabbito"
+
+static func objective(player: Dictionary, checkpoint: Dictionary) -> String:
+	if checkpoint.get("kind") == "opening":
+		var step := int(checkpoint.get("step", 0))
+		if step <= 2: return "Acompanhe a final de Kronasta na TV do quarto."
+		if step <= 4: return "Termine a armação da pipa na bancada do quarto."
+		if step <= 6: return "Procure a rabiola de que Kael se lembra nas caixas da mãe."
+		if step <= 8: return "Prenda a rabiola na pipa e veja se ela responde."
+		if step <= 10: return "Descubra quem está correndo pelo quarto e escolha um nome."
+		if step == 11: return "Escute %s e converse com sua mãe sobre o elo." % partner_name(player)
+		if step == 12: return "Desça com %s para encontrar sua mãe." % partner_name(player)
+		if step == 13 and not player.get("flags", {}).get("heleanaLetterReceived", false):
+			return "Converse com sua mãe antes de sair de casa."
+	if player.get("journey", {}).get("phase", "") == "choose" or checkpoint.get("kind") in ["starter", "workshop"]:
+		return "Escolha a próxima pipa com o Sr. Assis e termine a montagem na oficina."
+	if checkpoint.get("kind") == "practice" or player.get("flags", {}).get("heleanaLetterDelivered", false):
+		return "Treine com o Sr. Assis no laboratório para aprender a conduzir a linha."
+	return "Leve o módulo de sua mãe ao Sr. Assis, no laboratório."
+
 func finish_broadcast(expected: int) -> Dictionary:
 	var saved: Dictionary=session.snapshot()
 	if saved.is_empty() or saved.checkpoint.get("kind")!="opening" or int(saved.checkpoint.step)!=expected or expected not in [0,1]:

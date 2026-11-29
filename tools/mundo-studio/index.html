@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kronasta · Mundo Studio</title>
+<link rel="stylesheet" href="/studio.css">
+</head>
+<body>
+<header class="bar">
+  <div class="brand"><span class="logo">◇</span><span><strong>KRONASTA</strong><small>MUNDO STUDIO</small></span></div>
+  <div class="files"><a href="/bacia" style="color:var(--mint)">Kronasta em pixel art</a><button id="open">Abrir JSON</button><input id="file" type="file" accept=".json" hidden><button id="save" class="primary">Salvar mundo</button></div>
+</header>
+<main>
+  <aside class="left">
+    <section><h2>Região</h2><label>Nome<input id="name"></label>
+    <label>Bioma-base<select id="region"></select></label>
+    <div class="pair"><label>Semente<input id="seed" type="number" value="123"></label></div>
+    <div class="pair"><label>Largura<input id="size" type="number" min="8" max="128" value="44"></label><label>Altura<input id="height" type="number" min="8" max="128" value="38"></label></div>
+    <button id="generate">Gerar nova região</button></section>
+    <section><h2>Terreno</h2><div class="tools" id="terrain"></div>
+    <label>Material<select id="material"></select></label>
+    <div class="pair"><label>Cota<input id="level" type="number" value="0" min="-16" max="32"></label><label>Pincel<input id="radius" type="number" value="1" min="1" max="9"></label></div>
+    <label>Direção da rampa<select id="slope"><option>u+</option><option>u-</option><option>v+</option><option>v-</option></select></label></section>
+  </aside>
+  <article class="stage">
+    <div class="stagebar"><h1 id="title"></h1><div class="views"><button id="iso" aria-pressed="true">Isométrica</button><button id="plan" aria-pressed="false">Planta</button></div></div>
+    <canvas id="viewport" aria-label="Mapa editável"></canvas>
+    <div class="camera"><button id="rotate" title="Girar 90°">↻</button><button id="minus" title="Reduzir zoom">−</button><button id="plus" title="Aumentar zoom">+</button><button id="fit">Enquadrar</button></div>
+    <div class="status"><span id="status">Clique ou arraste para editar. Botão direito para mover a câmera.</span><span id="coord"></span></div>
+  </article>
+  <aside class="right">
+    <section><h2>Objetos</h2><label>Peça<select id="asset"></select></label>
+    <label id="pathrow" hidden>Caminho do GLB<input id="path" placeholder="assets/arvore.glb"></label>
+    <div class="tools" id="objects"></div></section>
+    <section><h2>Histórico</h2><div class="tools"><button id="undo">Desfazer</button><button id="redo">Refazer</button></div></section>
+    <section><h2>Conferência</h2><div id="audit" role="status"></div><dl id="stats"></dl></section>
+    <section><h2>Exportar</h2><button id="mesh">Malha 3D · GLB</button><button id="godot">Cena Godot · TSCN</button><button id="placements">Posições dos objetos · JSON</button></section>
+  </aside>
+</main>
+<script type="module" src="/studio.mjs"></script>
+</body>
+</html>
+

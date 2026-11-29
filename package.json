@@ -29,6 +29,7 @@
     "desktop:smoke:packaged": "node desktop/scripts/smoke-packaged.mjs",
     "steam:config": "node desktop/scripts/steam-vdf.mjs",
     "review:avatar": "node tools/avatar-studio/game-review-server.mjs",
+    "studio:mundo": "node tools/mundo-studio/server.mjs",
     "studio:mapa": "node tools/mapa-studio/server.mjs",
     "mapa:piloto": "node tools/mapa-studio/gerar-piloto.mjs",
     "pixel": "node tools/pixelgen/cli.mjs"

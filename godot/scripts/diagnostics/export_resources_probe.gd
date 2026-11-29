@@ -22,11 +22,18 @@ func run(tree: SceneTree) -> int:
 		check(not story.qa(), "release refuses a QA override")
 		var menu := Title.new()
 		tree.root.add_child(menu)
-		check(menu.column.get_child_count() == 4, "release menu has only player actions")
+		var actions: Array[String] = []
+		for control in menu.column.get_children():
+			var button := control.get_child(0) as Button
+			if button != null:actions.append(button.text)
+		check(actions == ["CONTINUAR","NOVA JORNADA","DUELO POR TURNOS","CONFIGURAÇÕES","SAIR"], "release menu has only player actions")
 		menu.free()
 		story.qa_override = -1
 	var content: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://assets/campaign/content.json"))
 	check(not content.is_empty(), "campaign data is in the package")
+	check(ResourceLoader.exists("res://assets/campaign/cinematics/gollia-evolucao-sombria-v1.ogv","VideoStream"), "Gollia transformation video is in the package")
+	var azulfazo: Dictionary = content.get("combat",{}).get("azulfazo-possuido",{})
+	check(ResourceLoader.exists("res://assets/campaign/" + str(azulfazo.get("image","")),"Texture2D"), "Azulfazo Sombrio battle art is in the package")
 	for file: String in content.get("portraits", {}).values():
 		var portrait_path := "res://assets/campaign/" + file
 		check(ResourceLoader.exists(portrait_path, "Texture2D"), "dialogue portrait: " + portrait_path)

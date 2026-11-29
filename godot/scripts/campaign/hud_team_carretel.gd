@@ -98,6 +98,7 @@ func populate() -> void:
 	if load_state != "ready":
 		label("Carregando equipe…" if load_state=="loading" else "Não foi possível exibir a equipe.",Rect2(70,220,740,70),24,MUTED)
 		var retry := card("Tentar novamente",Rect2(220,300,430,48),null,true)
+		retry.name = "RetryTeam"
 		retry.visible = load_state=="error"
 		retry.pressed.connect(func(): chosen.emit("retry",""))
 		for button in [evolve_button,care_button,equip_button]: button.disabled = true

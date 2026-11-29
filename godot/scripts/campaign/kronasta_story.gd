@@ -39,13 +39,13 @@ const PLACES := [
 ## Story beats that exist in the game today, in the order the objective follows.
 ## Each is complete when done(player) says so; the first open one is the objective.
 const BEATS := [
-	{"id":"prologo","act":0,"place":"rua-dos-ventos","text":"Termine o treino com o Sr. Assis e monte seu primeiro parceiro."},
-	{"id":"mikka","act":1,"place":"morro","text":"Suba o Morro do Sol e vença a Mikka, campeã do primeiro bairro."},
-	{"id":"nina","act":1,"place":"parque","text":"Depois da Mikka, fale com Nina no Jardim das Pipas. A rabiola do Carcará dela foi levada."},
+	{"id":"prologo","act":0,"place":"rua-dos-ventos","text":"Procure o Sr. Assis no laboratório para aprender a conduzir a linha."},
+	{"id":"mikka","act":1,"place":"morro","text":"O regional começa nos bairros. Suba o Morro do Sol e dispute seu primeiro emblema com Mikka."},
+	{"id":"nina","act":1,"place":"parque","text":"A rabiola do Carcará sumiu. Encontre Nina no Jardim das Pipas para ouvir o que aconteceu."},
 	{"id":"bosque","act":1,"place":"bosque","text":"Siga pelo Bosque dos Ventos até a Clareira do Marco. Pela pausa: Mapa → Região de Kronasta."},
 	{"id":"lohan","act":1,"place":"bambuzal","text":"Explore a Vila do Bambuzal e vença o Lohan, campeão do segundo bairro."},
 	{"id":"tyler","act":1,"place":"parque","text":"Encontre Tyler e Rai na roda da Clareira do Papel."},
-	{"id":"lacertubo","act":2,"place":"parque","text":"A passagem pela Clareira está aberta. Explore as Veredas e recupere a rabiola de Nina no pátio do Lacertubo."},
+	{"id":"lacertubo","act":1,"place":"parque","text":"A passagem pela Clareira está aberta. Atravesse as Veredas até o pátio do Lacertubo para recuperar a rabiola do Carcará."},
 	{"id":"nina-devolvida","act":1,"place":"parque","text":"Leve a rabiola de volta para Nina, no Jardim das Pipas."},
 	{"id":"promocao-verde","act":1,"place":"parque","text":"Volte à Nina para reconhecer o exame e receber a categoria Rabiola Verde."},
 	{"id":"planar-nina","act":1,"place":"parque","text":"Experimente Planar com o Carcará da Nina nas setas azuis junto ao rio das Veredas."},
@@ -53,13 +53,13 @@ const BEATS := [
 	{"id":"canal-comporta","act":2,"place":"parque","text":"Volte às Veredas. Enfrente Grampo junto ao controle do canal e destranque a comporta."},
 	{"id":"canal-kleie","act":2,"place":"beira-canal","text":"A comporta está aberta. Volte ao pátio e dispute o emblema com Kleie."},
 	{"id":"feira-apito","act":2,"place":"feira","text":"Na praça da Feira, procure Seu Lalau e o apito de vento."},
-	{"id":"feira-falso","act":2,"place":"parque","text":"Experimente o apito na porta das Ruínas, no antigo pátio do guardião das Veredas."},
+	{"id":"feira-falso","act":2,"place":"parque","text":"Lalau diz que o apito abre a porta das Ruínas. Teste-o no antigo pátio do guardião, nas Veredas."},
 	{"id":"feira-verdadeiro","act":2,"place":"feira","text":"Confronte Lalau e procure Grampo no beco da parte B para recuperar o apito verdadeiro."},
 	{"id":"feira-zulmira","act":2,"place":"feira","text":"Vença os quatro desafios e Dona Zulmira para conquistar o quarto emblema."},
 	{"id":"mural-primeiro-laco","act":2,"place":"caverna","text":"Atravesse a Caverna do Mural e encontre Tyler no salão das marcas antigas."},
 	{"id":"cais-emblema","act":3,"place":"cais","text":"Explore o Cais Velho, vença os quatro pipeiros e dispute o quinto emblema com Marisol."},
 	{"id":"retalho-bosque","act":3,"place":"bosque","text":"Após vencer o Cais, siga pela saída norte da Clareira do Marco e encontre Retalho no Bosque D."},
-	{"id":"foto-expedicao","act":3,"place":"rua-dos-ventos","text":"Volte ao ateliê do Sr. Assis e examine o arquivo na mesa de estudos."},
+	{"id":"foto-expedicao","act":3,"place":"rua-dos-ventos","text":"O nó na rabiola de Retalho merece outra olhada. Procure uma pista nos arquivos da mesa do Sr. Assis."},
 	{"id":"galpao-gollia","act":3,"place":"industrial","text":"Na Vila Operária, encontre Gollia no depósito da parte B."},
 	{"id":"galpao-retalho","act":3,"place":"industrial","text":"Atravesse a porta do depósito e investigue o galpão com Tyler e Retalho."},
 	{"id":"bruno-emblema","act":3,"place":"industrial","text":"Depois do galpão, vença os desafios da Vila Operária e dispute o emblema com Bruno Solda."},
@@ -77,12 +77,12 @@ const BEATS := [
 	{"id":"dona-neve","act":4,"place":"montanha","text":"Vença os quatro desafios do Alto da Serra e dispute o emblema com a Dona Neve."},
 	{"id":"rabiolava","act":4,"place":"aracati","text":"Atravesse a ponte da Ilha do Aracati e solte a Rabiolava no terreiro."},
 	{"id":"trovareta","act":4,"place":"bosque","text":"Uma tempestade caiu sobre o Bosque. Vá à Clareira do Marco: a Trovareta está presa."},
-	{"id":"reuniao","act":4,"place":"centro","text":"Os campeões dos bairros esperam você na Praça da Matriz, no Centro."},
+	{"id":"reuniao","act":4,"place":"centro","text":"Os guardiões foram atacados em lugares diferentes. Encontre os campeões na Praça da Matriz para juntar os relatos."},
 	{"id":"exame-vermelho","act":4,"place":"centro","text":"Faça o exame da categoria Vermelha com a Dona Cida, na Praça da Matriz."},
 	{"id":"pipa-tv","act":5,"place":"centro","text":"Converse com o produtor da Pipa TV na Praça da Matriz."},
 	{"id":"leo-antena","act":5,"place":"centro","text":"Vença os quatro desafios do Centro e dispute o emblema com o Leo Antena."},
 	{"id":"homunculo","act":5,"place":"rua-dos-ventos","text":"Volte ao ateliê e desça ao laboratório sob a casa do Sr. Assis."},
-	{"id":"barreira","act":5,"place":"centro","text":"A noite do cerol caiu. No Centro, tire a braçadeira de um capanga do Bando."},
+	{"id":"barreira","act":5,"place":"centro","text":"O Bando fechou a passagem. Enfrente um capanga no Centro para conseguir a braçadeira e atravessar a barreira."},
 	{"id":"taina","act":5,"place":"lajes","text":"Com a braçadeira, entre no Condomínio e vença a Tainá, mesmo de noite."},
 	{"id":"galpao","act":5,"place":"industrial","text":"Invada o galpão do Bando, na Vila Operária: desfaça os três nós do cadeado."},
 	{"id":"gollia-bando","act":5,"place":"industrial","text":"Enfrente o Gollia no fundo do galpão."},
@@ -94,7 +94,7 @@ const BEATS := [
 	{"id":"rato","act":6,"place":"coracao","text":"Enfrente o Rato no altar do Elo."},
 	{"id":"eremor","act":6,"place":"coracao","text":"O Eremor despertou. Vença o lendário antes que ele saia das Ruínas."},
 	{"id":"icaro","act":6,"place":"mirante","text":"Vença os quatro desafios do Alto do Mirante e dispute o emblema com o Ícaro."},
-	{"id":"final","act":6,"place":"estadio","text":"Vá ao Estádio de Kronasta e dispute a chave final."},
+	{"id":"final","act":6,"place":"estadio","text":"Desta vez, a final vai passar na TV com você em campo. Vá ao Estádio de Kronasta e dispute a chave do regional."},
 ]
 
 ## QA previews: built maps whose story gate does not exist yet open only in development
@@ -180,7 +180,7 @@ static func beat_done(player: Dictionary, id: String) -> bool:
 static func optional_quests(player: Dictionary) -> Array:
 	var f:=flags(player)
 	var rules=preload("res://scripts/campaign/district_rules.gd")
-	var result:Array=[]
+	var result:Array=load("res://scripts/campaign/side_regions.gd").journal(player)
 	if f.get("pipaTvPedido",false) and rules.completed(player,"centro"):
 		var ghost:bool=f.get("pipeiroFantasmaResolvido",false)
 		result.append({"title":"O Pipeiro Fantasma","text":"Você descobriu quem soltava as pipas presas nos fios." if ghost else "Pedido da Pipa TV · procure o Pipeiro Fantasma na parte C do Centro.","done":ghost})
@@ -195,6 +195,8 @@ static func optional_quests(player: Dictionary) -> Array:
 		var welcomed:bool=f.get("retalhoAcolhido",false) or f.get("retalhoParceiraHeleana",false)
 		var text:="Volte ao ateliê e aproxime-se de Retalho sem puxar a rabiola dela." if not f.get("assisReconheceuNoRetalho",false) else str(trust.objective(player))
 		if f.get("retalhoAcolhido",false):text="Retalho escolheu acompanhar você."
+		elif f.get("retalhoParceiraHeleana",false):text="Retalho e Heleana estão juntas outra vez."
+		elif reunion.refused(player):text="Você deixou Retalho partir sem formar outro elo."
 		result.append({"title":"Retalho","text":text,"done":welcomed or reunion.refused(player)})
 		if reunion.available(player) or f.get("heleanaReconheceuRetalho",false):
 			var met:bool=f.get("heleanaReconheceuRetalho",false)
@@ -206,6 +208,7 @@ static func optional_quests(player: Dictionary) -> Array:
 	return result
 
 static func current_beat(player: Dictionary) -> Dictionary:
+	if flags(player).get("kronastaEndingSeen", false): return {}
 	for beat in BEATS:
 		if not beat_done(player,beat.id): return beat
 	return {}
@@ -225,10 +228,11 @@ static func category(player: Dictionary) -> String:
 
 static func act(player: Dictionary) -> int:
 	var beat:=current_beat(player)
-	return int(beat.act) if not beat.is_empty() else 3 if preload("res://scripts/campaign/district_rules.gd").completed(player,"industrial") else 2 if flags(player).get("leagueGreen",false) else 1
+	return int(beat.act) if not beat.is_empty() else int(BEATS.back().act)
 
 static func objective(player: Dictionary) -> String:
 	var beat:=current_beat(player)
+	if beat.is_empty(): return "Você conquistou o regional. Volte aos bairros para concluir os pedidos que ficaram no diário."
 	if beat.get("id","").begins_with("mormaco-"):return load("res://scripts/campaign/mormaco_story.gd").objective(player)
 	if beat.get("id")=="exame-azul":return "Pátio da Liga · "+load("res://scripts/campaign/blue_exam.gd").objective(player)
 	if beat.get("id")=="retalho-confianca":return load("res://scripts/campaign/retalho_trust.gd").objective(player)
@@ -252,17 +256,7 @@ static func objective(player: Dictionary) -> String:
 	if not district.is_empty():
 		var progress:String=preload("res://scripts/campaign/district_campaign.gd").objective(player,district)
 		if not progress.is_empty():return progress
-	if not beat.is_empty(): return beat.text
-	if flags(player).get("tufanocorteLiberto",false):
-		if not flags(player).get("canCavar",false):return "Observe o tatu no cume da Serra para aprender Cavar."
-		if "serra-primeira-escavacao-v1" not in player.get("completedOperations",[]):return "Experimente Cavar na terra fofa do cume."
-		if "serra-galeria-cavar-v1" not in player.get("completedOperations",[]):return "Volte à terra fofa para abrir a galeria sob a Serra."
-		if "serra-corrente-de-ar-v1" not in player.get("completedOperations",[]):return "Use Corrente de Ar no paredão abaixo do mirante."
-		return preload("res://scripts/campaign/district_campaign.gd").objective(player,"alto-da-serra")
-	if serra_open(player):return "Siga para o sopé da Serra de Kronasta. O próximo Vento está na montanha."
-	if player.get("flags",{}).get("mormacoLiberto",false):return load("res://scripts/campaign/mormaco_story.gd").objective(player)
-	if preload("res://scripts/campaign/blue_exam_preparation.gd").prepared(player):return preload("res://scripts/campaign/blue_exam_preparation.gd").data().prepared
-	return "Próximo destino: %s. Essa parte da história chega em breve." % next_destination(player).get("name","")
+	return beat.text
 
 ## The first place of the story still ahead (not open and not won), in map order.
 ## Only this one is named to the player; later places stay a surprise.

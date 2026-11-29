@@ -41,6 +41,9 @@ static func portrait(texture: Texture2D, art_id: String) -> AtlasTexture:
 	# Formas evoluídas (arte provisória de um quadro): o retrato é a imagem inteira.
 	if not portraits.has(art_id) and texture != null and preload("res://scripts/campaign/evolution.gd").form(art_id).has("source"):
 		region = [0, 0, texture.get_width(), texture.get_height()]
+	# This sheet is shared with the turn duel. Use only its first idle tile.
+	if art_id=="azulfazo-possuido" and texture!=null:
+		region=[0,0,texture.get_width()/4.0,texture.get_height()/6.0]
 	var result := AtlasTexture.new()
 	result.atlas = texture
 	result.region = Rect2(region[0], region[1], region[2], region[3])
@@ -91,7 +94,7 @@ static func facing_flip(id:String, x:float, target_x:float) -> bool:
 	# These sheets are authored facing right. Keep HUD portraits stable; arena faces its target.
 	if id.begins_with("mormaco-"):return x<target_x
 	if id.begins_with("rascunho-"):return x<target_x
-	if id in ["pipa-dragao-desatada","eremor"]:return x<target_x
+	if id in ["pipa-dragao-desatada","eremor","azulfazo-possuido"]:return x<target_x
 	return id in ["rabbito","nozinho","lacertubo","doberman-c","platyx-draft","retalho-original","trovareta"] and x>target_x
 
 static var _outline_paths: Dictionary = {}

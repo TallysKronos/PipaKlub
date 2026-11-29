@@ -68,7 +68,7 @@ func _ready() -> void:
 		buttons[index].focus_neighbor_right = buttons[(index + 1) % buttons.size()].get_path()
 
 	panel(Rect2(38, 30, 415, 67))
-	label("Escolha seu primeiro parceiro", Rect2(64, 43, 364, 43), 28, WHITE, true)
+	label("Escolha uma rabiola", Rect2(64, 43, 364, 43), 28, WHITE, true)
 	panel(Rect2(352, 582, 576, 76))
 	name_label = label("", Rect2(382, 588, 516, 33), 25, WHITE, true)
 	name_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER

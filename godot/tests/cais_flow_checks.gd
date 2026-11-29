@@ -31,12 +31,12 @@ func dialog()->Control:
 func close_notice()->void:
 	if is_instance_valid(dialog()):dialog().confirmed.emit()
 	await frames()
-func walk(at:Vector2)->bool:
+func walk(at:Vector2, tolerance:=.1)->bool:
 	var view=app.park
 	view.paused=false;view.encounter_grace=100000
 	view.walk_to(at)
 	for tick in 12000:
-		if view.player.distance_to(at)<.1:return true
+		if view.player.distance_to(at)<tolerance:return true
 		view._physics_process(1.0/60)
 	check(false,"controller reaches "+str(at));return false
 func capture(name:String)->void:
@@ -68,7 +68,8 @@ func story_win()->void:
 	app.battle.model.outcome="won";app.battle.finish_requested.emit();await ready_park();await close_notice()
 func run()->void:
 	root.size=Vector2i(1280,720)
-	app=load("res://tests/fixtures/park_frontend_fixture.gd").new();app.session._store=Store.new("user://cais-flow-"+State.new_id());root.add_child(app)
+	app=load("res://scripts/campaign/front_end.gd").new();app.session._store=Store.new("user://cais-flow-"+State.new_id());root.add_child(app)
+	app.preferences.reduced_motion=true
 	check(app.session.start("slot-1").status=="ok","isolated slot")
 	var p:Dictionary=app.session.snapshot().player
 	p.partners=[{"id":"r","modelId":"rabbito","xp":4000,"condition":{"line":100,"structure":100}}];p.equippedPartnerId="r";p.journey={"phase":"complete","lesson":5};p.coins=100
@@ -90,7 +91,16 @@ func run()->void:
 		if event.is_empty():app.free();quit(1);return
 		check(walk(Vector2(event.u+.5,event.v+1.5)),"walk to "+entry.name)
 		await capture(["01-neril","01b-ossian","02-vaelis","02b-rhuna","03-marisol"][i])
-		app.park.nearby=event;app.park.interact();await accept()
+		if i==2:
+			check(walk(Vector2(15.5,12.5)),"reach the buried material near Vaelis")
+			app.park._physics_process(0.)
+			check(app.park.nearby.get("type")=="item" and int(app.park.nearby.get("id",-1))==15,"hidden material remains selectable")
+			check(walk(Vector2(14.5,11.5),.01),"reach the shared interaction range")
+			app.park._physics_process(0.)
+			check(app.park.nearby.get("name")=="Vaelis","Vaelis takes priority over the buried material (selected %s)" % app.park.nearby.get("name","none"))
+		else:
+			app.park.nearby=event
+		app.park.interact();await accept()
 		check(is_instance_valid(app.battle),"district battle visible")
 		if not is_instance_valid(app.battle):app.free();quit(1);return
 		app.battle.model.outcome="won";app.battle.model.p.rounds=app.battle.model.rounds_to_win

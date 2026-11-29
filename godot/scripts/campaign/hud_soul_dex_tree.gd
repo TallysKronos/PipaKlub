@@ -3,6 +3,7 @@ const Dex = preload("res://scripts/campaign/soul_dex.gd")
 const Tile = preload("res://scripts/campaign/hud_dex_tile.gd")
 signal inspected(id: String)
 var player: Dictionary = {}
+var reduced_motion := false
 var selected := ""
 var nodes: Dictionary = {}
 var edges: Array = []
@@ -46,7 +47,7 @@ func configure(id: String, saved_player: Dictionary) -> void:
 			var row: Dictionary = rows[i]
 			var tile := Tile.new()
 			tile.entry=row
-			tile.art=Dex.art(row.id)
+			tile.reduced_motion=reduced_motion
 			tile.known=observed.has(row.id)
 			tile.compact_node=true
 			tile.tooltip_text=(row.name if tile.known else "Forma não registrada")

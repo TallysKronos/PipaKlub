@@ -92,7 +92,9 @@ func run()->void:
   var current:Dictionary=app.session.snapshot().player
   current.partners[0].condition={"line":100,"structure":100}
   app.session.checkpoint(app.session.snapshot().checkpoint,current)
-  check(service.begin(Trust.RESCUE).status=="ok","begin rescue "+outcome)
+  var rescue:Dictionary=service.begin(Trust.RESCUE)
+  check(rescue.status=="ok","begin rescue "+outcome+" ("+str(rescue.status)+")")
+  if rescue.status!="ok":app.free();quit(1);return
   var e:Dictionary=app.session.snapshot().player.encounter
   e.state.outcome=outcome
   if outcome=="won":e.state.q.hp=0
